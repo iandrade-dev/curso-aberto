@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const roteiros = {
+  'imperio-da-referencia-a-pauta': [[1], [1, 110]],
+  'imperio-direcao-de-cena': [[45], [122]],
+  'imperio-edicao-em-camadas': [[18], [53]],
+  'imperio-pronto-para-publicar': [
+    [2, 2],
+    [1, 1],
+  ],
+  'imperio-audiencia-sem-planilha-fantasia': [
+    [40, 50],
+    [65, 50],
+  ],
+  'imperio-piloto-uma-prova': [[1], [1, 1, 24]],
+};
+const page = await browser.newPage({
+  baseURL: process.env.ORIGIN || 'http://localhost:4321',
+  hasTouch: true,
+  reducedMotion: 'reduce',
+});
+page.setDefaultTimeout(5000);
+const erros = [];
+page.on('pageerror', (e) => erros.push(e.message));
+try {
+  for (const [id, planos] of Object.entries(roteiros)) {
+    if (process.argv[2] && !id.startsWith(process.argv[2])) continue;
+    console.log(id);
+    await page.setViewportSize({ width: 320, height: 820 });
+    await page.goto('/curso/aulas/' + id + '/');
+    const lab = page.locator('[data-lab]');
+    await lab.locator('section').waitFor();
+    assert.equal(
+      await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
+      'rgb(10, 24, 48)',
+    );
+    for (const [rodada, valores] of planos.entries()) {
+      const ok = lab.locator('[data-ok]');
+      assert.ok(await ok.isHidden());
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (process.env.CAPTURAS && !rodada)
+        await page.screenshot({ path: process.env.CAPTURAS + '/' + id + '.png', fullPage: true });
+      for (const [i, n] of valores.entries()) {
+        if (n === null) continue;
+        const item = lab.locator('.comandos>div').nth(i);
+        if (await item.locator('button').count()) await item.locator('button').nth(n).tap();
+        else {
+          const input = item.locator('input');
+          const tipo = await input.getAttribute('type');
+          if (tipo === 'checkbox') await input.tap();
+          else if (tipo === 'range') {
+            await input.focus();
+            await input.press('Home');
+            const min = Number(await input.getAttribute('min'));
+            const max = Number(await input.getAttribute('max'));
+            if (n === max) await input.press('End');
+            else if (n - min <= 12) for (let j = min; j < n; j++) await input.press('ArrowRight');
+            else await input.fill(String(n));
+          } else await input.fill(String(n));
+        }
+      }
+      assert.ok(await ok.isVisible(), await lab.locator('.pista').innerText());
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await ok.press('Enter');
+      if (!rodada) await page.setViewportSize({ width: 1280, height: 850 });
+    }
+    await lab.locator('.proxima').waitFor();
+    assert.ok(
+      await page.evaluate((id) => JSON.parse(localStorage.getItem('chaminha-v3-done')).includes(id), id),
+    );
+  }
+  assert.deepEqual(erros, []);
+} finally {
+  await browser.close();
+}

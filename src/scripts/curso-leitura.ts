@@ -25,6 +25,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
     raiz.querySelector<HTMLElement>('[data-leitura-entrada]')!.hidden = true;
     return;
   }
+  const lab = raiz.querySelector<HTMLElement>('[data-lab]')!;
   const entrada = raiz.querySelector<HTMLElement>('[data-leitura-entrada]')!;
   const status = raiz.querySelector<HTMLElement>('[data-leitura-status]')!;
   const entrar = raiz.querySelector<HTMLAnchorElement>('[data-leitura-entrar]')!;
@@ -143,7 +144,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
             : 'Tente salvar novamente.';
           if (concluida) registro.focus({ preventScroll: true });
         } catch {
-          registro.textContent='O progresso não pôde ser salvo. Confira o armazenamento do navegador.';
+          registro.textContent = 'O progresso não pôde ser salvo. Confira o armazenamento do navegador.';
         } finally {
           completar.disabled = false;
         }
@@ -243,6 +244,16 @@ function montarLeitura(raiz: HTMLElement, id: string) {
         biblioteca.hidden = false;
         return;
       }
+      if (id.startsWith('imperio-') && !modoTexto) {
+        if (jogador !== usuario) {
+          const { abrir } = await import('../curso/labs/lab');
+          const { producao } = await import('../curso/labs/producao');
+          fecharJogo = abrir(lab, id, producao[id]);
+          jogador = usuario;
+        }
+        entrada.hidden = true;
+        return;
+      }
       if (lesson.oficina && oficina && !modoTexto) {
         if (jogador !== usuario) {
           fecharJogo?.();
@@ -278,7 +289,14 @@ function montarLeitura(raiz: HTMLElement, id: string) {
       } else exibir(lesson);
       entrada.hidden = true;
       corpo.hidden = false;
-      if (jogoLink) jogoLink.hidden = !(jogo || lesson.oficina || lesson.formato === 'entrega' || biblioteca || relatorio);
+      if (jogoLink)
+        jogoLink.hidden = !(
+          jogo ||
+          lesson.oficina ||
+          lesson.formato === 'entrega' ||
+          biblioteca ||
+          relatorio
+        );
     } catch (erro) {
       ocultarJogo();
       corpo.hidden = true;

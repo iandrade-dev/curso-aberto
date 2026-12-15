@@ -1,0 +1,292 @@
+[data-lab] {
+  font: 1.08rem/1.42 var(--corpo);
+  color: var(--texto);
+  margin: 0 auto 1.4rem;
+  overflow-wrap: anywhere;
+  max-width: 68rem;
+}
+[data-lab] [hidden],
+[data-lab][hidden] {
+  display: none !important;
+}
+[data-lab] .fala {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0 1.3rem;
+  max-width: 82ch;
+}
+[data-lab] .fala p {
+  margin: 0;
+  text-wrap: pretty;
+}
+[data-lab] canvas {
+  width: 4rem;
+  height: 4rem;
+  background: var(--linha);
+  border-radius: 50%;
+  image-rendering: pixelated;
+}
+[data-lab] strong,
+[data-lab] a,
+[data-lab] label span {
+  color: var(--ceu);
+}
+[data-lab] .mesa {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  background: var(--bg-2);
+  border: 1px solid var(--linha);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+[data-lab] figure {
+  margin: 0;
+  min-width: 0;
+  align-self: center;
+}
+[data-lab] .vista {
+  aspect-ratio: 1.95;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+  overflow: hidden;
+}
+[data-lab] .vista svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+[data-lab] .visor {
+  background: #08172df5;
+  padding: 0.75em 1em;
+  color: var(--texto);
+  border: 3px solid #577ca4;
+  box-shadow: 5px 6px #0911259c;
+  width: 78%;
+  font: 600 clamp(0.94rem, 1.6vw, 1.16rem)/1.35 var(--corpo);
+  display: grid;
+  gap: 0.5em;
+}
+[data-lab] .medida {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+[data-lab] .visor b {
+  color: #ffcf91;
+}
+[data-lab] i {
+  display: block;
+  height: 0.6em;
+  transform-origin: left;
+  animation: medir 0.44s steps(12);
+}
+[data-lab] figcaption {
+  padding: 0.9rem 1rem;
+  background: var(--marinho-2);
+  font-weight: 600;
+  white-space: pre-line;
+}
+[data-lab] section {
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+  min-width: 0;
+}
+[data-lab] small {
+  color: var(--suave);
+}
+[data-lab] h2 {
+  font: 700 clamp(1.35rem, 2.6vw, 1.7rem)/1.13 var(--display);
+  text-wrap: pretty;
+  margin: 0.45rem 0 1rem;
+}
+[data-lab] .comandos > div,
+[data-lab] .saida,
+[data-lab] footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+[data-lab] .comandos > div + div {
+  margin-top: 0.6rem;
+}
+[data-lab] .comandos b {
+  width: 100%;
+  font-size: 1rem;
+}
+[data-lab] label {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.15rem;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+[data-lab] label:has([type='checkbox']) {
+  justify-content: start;
+  gap: 0.65rem;
+  flex-wrap: nowrap;
+}
+[data-lab] input {
+  margin: 0;
+  accent-color: var(--ceu);
+  cursor: pointer;
+}
+[data-lab] [type='checkbox'] {
+  order: -1;
+  min-width: 1.4rem;
+  height: 1.4rem;
+}
+[data-lab] [type='range'] {
+  width: 100%;
+  height: 40px;
+}
+[data-lab] [type='number'] {
+  font: inherit;
+  width: 6rem;
+  padding: 0.5rem;
+  border: 1px solid var(--ceu);
+  background: var(--bg);
+  color: inherit;
+  cursor: text;
+}
+[data-lab] button,
+[data-lab] .proxima {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.42rem;
+  border: 1px solid #53749d;
+  color: var(--texto);
+  background: var(--marinho-2);
+  font: 650 1rem/1.2 var(--corpo);
+}
+[data-lab] button[aria-pressed='true'] {
+  box-shadow: inset 0 -3px var(--ceu);
+  border-color: var(--ceu);
+  background: var(--linha);
+}
+[data-lab] [data-ok],
+[data-lab] .proxima {
+  color: var(--bg);
+  background: var(--ceu);
+  border: 0;
+  text-decoration: none;
+}
+[data-lab] button:hover {
+  border-color: var(--texto);
+}
+[data-lab] [data-reset],
+[data-lab] footer button,
+[data-lab] [data-repetir] {
+  border: 0;
+  background: transparent;
+  color: var(--ceu);
+  padding-inline: 0;
+  text-decoration: underline;
+}
+[data-lab] footer,
+[data-lab] .saida {
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+[data-lab] footer {
+  justify-content: space-between;
+  font-size: 1rem;
+}
+[data-lab] .pista {
+  margin: 1rem 0 0.45rem;
+}
+[data-lab] .pista[data-pronto='true'] {
+  color: #86eccb;
+}
+[data-lab] :focus-visible {
+  outline: 3px solid var(--ceu);
+  outline-offset: 3px;
+}
+[data-lab] .cair {
+  animation: cair 0.32s steps(7);
+}
+[data-lab] .ceder {
+  animation: ceder 0.55s steps(10);
+  transform-origin: 50% 55%;
+}
+[data-lab] .entrar {
+  animation: entrar 0.5s steps(12);
+}
+@keyframes cair {
+  from {
+    transform: translateY(-12px);
+  }
+}
+@keyframes ceder {
+  0% {
+    transform: translateY(-14px) scaleY(0.3);
+  }
+  80% {
+    transform: translateY(3px);
+  }
+}
+@keyframes entrar {
+  from {
+    transform: translateX(-42px);
+  }
+}
+@keyframes medir {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 740px) {
+  [data-lab] .mesa {
+    grid-template-columns: 1fr;
+  }
+  [data-lab] .vista {
+    max-height: 290px;
+    width: 100%;
+    aspect-ratio: 1.8;
+  }
+  [data-lab] .visor {
+    width: 91%;
+    padding: 0.45rem 0.7rem;
+    gap: 0.32rem;
+    font-size: clamp(0.86rem, 4vw, 1rem);
+  }
+  [data-lab] .fala {
+    align-items: start;
+    gap: 0.65rem;
+    padding: 0.25rem 0 1rem;
+  }
+  [data-lab] canvas {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+  [data-lab] section {
+    padding: 0.85rem;
+  }
+  [data-lab] figcaption {
+    padding: 0.65rem 0.85rem;
+  }
+  [data-lab] {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lab] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -26,7 +26,7 @@ try {
       await page.goto(url);
       await page
         .locator(
-          '[data-lista-curso],#ponte,[data-feira],[data-oficina]:visible,[data-biblioteca]:visible,[data-prova-jogo]:visible,[data-relatorio-cliques]:visible,[data-entrega]:visible',
+          '[data-lista-curso],#ponte,[data-feira],[data-lab]:visible,[data-oficina]:visible,[data-biblioteca]:visible,[data-prova-jogo]:visible,[data-relatorio-cliques]:visible,[data-entrega]:visible',
         )
         .first()
         .waitFor();
