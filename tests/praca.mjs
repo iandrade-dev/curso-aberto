@@ -16,6 +16,34 @@ try {
   const digitar = async (v, i = 0) => q('.operar input').nth(i).fill(String(v));
   const fim = q('[data-fim]');
   const planos = {
+    numeros: async () => {
+      await acao('Ver os tipos dos valores');
+      await acao('Converter “2” com Number');
+      await digitar(54);
+      assert.ok(await fim.isHidden());
+      await digitar(9);
+    },
+    lotacao: async () => {
+      await acao('Testar pedido de Lia');
+      await q('select').selectOption('===');
+      await acao('Rodar os três pedidos');
+      assert.ok(await fim.isHidden());
+      await q('select').selectOption('<=');
+      await acao('Rodar os três pedidos');
+    },
+    sessoes: async () => {
+      await digitar(3);
+      await q('input[type=checkbox]').check();
+      await digitar(2);
+    },
+    formulario: async () => {
+      await acao('Conferir pedido');
+      await digitar(3);
+      await acao('Conferir pedido');
+      await q('form input').fill('3');
+      await acao('Conferir pedido');
+    },
+
     destino: async () => {
       await acao('Abrir o convite');
       await digitar('salao');

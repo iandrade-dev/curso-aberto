@@ -171,3 +171,52 @@
     transition: none !important;
   }
 }
+.noite .conta {
+  font: bold clamp(0.95rem, 2.2vw, 1.3rem) var(--mono);
+  text-align: center;
+  background: var(--bg);
+  padding: 1rem 0.3rem;
+}
+.noite .conta span,
+.noite .conta b {
+  color: #ffcb8c;
+  display: inline-block;
+  animation: somar 0.35s steps(7);
+}
+.noite .lista {
+  display: grid;
+  gap: 0.25rem;
+}
+.noite .lista div {
+  background: var(--linha);
+  padding: 0.55rem 0.9rem;
+  animation: selecionar 0.4s steps(8);
+}
+.noite .lista b {
+  color: #ffcb8c;
+}
+.noite .pedido {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.noite .pedido button {
+  flex-shrink: 0;
+}
+[data-biblioteca] .noite input[type='checkbox'] {
+  width: 1.25rem;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--ceu);
+}
+@keyframes somar {
+  from {
+    transform: translateY(-14px);
+  }
+}
+@keyframes selecionar {
+  from {
+    opacity: 0.4;
+    transform: translateX(-14px);
+  }
+}

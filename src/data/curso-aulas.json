@@ -4416,5 +4416,137 @@
         "note": "Referência para experimentar no computador."
       }
     ]
+  },
+  {
+    "id": "web-numeros",
+    "title": "Duas reservas viraram 32 lugares",
+    "minutes": 12,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "A bilheteria do bairro",
+    "objective": "Distinga o texto digitado do número que pode ser somado.",
+    "sections": [
+      {
+        "title": "Valores e tipos",
+        "text": "A propriedade value de um campo traz texto. Em JavaScript, + com uma string pode juntar os textos. Number transforma uma representação numérica em número. Faça a conversão antes de somar. Valide os campos vazios primeiro, pois Number(\"\") resulta em zero.",
+        "example": "const ocupados = 3;\nconst pedido = \"2\";\nconsole.log(ocupados + pedido);\nconsole.log(ocupados + Number(pedido));",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Abra o console do navegador e experimente o trecho. Compare os resultados 32 e 5. Digite typeof pedido e depois typeof Number(pedido)."
+      }
+    ],
+    "practice": {
+      "prompt": "No seu cartaz, crie um campo de quantidade. Confira o resultado de somar 1 ao valor com e sem conversão.",
+      "template": "Texto digitado → tipo → valor convertido → total"
+    },
+    "takeaway": "Distinga o texto digitado do número que pode ser somado.",
+    "sources": [
+      {
+        "label": "MDN · Valores e tipos",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
+  },
+  {
+    "id": "web-lotacao",
+    "title": "Quando a última cadeira fica livre",
+    "minutes": 14,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "A bilheteria do bairro",
+    "objective": "Escreva uma condição que aceite o limite exato sem permitir reserva acima da capacidade.",
+    "sections": [
+      {
+        "title": "Condições e limites",
+        "text": "O if executa um trecho quando a expressão é verdadeira. O sinal < exige um valor menor. Já <= permite igualdade. Nesta etapa, os pedidos são inteiros positivos. A quantidade disponível depende de quantas cadeiras já estão ocupadas.",
+        "example": "const livres = 12 - 9;\nconst pedido = 3;\nif (pedido <= livres) {\n  console.log(\"Entrou\");\n} else {\n  console.log(\"Fila de espera\");\n}",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Altere o pedido para 2 e para 4. Compare com o caso de 3. Um único teste abaixo da capacidade não distingue < de <=."
+      }
+    ],
+    "practice": {
+      "prompt": "Faça uma função para verificar a lotação. Registre o resultado esperado antes de rodar cada exemplo.",
+      "template": "Pedido menor, igual e maior que o número de lugares livres"
+    },
+    "takeaway": "Escreva uma condição que aceite o limite exato sem permitir reserva acima da capacidade.",
+    "sources": [
+      {
+        "label": "MDN · Condições e limites",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
+  },
+  {
+    "id": "web-sessoes",
+    "title": "Encontre uma sessão para o grupo",
+    "minutes": 13,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "A bilheteria do bairro",
+    "objective": "Filtre uma lista de sessões por duas propriedades e interprete a lista vazia.",
+    "sections": [
+      {
+        "title": "Listas e filter",
+        "text": "Cada objeto reúne dados de uma sessão. O método filter percorre a lista e devolve outra com os itens que passam na condição. O operador && exige que as duas partes sejam verdadeiras para o mesmo item.",
+        "example": "const sessoes = [\n  {hora: 16, vagas: 4, legenda: false},\n  {hora: 18, vagas: 2, legenda: true},\n  {hora: 20, vagas: 5, legenda: true}\n];\nconsole.table(sessoes.filter(s => s.vagas >= 3 && s.legenda));",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "A tabela mostra apenas 20h. Troque o mínimo por 6. A lista vazia significa que a consulta funcionou, mas nenhuma sessão atende aos critérios."
+      }
+    ],
+    "practice": {
+      "prompt": "Adicione a sessão das 21h com três lugares e legenda. Execute o filtro de novo e confira se as duas sessões aparecem.",
+      "template": "Para cada sessão, conferir as vagas e depois a legenda"
+    },
+    "takeaway": "Filtre uma lista de sessões por duas propriedades e interprete a lista vazia.",
+    "sources": [
+      {
+        "label": "MDN · Listas e filter",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
+  },
+  {
+    "id": "web-formulario",
+    "title": "Limite o pedido na própria bilheteria",
+    "minutes": 12,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "A bilheteria do bairro",
+    "objective": "Use as restrições do HTML e confira os casos em que o navegador bloqueia o envio.",
+    "sections": [
+      {
+        "title": "Validação de formulários",
+        "text": "Em um campo numérico, min e max limitam a faixa. Step define o intervalo permitido e required exige um valor. O navegador consegue mostrar o motivo da recusa. O servidor precisa conferir os dados de novo antes de gravar uma reserva.",
+        "example": "<form>\n  <label>Ingressos\n    <input name=\"quantidade\" type=\"number\" min=\"1\" max=\"3\" step=\"1\" required>\n  </label>\n  <button>Conferir</button>\n</form>",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Experimente um campo vazio, zero, um número com vírgula, três e quatro. O formulário isolado não guarda pedidos."
+      }
+    ],
+    "practice": {
+      "prompt": "Adicione esse formulário a uma cópia local do cartaz. Troque max e veja se o navegador rejeita o primeiro número acima dele.",
+      "template": "Valor testado → restrição ativa → mensagem observada"
+    },
+    "takeaway": "Use as restrições do HTML e confira os casos em que o navegador bloqueia o envio.",
+    "sources": [
+      {
+        "label": "MDN · Validação de formulários",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
   }
 ]

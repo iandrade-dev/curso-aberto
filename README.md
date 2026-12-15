@@ -2,7 +2,7 @@
 
 [Estudar sem cadastro](https://iandrade-curso-aberto.vercel.app/) · [Sugerir uma melhoria](https://github.com/iandrade-dev/curso-aberto/issues/new) · [Contribuir](#como-contribuir)
 
-41 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. O site é estático. O navegador guarda seu progresso neste dispositivo. A edição aberta é independente da conta do portfólio.
+45 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. O site é estático. O navegador guarda seu progresso neste dispositivo. A edição aberta é independente da conta do portfólio.
 
 Experimente [investigar a taxa de cliques da Bia](https://iandrade-curso-aberto.vercel.app/curso/aulas/tube-analytics/), [corrigir uma legenda e baixar o SRT](https://iandrade-curso-aberto.vercel.app/curso/aulas/tube-escala/) ou [acompanhar uma requisição HTTP](https://iandrade-curso-aberto.vercel.app/curso/ponte/).
 

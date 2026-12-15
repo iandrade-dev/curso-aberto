@@ -1,10 +1,11 @@
+import { bilheteria } from './bilheteria';
 import { desenhar, type Plano } from './arte';
 import type { Aula } from '../../data/curso';
 import { retrato } from '../../scripts/nina';
 import type { Cena, Palco } from './tipos';
 import { chuva } from './chuva';
 import './praca.css';
-const cenas: Record<string, Cena> = { ...chuva };
+const cenas: Record<string, Cena> = { ...chuva, ...bilheteria };
 export function montarPraca(
   root: HTMLElement,
   aula: Pick<Aula, 'id' | 'practice' | 'sections'>,
@@ -65,6 +66,7 @@ export function montarPraca(
     plano = { lugar: 'rua', luz: false, faixa: 'CINE PRAÇA', lugares: 0, alvo: 13 };
     comandos.replaceChildren();
     objeto.replaceChildren();
+    objeto.inert = false;
     status.textContent = '';
     fim.hidden = true;
     fim.disabled = false;
