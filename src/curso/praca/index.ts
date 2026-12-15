@@ -1,3 +1,4 @@
+import { fundamentos } from './fundamentos';
 import { dados } from './dados';
 import { bilheteria } from './bilheteria';
 import { desenhar, type Plano } from './arte';
@@ -6,7 +7,7 @@ import { retrato } from '../../scripts/nina';
 import type { Cena, Palco } from './tipos';
 import { chuva } from './chuva';
 import './praca.css';
-const cenas: Record<string, Cena> = { ...chuva, ...bilheteria, ...dados };
+const cenas: Record<string, Cena> = { ...fundamentos, ...chuva, ...bilheteria, ...dados };
 export function montarPraca(
   root: HTMLElement,
   aula: Pick<Aula, 'id' | 'practice' | 'sections'>,
@@ -122,6 +123,7 @@ export function montarPraca(
       const link = prox.cloneNode(true) as HTMLElement;
       link.removeAttribute('data-proxima-aula');
       link.className = 'bib-proxima';
+      const arquivo = comandos.querySelector('a[download]');
       const tarefa = document.createElement('p');
       tarefa.textContent = aula.practice.prompt;
       const detalhe = document.createElement('details');
@@ -131,6 +133,7 @@ export function montarPraca(
       get('h2').textContent = 'Aula concluída';
       get('.bib-fala p').textContent = status.textContent;
       comandos.replaceChildren(link, detalhe);
+      if (arquivo) comandos.append(arquivo);
       status.textContent = saldo;
       fim.hidden = true;
       objeto.inert = true;

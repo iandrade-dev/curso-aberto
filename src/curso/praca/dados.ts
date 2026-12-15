@@ -217,10 +217,10 @@ export const dados: Record<string, Cena> = {
     comandos.append(a);
     const info = document.createElement('p');
     info.textContent =
-      'Simulação acima. Para testar a API local, salve o arquivo e abra o terminal na pasta dele. Execute node bilheteria.mjs e abra http://127.0.0.1:3030/ em duas abas.';
+      'Os celulares usam uma simulação. Para testar a API local, salve o arquivo e abra o terminal na pasta dele. Execute node bilheteria.mjs e abra http://127.0.0.1:3030/ em duas abas.';
     comandos.append(info);
     mostrar(
-      'Cada botão representa um celular enviando POST /reservas. O servidor da cena começa com uma vaga.',
+      'Cada botão envia um pedido de reserva. A API é o conjunto de regras para falar com o servidor. Aqui, GET consulta e POST tenta reservar.',
     );
   },
 };

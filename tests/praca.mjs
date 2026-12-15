@@ -16,6 +16,28 @@ try {
   const digitar = async (v, i = 0) => q('.operar input').nth(i).fill(String(v));
   const fim = q('[data-fim]');
   const planos = {
+    terminal: async () => {
+      await acao('ls');
+      await acao('cd fotos');
+      await acao('cd ..');
+      await acao('ls');
+      await acao('cd cinema-na-praca');
+      await acao('ls');
+    },
+    html: async () => {
+      await q('textarea').fill('<h1>O avião de papel</h1>\n<p>Sábado · 19h</p>');
+    },
+    css: async () => {
+      await acao('Inverter a ordem');
+      await acao('h1 { color: #ffbf72; }');
+    },
+    eventos: async () => {
+      await acao('Onde assistir?');
+      await acao('Escutar click');
+      await acao('Onde assistir?');
+      await acao('Onde assistir?');
+    },
+
     agenda: async () => {
       await acao('Buscar agenda.json');
       await digitar(0);

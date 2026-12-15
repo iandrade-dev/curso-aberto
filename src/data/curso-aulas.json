@@ -3944,6 +3944,138 @@
     "formato": "projeto-web"
   },
   {
+    "id": "web-terminal",
+    "title": "Em qual pasta o terminal está?",
+    "minutes": 10,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "Por dentro do cartaz",
+    "objective": "Localize o projeto e confira a presença do README antes de executar comandos.",
+    "sections": [
+      {
+        "title": "Caminhos e diretórios",
+        "text": "O terminal é uma conversa por texto com o computador. Cada comando parte de uma pasta. pwd mostra onde você está, ls lista o que há ali e cd entra na pasta indicada. Dois pontos seguidos representam a pasta que contém a atual.",
+        "example": "pwd\nls\ncd cinema-na-praca\nls",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "No computador",
+        "text": "No VS Code, use Terminal → Novo Terminal. Esses comandos funcionam no PowerShell, bash e zsh. Se já estiver dentro do projeto, pule o cd. No Prompt de Comando do Windows, use cd sem argumento para consultar a pasta atual e dir para listar."
+      }
+    ],
+    "practice": {
+      "prompt": "Entre em uma pasta do seu computador, liste o conteúdo e volte com cd .. . Confira a mudança pelo caminho exibido antes e depois.",
+      "template": "O que mudei → qual foi o efeito → como conferi"
+    },
+    "takeaway": "Localize o projeto e confira a presença do README antes de executar comandos.",
+    "sources": [
+      {
+        "label": "MDN · Caminhos e diretórios",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line",
+        "note": "Documentação e exemplos."
+      }
+    ]
+  },
+  {
+    "id": "web-html",
+    "title": "O título desapareceu da página",
+    "minutes": 13,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "Por dentro do cartaz",
+    "objective": "Diferencie o nome da aba, o título principal da página e um parágrafo.",
+    "sections": [
+      {
+        "title": "Títulos e parágrafos em HTML",
+        "text": "Uma marca de abertura inicia um elemento e outra com barra indica o fim. No conteúdo da página, h1 identifica o título principal e p organiza um parágrafo. O elemento title dá nome à aba. Cada um pode ter um texto diferente.",
+        "example": "<!doctype html>\n<html lang=\"pt-BR\">\n<meta charset=\"utf-8\">\n<title>Cinema na Praça</title>\n<h1>O avião de papel</h1>\n<p>Sábado · 19h</p>\n</html>",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "No computador",
+        "text": "Salve o exemplo em ensaio.html fora da pasta do projeto. Abra no navegador. Troque só o texto de title, salve e atualize. Depois altere apenas o h1. Confira onde cada texto apareceu."
+      }
+    ],
+    "practice": {
+      "prompt": "Faça o convite para outro filme. Preserve o nome do cinema na aba, troque o título no corpo e acrescente a data em um parágrafo.",
+      "template": "O que mudei → qual foi o efeito → como conferi"
+    },
+    "takeaway": "Diferencie o nome da aba, o título principal da página e um parágrafo.",
+    "sources": [
+      {
+        "label": "MDN · Títulos e parágrafos em HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements",
+        "note": "Documentação e exemplos."
+      }
+    ]
+  },
+  {
+    "id": "web-css",
+    "title": "Duas cores para o mesmo título",
+    "minutes": 12,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "Por dentro do cartaz",
+    "objective": "Descubra qual declaração vence quando duas regras equivalentes escolhem o mesmo elemento.",
+    "sections": [
+      {
+        "title": "A cascata do CSS",
+        "text": "O seletor h1 aponta para os títulos desse tipo. A propriedade color muda a cor do texto. Se origem, importância, camada, especificidade e escopo empatam, prevalece a declaração que aparece por último. A ordem sozinha não explica todos os conflitos.",
+        "example": "<style>\nh1 { color: #6cb8ff; }\nh1 { color: #ffbf72; }\n</style>",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "No computador",
+        "text": "Junte o bloco ao ensaio.html da aula anterior. Abra as ferramentas do navegador, inspecione o título e veja qual declaração aparece riscada. Troque a ordem e atualize."
+      }
+    ],
+    "practice": {
+      "prompt": "Escreva duas regras de cor para p. Inverta a ordem e confira se o título permaneceu igual.",
+      "template": "O que mudei → qual foi o efeito → como conferi"
+    },
+    "takeaway": "Descubra qual declaração vence quando duas regras equivalentes escolhem o mesmo elemento.",
+    "sources": [
+      {
+        "label": "MDN · A cascata do CSS",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction",
+        "note": "Documentação e exemplos."
+      }
+    ]
+  },
+  {
+    "id": "web-eventos",
+    "title": "Um botão que só parece funcionar",
+    "minutes": 15,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "Por dentro do cartaz",
+    "objective": "Conecte um clique a uma mudança de estado e verifique os dois sentidos da ação.",
+    "sections": [
+      {
+        "title": "Eventos e ações",
+        "text": "O HTML define o botão. O navegador emite click quando alguém o ativa. O JavaScript pode escutar esse evento e executar uma função. A propriedade hidden indica se o elemento fica oculto e o sinal ! inverte um valor booleano.",
+        "example": "<button type=\"button\">Onde assistir?</button>\n<p id=\"local\" hidden>Praça da Biblioteca</p>\n<script>\nconst botao = document.querySelector(\"button\");\nconst local = document.querySelector(\"#local\");\nbotao.addEventListener(\"click\", () => {\n  local.hidden = !local.hidden;\n});\n</script>",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "No computador",
+        "text": "Cole o trecho após o parágrafo do seu ensaio, antes de fechar o HTML. O script precisa encontrar os elementos. Experimente dois cliques. Na montagem usaremos onclick para registrar uma ação equivalente nesse botão."
+      }
+    ],
+    "practice": {
+      "prompt": "Adapte o botão para mostrar e esconder o horário de uma sessão extra. Teste também Tab e Espaço.",
+      "template": "O que mudei → qual foi o efeito → como conferi"
+    },
+    "takeaway": "Conecte um clique a uma mudança de estado e verifique os dois sentidos da ação.",
+    "sources": [
+      {
+        "label": "MDN · Eventos e ações",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+        "note": "Documentação e exemplos."
+      }
+    ]
+  },
+  {
     "id": "web-cartaz",
     "title": "Monte o cartaz com HTML, CSS e JavaScript",
     "trackId": "web",
@@ -4027,7 +4159,7 @@
       },
       {
         "title": "O teste na cabine",
-        "text": "Copiar os arquivos para outro computador também exige iniciar um servidor ali. Abra o endereço no mesmo aparelho que executa o programa. Para compartilhar com as famílias vamos publicar na aula 9."
+        "text": "Copiar os arquivos para outro computador também exige iniciar um servidor ali. Abra o endereço no mesmo aparelho que executa o programa. Para compartilhar com as famílias vamos publicar na aula de publicação."
       }
     ],
     "sources": [

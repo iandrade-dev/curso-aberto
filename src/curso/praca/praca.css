@@ -275,3 +275,63 @@
     animation: none !important;
   }
 }
+.noite .atalhos,
+.noite .folha-css {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+[data-biblioteca] .noite .atalhos button,
+[data-biblioteca] .noite .folha-css button {
+  background: var(--bg);
+  color: var(--texto);
+  font: 600 0.86rem/1.45 var(--mono);
+  border: 1px solid var(--linha);
+  padding: 0.5rem;
+}
+.noite .folha-css button {
+  width: 100%;
+  text-align: left;
+  transition: transform 0.25s steps(6);
+}
+.noite .folha-css button:hover {
+  transform: translateX(3px);
+}
+.noite .operar pre,
+.noite textarea {
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 1rem/1.5 var(--mono);
+  padding: 0.7rem;
+  background: var(--bg);
+  border: 1px solid var(--linha);
+  color: var(--texto);
+  margin: 0.5rem 0;
+  resize: vertical;
+}
+.noite .miniweb {
+  border-radius: 0.4rem;
+  background: #07152d;
+  border: 1px solid var(--linha);
+  overflow: hidden;
+}
+.noite .miniweb small {
+  display: block;
+  padding: 0.35rem 0.8rem;
+  background: var(--linha);
+}
+.noite .conteudo {
+  text-align: center;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.45rem;
+  justify-items: center;
+}
+.noite .conteudo strong {
+  font: 750 1.46rem/1.1 var(--display);
+}
+.noite .conteudo span {
+  animation: selecionar 0.34s steps(6);
+}

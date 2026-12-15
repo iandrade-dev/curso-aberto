@@ -10,7 +10,7 @@ const passos = [
   [
     'Node.js',
     'Ligar o servidor de exemplo',
-    'O Node.js executa o programa que vai entregar o cartaz ao navegador na aula 5.',
+    'O Node.js executa o programa que vai entregar o cartaz ao navegador na aula do servidor local.',
   ],
   [
     'Terminal',

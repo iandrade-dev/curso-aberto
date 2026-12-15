@@ -1,6 +1,8 @@
+import { biblioteca } from './bastidores';
 // A rua e o saguão têm a mesma escala. A posição das pessoas vem da atividade.
 export type Plano = {
-  lugar: 'rua' | 'sala' | 'cabine';
+  lugar: 'rua' | 'sala' | 'cabine' | 'biblioteca';
+  cor?: string;
   alvo: number;
   luz: boolean;
   lugares: number;
@@ -9,6 +11,7 @@ export type Plano = {
 };
 export function desenhar(canvas: HTMLCanvasElement, plano: Plano, t: number, x: number, andando: boolean) {
   const c = canvas.getContext('2d')!;
+  if (plano.lugar === 'biblioteca') return biblioteca(c, plano, t);
   const b = (x: number, y: number, w: number, h: number, k: string) => {
     c.fillStyle = k;
     c.fillRect(Math.round(x), Math.round(y), w, h);
