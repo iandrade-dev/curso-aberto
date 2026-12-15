@@ -225,12 +225,12 @@ export function roteiro(s) {
         heading: 'Bancada de Papel',
         prompt: s.filmed
           ? 'O teste simulado está gravado. Planeje o episódio.'
-          : 'Compare as pontes na simulação. Com a mesma carga, qual cede primeiro?',
+          : 'Apoie cada folha entre dois livros. A está lisa e B foi dobrada em sanfona. Iguale o vão entre livros, abra o quadro para mostrar os apoios e ponha uma ficha em cada folha por vez. Pare quando uma ceder.',
       };
     case 'horas':
       return { heading: 'Duas horas de produção', prompt: 'Escolha um plano para fechar o piloto.' };
     case 'app': {
-      let prompt = 'Ache o horário nas duas versões do app fictício e grave a comparação.';
+      let prompt = 'A professora pediu outro vídeo para a feira da escola. Aplique o mesmo método ao aplicativo. Procure o horário nas duas versões e grave os dois caminhos.';
       if (s.appRecorded) prompt = 'Que afirmação esta gravação sustenta?';
       if (s.appDecidido) prompt = 'Você comparou a mesma tarefa nas duas versões.';
       return { heading: 'Horário da feira', prompt };

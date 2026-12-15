@@ -38,7 +38,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
   const jogo = raiz.querySelector<HTMLElement>('[data-prova-jogo]');
   const jogoLink = raiz.querySelector<HTMLAnchorElement>('[data-leitura-jogar]');
   const biblioteca = raiz.querySelector<HTMLElement>('[data-biblioteca]');
-  const oficina = raiz.querySelector<HTMLElement>('[data-oficina]');
+
   const relatorio = raiz.querySelector<HTMLElement>('[data-relatorio-cliques]');
   const modoTexto = new URLSearchParams(location.search).get('modo') === 'texto';
   const modoJogo = jogo && new URLSearchParams(window.location.search).get('modo') !== 'texto';
@@ -49,7 +49,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
   function ocultarJogo() {
     if (jogo) jogo.hidden = true;
     if (biblioteca) biblioteca.hidden = true;
-    if (oficina) oficina.hidden = true;
+
     if (relatorio) {
       relatorio.hidden = true;
       raiz.classList.remove('com-relatorio');
@@ -244,28 +244,18 @@ function montarLeitura(raiz: HTMLElement, id: string) {
         biblioteca.hidden = false;
         return;
       }
-      if ((id.startsWith('imperio-') || id.startsWith('ia-')) && !modoTexto) {
+      if (lesson.oficina && !modoTexto) {
         if (jogador !== usuario) {
           const { abrir } = await import('../curso/labs/lab');
-          const producao = id.startsWith('ia-')
+          const roteiros = id.startsWith('ia-')
             ? (await import('../curso/labs/ia')).ia
-            : (await import('../curso/labs/producao')).producao;
-          fecharJogo = abrir(lab, id, producao[id]);
+            : id.startsWith('tube-')
+              ? (await import('../curso/labs/video')).video
+              : (await import('../curso/labs/producao')).producao;
+          fecharJogo = abrir(lab, id, roteiros[id]);
           jogador = usuario;
         }
         entrada.hidden = true;
-        return;
-      }
-      if (lesson.oficina && oficina && !modoTexto) {
-        if (jogador !== usuario) {
-          fecharJogo?.();
-          const { montarOficina } = await import('./curso-oficina');
-          fecharJogo = montarOficina(oficina, lesson.oficina, id, usuario, () => void carregar());
-          jogador = usuario;
-        }
-        corpo.hidden = entrada.hidden = true;
-        oficina.hidden = false;
-        raiz.classList.add('com-oficina');
         return;
       }
       if (modoJogo && jogo) {
@@ -320,7 +310,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
     }
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden || !(oficina || biblioteca || relatorio) || (modoTexto && !relatorio)) return;
+    if (document.hidden || !(biblioteca || relatorio) || (modoTexto && !relatorio)) return;
     if (relatorio) corpo.hidden = true;
     ocultarJogo();
     entrada.hidden = false;

@@ -3,9 +3,9 @@ import { criarPalco } from '../curso/prova-palco.mjs';
 import { buscarProgresso, concluirNaConta, ErroCurso } from './curso-conta';
 
 const abertura = {
-  heading: 'Bem-vindo à primeira aula de Vídeo',
-  prompt: 'Hoje você dirige o primeiro episódio de um canal sem rosto. Uma professora tem dez minutos antes da aula e quer um teste que a turma consiga repetir. Na bancada, você decide o que mostrar e como filmar.',
-  acao: { id: 'abrir-pauta', label: 'Abrir a pauta' },
+  heading: 'Uma mensagem antes da aula',
+  prompt: '“Bia, só tenho papel, livros e fichas. Dá pra mostrar como uma dobra muda a resistência da folha?” A professora quer repetir a experiência com a turma. Nosso canal vai mostrar só as mãos e a mesa. Vamos planejar o que precisa aparecer.',
+  acao: { id: 'abrir-pauta', label: 'Examinar o pedido da professora' },
 };
 const etapa = ['pauta', 'ponte', 'horas', 'app'];
 const principal = new Set([abertura.acao.id, 'filmar-ponte', 'ir-horas', 'ir-app', 'filmar-app', 'concluir']);

@@ -5,8 +5,8 @@ import '../../../styles/biblioteca.css';
 import CursoEstudio from '../../../layouts/CursoEstudio.astro';
 import FeiraIa from '../../../components/curso/FeiraIa.astro';
 import ConcluirFeira from '../../../components/curso/ConcluirFeira.astro';
-import Oficina from '../../../components/curso/Oficina.astro';
-import '../../../styles/curso-oficina.css';
+
+
 import Prova from '../../../components/curso/Prova.astro';
 import { aulas, trilhas } from '../../../data/curso';
 import ilustracoes from '../../../data/curso-ilustracoes-leitura.json';
@@ -78,7 +78,7 @@ const linkTrilha = '/curso/#trilha-' + aula.trackId;
       <section data-relatorio-cliques hidden aria-label="Relatório de cliques"></section>
     ) : temHistoria ? (
       <section data-biblioteca hidden aria-label={aula.title}></section>
-    ) : temJogo ? <Prova /> : <Oficina />}
+    ) : temJogo ? <Prova /> : null}
     <div class="leitura-corpo" data-leitura-corpo hidden></div>
     <nav class="leitura-vizinhas" aria-label="Aulas vizinhas">
       {anterior && <a href={'/curso/aulas/' + anterior.id + '/'}>← {anterior.title}</a>}

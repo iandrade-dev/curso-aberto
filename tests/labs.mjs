@@ -2,6 +2,45 @@ import assert from 'node:assert/strict';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const roteiros = {
+  'tube-nicho': [
+    [10, 1, 1],
+    [15, 1, 2],
+  ],
+  'tube-auditoria': [
+    [1, 1, 3],
+    [0, 0, 2],
+  ],
+  'tube-apuracao': [
+    [1, 3],
+    [0, 5, 15],
+  ],
+  'tube-embalagem': [
+    [1, 1, 1],
+    [0, 0, 2],
+  ],
+  'tube-roteiro': [[0], [80]],
+  'tube-montagem': [
+    [4, 5],
+    [7, 8],
+  ],
+  'tube-voz': [[4], [7]],
+  'tube-publicacao': [
+    [1, 2],
+    [0, 2],
+  ],
+  'tube-escala-conta': [
+    [20, 1, 50],
+    [20, 1, 30],
+  ],
+  'tube-direitos': [
+    [1, 1, 1],
+    [0, 1],
+  ],
+  'tube-publicar-ou-nao': [
+    [1, 1],
+    [0, 2, 1],
+  ],
+  'tube-projeto': [[75], [75, 1]],
   'ia-ambiente': [
     [1, 11],
     [1, 12],

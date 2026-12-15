@@ -50,16 +50,29 @@ export const barras = (linhas: [string, number, string][]) =>
         `<div class="medida">${nome}<b>${valor}</b></div><i style="width:${n}%;background:${cor[i]}"></i>`,
     ),
   );
-export const papel = (dobra: number, carga: number, queda: boolean, zoom = 0) =>
+const estudio =
+  bloco(0, 0, 160, 80, '#18294bd9') +
+  bloco(0, 62, 160, 18, '#98605a') +
+  bloco(0, 61, 160, 3, '#f9b578') +
+  repetir(9, (i) => bloco((i * 23) % 160, 66 + (i % 3) * 5, 14, 1, '#ad7561')) +
+  bloco(16, 67, 128, 3, '#532f48') +
+  [6, 145].map((x) => bloco(x, 8, 9, 52, '#233656') + bloco(x, 8, 2, 52, '#3d6082')).join('') +
+  repetir(16, (i) => bloco(5 + i * 10, 3, 3, 2, i % 3 ? '#f6bd6b' : '#ffecb3'));
+export const papel = (dobra: number, carga: number, queda: boolean, zoom = 0, distancia = 15) =>
   svg(
-    `<g transform="translate(80 39) scale(${1 + zoom / 100}) translate(-80 -39)">` +
-      [26, 113]
+    estudio +
+      `<g transform="translate(80 39) scale(${1 + zoom / 100}) translate(-80 -39)">` +
+      [26 - (distancia - 15) * 2, 113 + (distancia - 15) * 2]
         .map(
           (x) =>
             bloco(x, 45, 21, 25, '#673b61') +
             bloco(x, 45, 18, 22, '#d16b58') +
             bloco(x, 45, 21, 4, cor[1]) +
-            bloco(x + 3, 52, 2, 13, '#ed9662'),
+            bloco(x + 3, 52, 2, 13, '#ed9662') +
+            repetir(
+              3,
+              (j) => bloco(x, 50 + j * 6, 20, 1, '#813951') + bloco(x + 11, 51 + j * 6, 8, 4, cor[4]),
+            ),
         )
         .join('') +
       bloco(26, 70, 108, 6, cor[1]) +

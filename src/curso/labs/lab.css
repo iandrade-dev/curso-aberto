@@ -303,3 +303,35 @@
     opacity: 0.55;
   }
 }
+[data-lab] .dupla {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+[data-lab] .dupla svg {
+  position: static;
+  width: 50%;
+  background: #0a18307a;
+}
+[data-lab] .dupla svg + svg {
+  border-left: 2px solid white;
+}
+[data-lab] .trecho {
+  position: absolute;
+  inset: auto 5% 3% 5%;
+  background: var(--bg);
+  height: 10px;
+}
+[data-lab] .trecho span {
+  position: absolute;
+  height: 100%;
+  background: var(--ceu);
+}
+[data-lab] .selo {
+  background: var(--bg);
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  font: bold 0.9rem var(--mono);
+  padding: 0.3rem;
+}
