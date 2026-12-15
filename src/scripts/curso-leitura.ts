@@ -231,7 +231,9 @@ function montarLeitura(raiz: HTMLElement, id: string) {
             if (!progresso.completed.includes(id)) throw new Error('Conclusão ausente');
             return 'Progresso salvo. Saldo de ' + progresso.coins + ' moedas.';
           };
-          if (id === 'web-repositorio' || id === 'web-github') {
+          if (lesson.formato === 'praca') {
+            fecharJogo = (await import('../curso/praca/index')).montarPraca(biblioteca, lesson, salvar);
+          } else if (id === 'web-repositorio' || id === 'web-github') {
             fecharJogo = (await import('./estreia')).montarEstreia(biblioteca, lesson, usuario, salvar);
           } else if (id === 'web-ambiente') {
             fecharJogo = (await import('./cinema')).montarCinema(biblioteca, usuario, salvar);

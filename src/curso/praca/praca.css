@@ -1,0 +1,173 @@
+.noite {
+  overflow-wrap: anywhere;
+  margin: 1.2rem auto;
+}
+.noite .bib-fala {
+  max-width: 83ch;
+  margin-bottom: 1.25rem;
+}
+.noite .bib-fala p {
+  margin: 0;
+}
+.noite .cenario {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.noite .janela {
+  background: var(--marinho-2);
+  min-width: 0;
+  align-self: center;
+}
+.noite .bairro {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.noite .objeto {
+  margin: 0 auto;
+  padding: 0.9rem 0.7rem;
+  position: relative;
+  overflow: hidden;
+}
+.noite .objeto p {
+  font: 600 0.94rem/1.3 var(--corpo);
+  text-align: center;
+  margin: 0.7rem 0 0;
+}
+.noite .portas {
+  display: flex;
+  justify-content: space-between;
+  font: clamp(0.68rem, 2.8vw, 0.94rem) var(--mono);
+}
+.noite .operar,
+.noite .ordem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.noite section {
+  padding: clamp(0.9rem, 2.3vw, 1.45rem);
+}
+.noite h2 {
+  font: 730 clamp(1.38rem, 2.4vw, 1.74rem)/1.15 var(--display);
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+.noite label {
+  display: block;
+  width: 100%;
+  font: 650 1rem/1.4 var(--corpo);
+}
+[data-biblioteca] .noite input:not([type='checkbox']),
+.noite select {
+  display: block;
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  font: 1rem var(--mono);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  margin: 0.35rem 0;
+  background: var(--bg);
+  color: var(--texto);
+  border: 1px solid var(--ceu);
+  accent-color: var(--ceu);
+}
+[data-biblioteca] .noite input[type='range'] {
+  padding: 0;
+  cursor: pointer;
+}
+[data-biblioteca] .noite button:disabled,
+[data-biblioteca] .noite input:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.noite [role='status'] {
+  font-size: 1.02rem;
+  margin: 1rem auto 0.5rem;
+  white-space: pre-line;
+}
+.noite [data-ok='true'] {
+  color: #92ebcc;
+}
+.noite .oficio pre {
+  font: 0.94rem/1.52 var(--mono);
+  padding: 1rem;
+  background: var(--bg-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.noite .papel {
+  width: 200px;
+  margin: auto;
+  background: #fff4d9;
+  color: #2a2442;
+  overflow: hidden;
+  box-shadow: 0 5px #aa8879;
+}
+.noite .ingresso {
+  box-sizing: content-box;
+  font: bold 1rem/1.3 var(--mono);
+  border: 2px dashed #a84154;
+  padding: 12px;
+  text-align: center;
+}
+.noite .ingresso.incluso {
+  box-sizing: border-box;
+}
+.noite .aparelho {
+  display: flex;
+  gap: 8px;
+  overflow: hidden;
+  margin: auto;
+  outline: 2px solid var(--ceu);
+  background: var(--bg);
+}
+.noite .aparelho > div {
+  flex: 0 0 96px;
+  text-align: center;
+  line-height: 44px;
+  background: #653750;
+  color: #fff4ca;
+}
+.noite .quebra {
+  flex-wrap: wrap;
+}
+.noite .ordem {
+  justify-content: center;
+  font-size: 1rem;
+}
+.noite .ordem span {
+  cursor: pointer;
+  color: var(--ceu);
+  text-decoration: underline;
+}
+.noite .ordem .focado {
+  outline: 3px solid var(--ceu);
+  outline-offset: 3px;
+}
+@media (max-width: 740px) {
+  .noite .cenario {
+    grid-template-columns: 1fr;
+  }
+  .noite .objeto {
+    padding-inline: 6px;
+  }
+  .noite .aparelho {
+    position: relative;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%) scale(0.8);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noite * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

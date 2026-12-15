@@ -4284,5 +4284,137 @@
     "takeaway": "O convite do Davi agora funciona fora da cabine. Para a próxima sessão, edite o cartaz, confira a mudança e envie a nova versão ao GitHub.",
     "phase": "Coloque no ar",
     "formato": "projeto-web"
+  },
+  {
+    "id": "web-destino",
+    "title": "Para onde leva o link do convite?",
+    "minutes": 9,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "A sessão mudou de lugar",
+    "objective": "Ligue um endereço a uma seção da mesma página e confira o destino.",
+    "sections": [
+      {
+        "title": "Links e fragmentos",
+        "text": "O navegador lê o href do link. Quando ele começa com #, procura na página um elemento com aquele identificador. No destino, escreva id sem o sinal. O texto entre as marcas é o que o público lê.",
+        "example": "<a href=\"#sala\">Entrada coberta</a>\n<section id=\"sala\">Porta lateral</section>",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Abra o arquivo no navegador e acione o link. O endereço deve terminar em #sala. Numa página curta a rolagem pode ser imperceptível. Troque o destino pela palavra errada e compare."
+      }
+    ],
+    "practice": {
+      "prompt": "No cartaz, crie dois links para horário e entrada. Dê um id diferente a cada seção. Abra cada link pelo teclado.",
+      "template": "Link exibido → fragmento na barra → título encontrado"
+    },
+    "takeaway": "Ligue um endereço a uma seção da mesma página e confira o destino.",
+    "sources": [
+      {
+        "label": "MDN · Links e fragmentos",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
+  },
+  {
+    "id": "web-bilhete",
+    "title": "Por que o ingresso sai cortado?",
+    "minutes": 12,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "A sessão mudou de lugar",
+    "objective": "Preveja quanto espaço uma caixa ocupa ao somar borda e preenchimento.",
+    "sections": [
+      {
+        "title": "O tamanho de uma caixa",
+        "text": "Em content-box, width mede a área de conteúdo. Padding é a folga por dentro e border é a borda. Ambos somam largura à esquerda e à direita. Em border-box eles já entram na largura declarada. A margem fica fora nos dois casos.",
+        "example": ".ingresso {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 12px;\n  border: 2px solid;\n}",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Inspecione o ingresso no navegador. Alterne box-sizing. A largura externa passa de 228 para 200 pixels quando o espaço interno cabe na caixa."
+      }
+    ],
+    "practice": {
+      "prompt": "Coloque o ingresso dentro de uma coluna de 220 pixels. Faça a borda caber sem reduzir o preenchimento.",
+      "template": "Largura externa = conteúdo + 2 × (folga + borda)"
+    },
+    "takeaway": "Preveja quanto espaço uma caixa ocupa ao somar borda e preenchimento.",
+    "sources": [
+      {
+        "label": "MDN · O tamanho de uma caixa",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
+  },
+  {
+    "id": "web-fileiras",
+    "title": "Organize a programação no celular",
+    "minutes": 12,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "A sessão mudou de lugar",
+    "objective": "Use a largura disponível para decidir quando formar uma nova linha.",
+    "sections": [
+      {
+        "title": "Quebra de linha no Flexbox",
+        "text": "Um contêiner flex distribui os filhos. Cada cartão deste exemplo ocupa 96 pixels, sem encolher. O gap separa vizinhos. Com wrap, o navegador começa outra linha quando o próximo cartão deixa de caber.",
+        "example": ".sessoes { display: flex; flex-wrap: wrap; gap: 8px; }\n.sessoes > div { flex: 0 0 96px; }",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Três cartões precisam de 304 pixels, contando os dois espaços. Experimente 303 e 304. Confira o último título e se há rolagem lateral."
+      }
+    ],
+    "practice": {
+      "prompt": "Crie uma linha de três horários no cartaz. Reduza a janela e faça o último horário mudar de linha.",
+      "template": "<div class=\"sessoes\"><div>16h</div><div>18h</div><div>20h</div></div>"
+    },
+    "takeaway": "Use a largura disponível para decidir quando formar uma nova linha.",
+    "sources": [
+      {
+        "label": "MDN · Quebra de linha no Flexbox",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-wrap",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
+  },
+  {
+    "id": "web-teclado",
+    "title": "Abra a programação sem usar o mouse",
+    "minutes": 10,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "A sessão mudou de lugar",
+    "objective": "Compare um texto clicável e um botão nativo com Tab e Enter.",
+    "sections": [
+      {
+        "title": "Botões nativos",
+        "text": "Um botão entra na ordem do teclado e já transforma Enter e Espaço em ativação. Uma span com um clique programado não ganha esses comportamentos automaticamente. Para alternar o painel, informe também se ele está aberto.",
+        "example": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"agenda\">Horários</button>\n<p id=\"agenda\" hidden>16h e 20h</p>\n<script>\nconst b = document.querySelector(\"button\");\nconst agenda = document.querySelector(\"#agenda\");\nb.onclick = () => {\n  agenda.hidden = !agenda.hidden;\n  b.setAttribute(\"aria-expanded\", String(!agenda.hidden));\n};\n</script>",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Cole o exemplo num arquivo vazio. Pressione Tab até o contorno aparecer e Enter duas vezes. O painel precisa abrir e fechar."
+      }
+    ],
+    "practice": {
+      "prompt": "Aplique o mesmo comportamento ao botão de localização do seu cartaz. Confira o foco e o estado expandido.",
+      "template": "Elemento com foco → comando → resultado"
+    },
+    "takeaway": "Compare um texto clicável e um botão nativo com Tab e Enter.",
+    "sources": [
+      {
+        "label": "MDN · Botões nativos",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
   }
 ]
