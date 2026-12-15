@@ -252,7 +252,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
             : id.startsWith('tube-')
               ? (await import('../curso/labs/video')).video
               : (await import('../curso/labs/producao')).producao;
-          fecharJogo = abrir(lab, id, roteiros[id]);
+          fecharJogo = abrir(lab, id, roteiros[id], lesson.practice.prompt);
           jogador = usuario;
         }
         entrada.hidden = true;

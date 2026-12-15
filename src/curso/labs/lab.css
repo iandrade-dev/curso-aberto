@@ -335,3 +335,9 @@
   font: bold 0.9rem var(--mono);
   padding: 0.3rem;
 }
+[data-lab] summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  color: var(--ceu);
+  font-weight: 650;
+}

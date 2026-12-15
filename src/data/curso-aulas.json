@@ -94,7 +94,7 @@
       ]
     },
     "practice": {
-      "prompt": "Abra os registros de pesquisa e escolha qual pergunta filmar. Teste seu critério com a enquete da horta.",
+      "prompt": "Junte duas dúvidas que pessoas diferentes trouxeram sobre o mesmo objeto. Escreva uma pergunta curta e faça uma foto dos materiais que usaria para respondê-la. Outra pessoa consegue identificar o que será comparado?",
       "template": "Dúvida repetida → Registros independentes → Prova que cabe na câmera"
     },
     "takeaway": "Você separou circulação de uma mensagem, recorrência de uma dúvida e condições para filmar uma resposta.",
@@ -230,7 +230,7 @@
       ]
     },
     "practice": {
-      "prompt": "Abra os recortes e calcule a referência pelos valores mostrados. Na prova do carimbo, conte quantos ensaios realmente foram filmados.",
+      "prompt": "Escolha três vídeos da mesma série. Anote quantas visualizações cada um tinha após o mesmo número de dias. Ordene os três valores, circule o do meio e compare um quarto episódio com ele.",
       "template": "Formato e idade → Valor mediano → Desvio observado → Origem das evidências"
     },
     "takeaway": "Você calculou o tamanho de um pico e conferiu quantas observações diferentes sustentam uma afirmação.",
@@ -374,7 +374,7 @@
       ]
     },
     "practice": {
-      "prompt": "Compare o material e o enquadramento das duas pontes. Depois escolha a tomada que isola a influência da tinta em uma etiqueta molhada.",
+      "prompt": "Apoie uma folha entre dois livros e coloque fichas iguais no centro. Repita com outra folha igual dobrada em sanfona. Filme o vão e registre em que carga cada uma cedeu ou se o teste terminou antes disso.",
       "template": "Pergunta → Condição alterada → Condições mantidas → Registro e alcance da conclusão"
     },
     "takeaway": "Você montou um ensaio em que a imagem sustenta uma afirmação específica e deixa claros os limites do teste.",
@@ -497,7 +497,7 @@
       ]
     },
     "practice": {
-      "prompt": "Abra a capa e as duas aberturas. No caso dos vasos, compare a pergunta de cada par com o primeiro plano filmado.",
+      "prompt": "Coloque lado a lado uma miniatura, o título e os primeiros três segundos de um vídeo seu. Peça que alguém descreva o que espera ver depois da capa. Confira se o início permite reconhecer essa promessa.",
       "template": "O que a capa mostra? → Que pergunta o título abre? → Onde aparece a primeira pista no vídeo?"
     },
     "takeaway": "Você conectou o motivo do clique ao primeiro plano que começa a cumprir a promessa.",
@@ -634,7 +634,7 @@
       ]
     },
     "practice": {
-      "prompt": "Experimente os planos para a frase sobre o vão. Depois encontre uma tomada que sustente a fala sobre duas amostras de tinta.",
+      "prompt": "Escolha uma frase do roteiro e pause o vídeo no momento em que ela é dita. Cubra a legenda. Que detalhe no quadro permite conferir a frase? Se ele ficou de fora, mude a câmera ou reescreva a fala.",
       "template": "Pergunta → Plano do método → Plano do resultado → Frase que o registro sustenta"
     },
     "takeaway": "Você fez uma afirmação da voz encontrar a prova correspondente na imagem.",
@@ -757,7 +757,7 @@
       ]
     },
     "practice": {
-      "prompt": "Reproduza os dois cortes da ponte no ponto da queda. Em seguida, abra as exportações do teste da etiqueta e confira se a correção chegou ao arquivo.",
+      "prompt": "Grave um objeto caindo sobre uma mesa. Corte o trecho até sobrar só a saída da mão e o primeiro contato com a superfície. Reproduza sem som e confira se ainda é possível entender a ação.",
       "template": "Gesto inicial → Resultado visível → Fala audível → Arquivo conferido após exportar"
     },
     "takeaway": "Você avaliou o corte pelo que outra pessoa consegue ver e ouvir na exportação.",
@@ -880,7 +880,7 @@
       ]
     },
     "practice": {
-      "prompt": "Uma aluna acompanha a receita por áudio. Compare as transcrições de dois cortes do trecho da farinha com o cartão da cozinha, que pede duas xícaras.",
+      "prompt": "Grave duas medidas de uma receita em frases separadas. Em um editor de áudio, mova o segundo trecho até ouvir as duas quantidades sem atropelo. Peça a alguém que anote as medidas sem ler a receita.",
       "template": "Examinar a emenda A\nExaminar a emenda B"
     },
     "takeaway": [
@@ -1005,7 +1005,7 @@
       ]
     },
     "practice": {
-      "prompt": "O episódio da horta tem apenas o link não listado. Na história, o organizador manda o endereço para outra pessoa. Observe os dois acessos de teste.",
+      "prompt": "Com um vídeo de teste seu, confira o acesso previsto para uma pessoa convidada e depois abra o link em uma sessão sem login. Anote o que cada uma conseguiu ver antes de distribuir o endereço.",
       "template": "Abrir pelo organizador\nAbrir o link repassado"
     },
     "takeaway": [
@@ -1313,7 +1313,7 @@
       ]
     },
     "practice": {
-      "prompt": "Você gastava 100 minutos nas duas legendas. Para repetir a encomenda, quer recuperar pelo menos 45 minutos e receber as medidas do roteiro sem erro. Compare as duas entregas.",
+      "prompt": "Cronometre uma tarefa manual e uma tentativa com ferramenta. Inclua preparação, conferência e correções. Subtraia os totais e nomeie a tarefa que cabe no tempo recuperado.",
       "template": "Conferir a primeira rodada → Conferir a segunda rodada"
     },
     "takeaway": "Desconte o trabalho que ainda fica com você e confira o critério de qualidade antes de encomendar a próxima rodada.",
@@ -1445,7 +1445,7 @@
       ]
     },
     "practice": {
-      "prompt": "Uma papelaria patrocina o próximo vídeo. O corte usa a faixa Sopro. Abra os registros antes de entregar a versão patrocinada. Os termos exibidos são fictícios.",
+      "prompt": "Escolha um trecho de áudio seu ou autorizado. Registre a origem, onde está o termo, os usos previstos e o crédito combinado. Se faltar confirmação, marque a faixa como pendente e prepare uma alternativa.",
       "template": "Ouvir Sopro e ver o recibo → Ouvir Dobra e abrir o termo → Conferir a cartela final"
     },
     "takeaway": "Relacione cada recurso à permissão de uso, cada acesso à tarefa e cada oferta ao que as pessoas de fato fizeram.",
@@ -1595,7 +1595,7 @@
       ]
     },
     "practice": {
-      "prompt": "O episódio anuncia uma tentativa da Bancada de Papel. Compare três montagens do mesmo trecho e veja em qual delas é possível conferir o que ocorreu.",
+      "prompt": "Abra a cópia final de um vídeo seu, pause no instante principal e revise os créditos. Compare o que a legenda chama de gravação ou simulação com a origem do material. Anote qualquer pendência antes da estreia.",
       "template": "Abrir a montagem A → Abrir a montagem B → Abrir a montagem C"
     },
     "takeaway": "A decisão de publicação acompanha o arquivo enviado. Confira a prova do que se afirma e a origem de cada recurso presente nele.",
@@ -1764,7 +1764,7 @@
       ]
     },
     "practice": {
-      "prompt": "A equipe revisa um vídeo de 75 segundos. No mesmo vão, com três fichas iguais como pesos, a folha plana cede e a sanfona fica de pé. Confira se o corte permite ver isso.",
+      "prompt": "Exporte um piloto curto. Mostre os dois instantes que respondem à pergunta inicial. Prepare outra abertura mantendo o restante idêntico e registre como vai medir quantas pessoas chegam à resposta.",
       "template": "Abrir o corte 1 → Abrir o corte 2 → Conferir a rubrica"
     },
     "takeaway": "Entregue um piloto que a pessoa consiga conferir e escolha uma única mudança a partir de algo que ela realmente teve dificuldade de ver.",
@@ -1916,7 +1916,7 @@
       ]
     },
     "practice": {
-      "prompt": "Em cada bancada, abra os registros disponíveis e escolha a pergunta que tem uma resposta visível. Para testar outra pauta, repita a experiência com um objeto seu e localize o quadro que a responde.",
+      "prompt": "Fotografe o mesmo objeto sob duas iluminações. Marque o lugar da câmera e do objeto. Escreva uma pergunta que dê para investigar olhando só para esse par de imagens.",
       "template": "Objeto em quadro → mudança filmada → imagem que responde à pergunta."
     },
     "takeaway": "Uma pauta filmável liga a pergunta a imagens que outra pessoa pode conferir.",
@@ -2058,7 +2058,7 @@
       ]
     },
     "practice": {
-      "prompt": "Encaixe as duas tomadas e compare a posição da marca nos dois lados do corte. No segundo caso, siga a mão e a alça antes de escolher.",
+      "prompt": "Filme uma caneca em plano aberto e depois em detalhe. Compare o lado da alça no último quadro da primeira tomada e no primeiro da segunda. Refaça o detalhe se ela tiver trocado de lado.",
       "template": "Último quadro do plano aberto → primeiro quadro do detalhe → continuidade do gesto."
     },
     "takeaway": "Ao mudar o tamanho do plano, preserve uma referência que permita seguir o mesmo gesto.",
@@ -2192,7 +2192,7 @@
       ]
     },
     "practice": {
-      "prompt": "Na imagem, reposicione a etiqueta e confira a bolinha no mesmo instante. No caso de som, alterne as faixas e escolha qual ajuste vale testar na mistura completa.",
+      "prompt": "Coloque uma legenda sobre um vídeo em que uma mão se move. Desligue apenas a faixa de texto. Depois reposicione a legenda e confira o início e o fim do movimento com a faixa ligada.",
       "template": "Instante → camada isolada → o que muda ao repor a camada → ajuste."
     },
     "takeaway": "Repetir o mesmo instante com uma faixa isolada ajuda a localizar o que pede ajuste.",
@@ -2334,7 +2334,7 @@
       ]
     },
     "practice": {
-      "prompt": "Abra as exportações no instante do erro e escolha a que mostra o ajuste. No convite, ouça o último segundo de cada cópia antes de decidir qual entregar.",
+      "prompt": "Gere duas cópias curtas com posições de legenda diferentes. Feche o editor, abra o anexo que pretende enviar e procure o quadro em que o texto cobria a imagem.",
       "template": "Arquivo aberto → instante do defeito → resultado depois da correção."
     },
     "takeaway": "A correção fica comprovada quando aparece na cópia que vai sair da sua pasta.",
@@ -2482,7 +2482,7 @@
       ]
     },
     "practice": {
-      "prompt": "Abra cada contador, compare as bases e escolha a próxima rodada. Os valores são simulados. Para aplicar ao seu piloto, use o nome e a regra de contagem que o painel realmente oferece.",
+      "prompt": "Use duas sessões de tamanhos diferentes. Divida o número de pessoas que viram a demonstração pelo total que começou cada sessão. Compare as porcentagens e diga o que ainda falta saber sobre a diferença.",
       "template": "Chegadas ao marco ÷ inícios da mesma versão → diferença em pontos percentuais → condição a igualar."
     },
     "takeaway": "Compare o mesmo marco por início e guarde a origem dos grupos antes de decidir o que repetir.",
@@ -2624,7 +2624,7 @@
       ]
     },
     "practice": {
-      "prompt": "Compare as três exportações da Oficina da Gota e forme o par do primeiro teste. Depois escolha o pacote da mostra que isola a frase. Você consegue concluir todas as etapas pelas escolhas da bancada.",
+      "prompt": "Duplique o piloto. Troque os primeiros três segundos de imagem e mantenha o áudio intacto. Alinhe os arquivos aos três segundos e confira se o restante coincide.",
       "template": "Par de arquivos → variável da abertura → comparação do corpo → próximo teste."
     },
     "takeaway": "Uma entrega verificável reúne os dois arquivos, a mudança combinada e a prova de que o restante continuou igual.",
@@ -2840,7 +2840,7 @@
       ]
     },
     "practice": {
-      "prompt": "Abra o editor, a prévia e o endereço entregue. Compare o nome do link e a versão em cada um. No caso da biblioteca, escolha qual visita comprova o que a equipe do balcão verá.",
+      "prompt": "Abra uma prévia e o link que vai para a equipe. Anote um trecho de texto visível e a versão em cada um. Se houver diferença, descubra qual endereço a outra pessoa realmente usou.",
       "template": "Qual arquivo mudou? → Qual versão a prévia serviu? → Que versão o destinatário conseguiu abrir?"
     },
     "sources": [
@@ -2990,7 +2990,7 @@
       ]
     },
     "practice": {
-      "prompt": "Compare o guia, a escala e o recado da revisão. Depois de simular uma troca de sala, escolha as instruções que continuam certas.",
+      "prompt": "Separe uma instrução do seu projeto em uma regra que deve continuar valendo e um dado que pode mudar. Indique onde consultar o dado. Altere a fonte e veja se a regra ainda funciona.",
       "template": "Convenção recorrente → Guia do projeto\nValor atual → Arquivo mantido pela equipe\nPendência desta entrega → Passagem de trabalho"
     },
     "sources": [
@@ -3140,7 +3140,7 @@
       ]
     },
     "practice": {
-      "prompt": "Abra a ficha do procedimento e os registros do navegador. No caso novo, descubra qual registro responde se o recibo saiu legível.",
+      "prompt": "Escolha um link do curso. Sem o mouse, use Tab até ver o contorno nele e pressione Enter. Registre o texto do link e o título que abriu. Compare com o destino esperado.",
       "template": "Qual era a tarefa? → Que operação foi executada? → Qual resposta a ferramenta devolveu?"
     },
     "sources": [
@@ -3300,7 +3300,7 @@
       ]
     },
     "practice": {
-      "prompt": "Compare as séries do mapa. Depois escolha quais testes sustentam uma decisão sobre o cartaz de um show.",
+      "prompt": "Registre três carregamentos antes e três depois da mudança, mantendo rede e cache equivalentes. Ordene cada trio e compare os valores centrais. Identifique qual elemento foi medido.",
       "template": "Pergunta → Métrica adequada → Condições iguais → Valores das tentativas → Conclusão válida para esse ensaio"
     },
     "sources": [
@@ -3465,7 +3465,7 @@
       ]
     },
     "practice": {
-      "prompt": "Acione as três confirmações de turno e depois compare as duas versões do bilhete de entrada. Observe o primeiro quadro e o que sobra no fim.",
+      "prompt": "Escolha uma animação e capture o início e o fim. Registre quantos elementos aparecem e quando surge o primeiro. Compare as duas medidas após uma otimização.",
       "template": "Mesmo gesto → Mesmo instante → Aparência → Estado final → O que ainda falta medir"
     },
     "sources": [
@@ -3612,7 +3612,7 @@
       ]
     },
     "practice": {
-      "prompt": "Abra os dois pacotes da escala e tente reproduzir a tarefa de Lia. No segundo caso, compare a entrega da feira com a versão que realmente chegou à portaria.",
+      "prompt": "Adapte a nota baixada ao seu projeto. Inclua o endereço, a versão, o tipo de acesso, uma ação, o resultado visível e uma forma de voltar à versão anterior. Peça a outra pessoa que repita sem sua ajuda.",
       "template": "Versão → Acesso → Gesto e resultado esperado → Resultado observado → Caminho de retorno e próxima verificação"
     },
     "sources": [

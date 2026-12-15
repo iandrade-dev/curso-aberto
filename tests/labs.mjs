@@ -23,7 +23,7 @@ const roteiros = {
     [4, 5],
     [7, 8],
   ],
-  'tube-voz': [[4], [7]],
+  'tube-voz': [[8], [4]],
   'tube-publicacao': [
     [1, 2],
     [0, 2],
@@ -99,6 +99,10 @@ try {
       'rgb(10, 24, 48)',
     );
     for (const [rodada, valores] of planos.entries()) {
+      if (id === 'tube-voz') {
+        await lab.getByText('Ouvir a montagem', { exact: false }).tap();
+        await lab.getByText('Parar áudio').waitFor();
+      }
       const ok = lab.locator('[data-ok]');
       assert.ok(await ok.isHidden());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

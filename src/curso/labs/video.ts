@@ -1,3 +1,4 @@
+import ondas from './ondas.json';
 import {
   type Roteiros,
   quadro,
@@ -192,7 +193,7 @@ export const video: Roteiros = {
     const queda = solo ? 8 : 5;
     return {
       historia: solo
-        ? 'A segunda tomada é mais lenta. Há uma mão no quadro até o segundo 3 e a queda acontece depois. Entregue o trecho mais curto que preserve a última ficha e a queda.'
+        ? 'A segunda tomada é mais lenta. As fichas chegam mais tarde. Entregue o trecho mais curto que preserve a última ficha e a queda.'
         : 'No corte de ontem a folha já aparecia no chão. O espectador perdeu o instante em que ela cedeu. Arraste a saída para procurar a queda, depois ajuste a entrada.',
       pedido: 'Comece na última ficha e termine na primeira imagem da queda.',
       ferramentas: [faixa('Entrada', 0, 10, 0, ' s'), faixa('Saída', 0, 10, solo ? 10 : 3, ' s')],
@@ -202,7 +203,7 @@ export const video: Roteiros = {
         return quadro(
           papel(0, n, cai) +
             `<div class="trecho"><span style="left:${a * 10}%;width:${Math.max(0, b - a) * 10}%"></span></div>`,
-          `Saída · ${b} s · ${n} fichas · ${cai ? 'caiu' : 'de pé'}\nÚltima ficha em ${queda - 1} s · queda em ${queda} s`,
+          `Saída · ${b} s · ${n} fichas · ${cai ? 'caiu' : 'de pé'}\nEntrada · ${a} s · ${a >= queda ? 'folha caída' : Math.max(0, Math.min(3, a - queda + 4)) + ' fichas'}`,
           a >= b
             ? 'A entrada precisa vir antes da saída.'
             : !cai
@@ -210,7 +211,7 @@ export const video: Roteiros = {
               : b > queda
                 ? 'Volte a saída ao primeiro quadro com a folha no chão.'
                 : a !== queda - 1
-                  ? 'A faixa azul é o que fica no vídeo. Comece no instante da terceira ficha.'
+                  ? 'Observe a contagem da entrada. Avance até a primeira imagem com três fichas e a folha ainda de pé.'
                   : 'Mesmo num corte curto, o público vê a carga completa antes da queda.',
           a === queda - 1 && b === queda,
         );
@@ -218,26 +219,28 @@ export const video: Roteiros = {
     };
   },
   'tube-voz': (solo) => {
-    const t = solo ? 7 : 4;
+    const t = solo ? 4 : 8;
     return {
       historia: solo
-        ? 'A receita entra no rádio. A cozinheira levou 0,7 segundo para terminar a primeira medida. A segunda precisa entrar assim que a primeira acabar.'
-        : 'A voz corrida juntou a distância com o peso. Na gravação, a primeira frase ainda ocupa 0,4 segundo depois do corte. Ajuste a entrada da segunda até uma terminar onde a outra começa.',
+        ? 'A receita entra no rádio. A onda azul é a primeira medida. Use o fim dela como referência. A segunda precisa entrar assim que a primeira acabar.'
+        : 'Na gravação sobre o teste, falei a quantidade de fichas por cima da distância. A linha branca marca o fim da primeira fala. Ajuste a entrada da segunda até uma terminar onde a outra começa.',
       pedido: 'Encaixe os dois trechos sem sobreposição nem silêncio extra.',
       fundo: 'radio',
-      ferramentas: [faixa('Início da segunda fala', 0, 10, solo ? 10 : 1, ' décimos')],
+      ferramentas: [faixa('Após a marca de edição', 0, 10, solo ? 10 : 1, ' décimos')],
       desenhar: (n) => {
-        const onda = (x: number, y: number, w: number, c: string) =>
-          repetir(w, (i) => {
-            const h = Math.round(2 + Math.abs(Math.sin(i * 11)) * 8);
+        const onda = (x: number, y: number, amostra: number[], c: string) =>
+          repetir(amostra.length, (i) => {
+            const h = amostra[i];
             return bloco(x + i * 2, y - h, 1, h * 2, c);
           });
         return quadro(
           svg(
             bloco(6, 13, 148, 54, cor[5]) +
-              onda(12, 30, 18 + t * 3, cor[0]) +
-              onda(48 + n * 6, 51, 20, cor[1]) +
-              bloco(48 + t * 6, 15, 1, 49, cor[4]),
+              bloco(42, 14, 1, 52, '#65829c') +
+              onda(12, 30, ondas[solo ? 2 : 0], cor[0]) +
+              onda(42 + n * 5, 51, ondas[solo ? 3 : 1], cor[1]) +
+              bloco(42 + t * 5, 15, 1, 49, cor[4]) +
+              '<rect data-agulha visibility="hidden" x="12" y="13" width="1" height="54" fill="#59ffcc"/>',
           ),
           `${solo ? '“Duas xícaras” / “Três colheres”' : '“Quinze centímetros” / “Três fichas”'}\n${n === t ? 'Falas alinhadas' : Math.abs(n - t) * 100 + ' ms de ' + (n < t ? 'sobreposição' : 'silêncio')}`,
           n < t

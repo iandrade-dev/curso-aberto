@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço indicado pelo Astro. Para conferir o projeto, execute `npm test` e `npm run build`. Para testar as rotas no Chromium, instale Playwright com `npm install --no-save --package-lock=false playwright` e `npx playwright install chromium`. Com o site rodando, execute `node tests/navegador.mjs`. Use a variável `ORIGIN` para escolher outra origem.
+Abra o endereço indicado pelo Astro. Para conferir o projeto, execute `npm test` e `npm run build`. Para testar as rotas no Chromium, instale Playwright com `npm install --no-save --package-lock=false playwright` e `npx playwright install chromium`. Com o site rodando, execute `node tests/navegador.mjs`. Execute também `node tests/labs.mjs` para percorrer os experimentos e `node tests/web.mjs` para o projeto do cinema. Use a variável `ORIGIN` para escolher outra origem.
 
 ## Como contribuir
 
@@ -28,6 +28,8 @@ Para enviar código ou conteúdo, faça um fork, crie uma branch e abra uma pull
 | Quero melhorar | Por onde começar |
 |---|---|
 | Textos, fontes e práticas | [Catálogo](src/data/curso-aulas.json) e [ordem das trilhas](src/data/curso.ts) |
+| Experimentos em duas rodadas | [Roteiros, controles e arte](src/curso/labs) e [testes de cada pedido](tests/labs.mjs) |
+| Cinema na Praça | [Ensaios](src/scripts/sala-web.ts), [projeto](src/scripts/projeto-web.ts) e [testes](tests/web.mjs) |
 | Cenas e controles | [Componentes](src/components/curso), [cenas](src/curso) e [seleção da prática](src/scripts/curso-leitura.ts) |
 | Aula de análise da Bia | [Roteiro e dados](src/curso/cliques) e [interação](src/scripts/relatorio-cliques.ts) |
 | Entrega de legenda | [Cena](src/components/curso/Entrega.astro) e [lógica](src/curso/entrega.ts) |

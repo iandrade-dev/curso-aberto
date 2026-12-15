@@ -1,5 +1,6 @@
+import { escuta } from './som';
 import { bia } from '../cliques/bia';
-import { retrato } from '../../scripts/nina';
+
 import { concluirNaConta, lerProgressoLocal } from '../../scripts/curso-conta';
 import bancada from '../cliques/bancada.png';
 import horta from '../cliques/horta.png';
@@ -8,24 +9,26 @@ import radio from '../cliques/radio.png';
 import type { Cena, Roteiros } from './cena';
 import './lab.css';
 
-export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], continuar?: () => void) {
+export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], pratica: string) {
   const chave = 'curso.cena.1:' + id;
   let solo = false,
     feito = false;
   try {
-    solo = !continuar && sessionStorage.getItem(chave) === 'solo';
+    solo = sessionStorage.getItem(chave) === 'solo';
   } catch {}
-  const web = id.startsWith('web-');
-  const nome = web ? 'Nina' : 'Bia';
+
+  const nome = 'Bia';
   const botao = (attr: string, label: string) => `<button type="button" ${attr}>${label}</button>`;
   const get = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   let intervalo = 0;
+  let cancelarCorte = () => {};
+  let som: ReturnType<typeof escuta> | undefined;
   const retratar = () => {
     clearInterval(intervalo);
     const canvas = get<HTMLCanvasElement>('canvas');
     let t = 0;
     const pintar = () => {
-      (web ? retrato : bia)(canvas, t);
+      bia(canvas, t);
       t += 0.12;
       if (t > 2.4) clearInterval(intervalo);
     };
@@ -33,6 +36,8 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) intervalo = window.setInterval(pintar, 120);
   };
   function montar(foco = false) {
+    cancelarCorte();
+    som?.fechar();
     const cena: Cena = roteiro(solo);
     const valores = cena.ferramentas.map((f) => f.inicio);
     root.innerHTML = `<div class="fala"><canvas width="14" height="14" aria-hidden="true"></canvas><p tabindex="-1"><strong>${nome}</strong> · ${cena.historia}</p></div>
@@ -40,7 +45,7 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
  <section><small>${solo ? 'Agora é com você' : 'Experimente'} · Simulação</small><h2>${cena.pedido}</h2>
  <div class="comandos"></div><p class="pista" role="status" aria-atomic="true"></p>
  <div class="saida">${botao('data-ok hidden', '')}${botao('data-reset', 'Recomeçar')}</div></section></div>
- <footer>${solo ? botao('data-voltar', 'Rever exemplo') : ''}${continuar ? botao('data-saltar', 'Ir direto à prática') : ''}${id === 'ia-missao' ? '' : '<a href="?modo=texto">Caderno da aula</a>'}</footer>`;
+ <footer>${solo ? botao('data-voltar', 'Rever exemplo') : ''}<a href="?modo=texto">Caderno da aula</a></footer>`;
     const imagem = get('.vista');
     imagem.style.backgroundImage =
       'url(' + { bancada, horta, cinema, radio }[cena.fundo || 'bancada'].src + ')';
@@ -54,14 +59,11 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
         imagem.dataset.ultimo = q.imagem;
       }
       get('figcaption').textContent = q.resumo;
+      get('figcaption').setAttribute('aria-live', 'polite');
       status.textContent = q.dica;
       status.dataset.pronto = String(q.pronto);
       ok.hidden = !q.pronto;
-      ok.textContent = continuar
-        ? 'Praticar no projeto →'
-        : solo
-          ? 'Concluir aula'
-          : 'Resolver outro pedido →';
+      ok.textContent = solo ? 'Concluir aula' : 'Resolver outro pedido →';
     }
     cena.ferramentas.forEach((f, i) => {
       const div = document.createElement('div');
@@ -105,6 +107,8 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
         const input = document.createElement('input');
         const output = document.createElement('span');
         input.setAttribute('aria-label', f.nome);
+        const unidade = (v: number) =>
+          id === 'tube-voz' ? (v / 10).toFixed(1).replace('.', ',') + ' s' : v + (f.unidade || '');
         if (f.campo) {
           input.type = 'text';
           input.inputMode = id === 'ia-metricas' ? 'text' : 'decimal';
@@ -114,22 +118,64 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
           input.min = String(f.min);
           input.max = String(f.max);
           input.value = String(f.inicio);
-          output.textContent = f.inicio + (f.unidade || '');
+          output.textContent = unidade(f.inicio);
         } else input.type = 'checkbox';
         label.append(f.nome, output, input);
         div.append(label);
         input.oninput = () => {
+          som?.parar();
+          cancelarCorte();
           valores[i] =
             input.type === 'checkbox'
               ? Number(input.checked)
               : input.value.trim()
                 ? Number(input.value.replace(',', '.'))
                 : NaN;
-          if (input.type === 'range') output.textContent = input.value + (f.unidade || '');
+          if (input.type === 'range') output.textContent = unidade(input.valueAsNumber);
           atualizar();
         };
       }
     });
+    if (id === 'tube-voz') som = escuta(campos, solo, () => valores[0]);
+    if (id === 'tube-montagem') {
+      const tocar = document.createElement('button');
+      tocar.type = 'button';
+      campos.append(tocar);
+      let timer = 0;
+      cancelarCorte = () => {
+        clearInterval(timer);
+        timer = 0;
+        tocar.textContent = 'Reproduzir trecho';
+      };
+      cancelarCorte();
+      tocar.onclick = () => {
+        if (timer) {
+          cancelarCorte();
+          atualizar();
+          return;
+        }
+        const [a, b] = valores;
+        if (a >= b) {
+          status.textContent = 'Escolha uma saída depois da entrada para reproduzir.';
+          return;
+        }
+        let pos = a;
+        tocar.textContent = 'Parar reprodução';
+        function quadro() {
+          const q = cena.desenhar(a, pos);
+          imagem.innerHTML = q.imagem;
+          delete imagem.dataset.ultimo;
+          get('figcaption').textContent = 'Reprodução · ' + q.resumo.split('\n')[0];
+          if (pos === b) {
+            cancelarCorte();
+            atualizar();
+          }
+          pos++;
+        }
+        timer = window.setInterval(quadro, 1000);
+        quadro();
+      };
+    }
     function mudar(nova: boolean) {
       solo = nova;
       try {
@@ -150,25 +196,32 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
       baixar.href = '#';
       get('footer').append(baixar);
     }
-    if (continuar) get('[data-saltar]').onclick = continuar;
     ok.onclick = async () => {
-      if (continuar) {
-        continuar();
-        return;
-      }
       if (!solo) {
         mudar(true);
         return;
       }
       if (feito) return;
       try {
+        cancelarCorte();
+        atualizar();
         const antes = lerProgressoLocal().includes(id);
         const saldo = await concluirNaConta(id);
         feito = true;
+        som?.fechar();
+        som = undefined;
         const prox = root.closest('article')?.querySelector<HTMLAnchorElement>('[data-proxima-aula]');
         const final = get('section');
         final.innerHTML = `<small>Aula concluída · ${antes ? 'Revisão' : '+10 moedas'}</small><h2 tabindex="-1">${status.textContent}</h2><p>Progresso salvo neste navegador. Saldo de ${saldo.coins} moedas.</p><a class="proxima" href="${prox?.href || '/curso/'}">${prox?.textContent || 'Voltar ao curso'}</a>${botao('data-repetir', 'Praticar outra vez')}`;
-        get('.fala p').textContent = cena.pedido;
+        const fora = document.createElement('details');
+        const resumo = document.createElement('summary');
+        resumo.textContent = 'Experimente fora da aula';
+        const texto = document.createElement('p');
+        texto.textContent = pratica;
+        fora.append(resumo, texto);
+        final.append(fora);
+        get('.fala p').textContent =
+          'Você resolveu o segundo pedido. Se quiser repetir a experiência com seu próprio material, deixei uma proposta abaixo.';
         get('[data-repetir]').onclick = () => mudar(false);
         get('h2').focus();
       } catch {
@@ -185,5 +238,9 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
   }
   root.hidden = false;
   montar();
-  return () => clearInterval(intervalo);
+  return () => {
+    clearInterval(intervalo);
+    cancelarCorte();
+    som?.fechar();
+  };
 }
