@@ -1235,42 +1235,33 @@
     "title": "Prepare uma produção que você consiga repetir",
     "minutes": 12,
     "phase": "Publicação e decisão",
-    "objective": "Sua tarefa é definir uma tarefa pequena e conferir se a entrega permite continuar o trabalho.",
+    "objective": "Bia vai exibir a torre de jornal na mostra. A legenda diz “madeira”. Como corrigir a palavra e deixar tudo pronto para outra pessoa revisar o tempo da fala?",
     "sections": [
       {
-        "title": "O que o próximo editor recebe?",
-        "text": "A legenda da mostra tem vídeo, texto e um instante marcado para conferência. Já o pedido para usar “a melhor tomada” deixa em aberto o que a tomada precisa mostrar. Abra os dois cartões e escolha qual tarefa está pronta para um teste com outra pessoa."
+        "title": "Por que o texto ficou preso na imagem?",
+        "text": "No vídeo da Bia, as letras foram gravadas nos próprios quadros. Quem abre esse MP4 vê a frase, mas não consegue editar a palavra como em um documento. Um vídeo também pode vir com legendas separadas. Confira que material você recebeu antes de refazer o trabalho."
       },
       {
-        "title": "Faça uma entrega pequena",
-        "text": "Entregue um trecho e combine o que vai voltar. Para uma revisão de legenda, peça o projeto editável e o vídeo exportado. A faixa no projeto permite alterar uma palavra. O arquivo exportado mostra como ela chegou ao público."
+        "title": "O que há dentro de uma legenda?",
+        "text": "Na aula, o arquivo legenda.srt guarda o número do trecho, os tempos de entrada e saída e a frase. Baixe a legenda no fim da prática e abra em um editor de texto. Ela começa no terceiro segundo e sai no quinto. O quarto segundo é um bom ponto para conferir o resultado.",
+        "example": "1\n00:00:03,000 --> 00:00:05,000\nA torre é de jornal.",
+        "exampleFormat": "code"
       },
       {
-        "title": "Quanto trabalho saiu da sua mesa?",
-        "text": "Depois do teste, registre o tempo de preparação, revisão e ajustes. Compare com o tempo que a mesma entrega levava antes. Use a diferença para decidir se vale repetir o processo no próximo episódio."
+        "title": "Salvar o texto e gerar outra cópia",
+        "text": "Na bancada simulada, salvar a correção altera a faixa. Até exportar de novo, a cópia que a Bia recebeu continua com a palavra antiga. Abra a versão entregue, procure o segundo 4 e compare com a frase na faixa."
+      },
+      {
+        "title": "Como a Lia continua amanhã?",
+        "text": "Para conferir o resultado e ajustar a duração do texto, a Lia precisa ver o vídeo e abrir a legenda. Para refazer a exportação com a legenda integrada à imagem, ela também precisaria do vídeo sem o texto antigo ou do projeto com as mídias originais. Combine a próxima ação antes de escolher os arquivos."
       }
     ],
-    "challenge": {
-      "prompt": "Bia precisa corrigir uma palavra depois da revisão da mostra. Examine o que duas pessoas devolveram. A cópia de exibição abre, mas a equipe não recebeu o projeto editável combinado. O projeto abre com a faixa de legenda e a exportação permite conferir o resultado. Qual entrega permite ajustar a palavra e verificar a próxima exportação?",
-      "options": [
-        {
-          "text": "A entrega B, abrindo o projeto e conferindo o novo vídeo.",
-          "correct": true,
-          "feedback": "O editável permite corrigir. O vídeo exportado permite validar o resultado."
-        },
-        {
-          "text": "A entrega A, porque o arquivo toca até o final.",
-          "correct": false,
-          "feedback": "Reproduzir não comprova que a equipe consegue editar a legenda."
-        }
-      ]
-    },
     "practice": {
-      "prompt": "Bia precisa corrigir uma palavra depois da revisão da mostra. Examine o que duas pessoas devolveram.",
-      "template": "Conferir o pacote A\nConferir o pacote B"
+      "prompt": "Abra uma cópia do SRT da aula. Faça a frase sair no sexto segundo. Peça a outra pessoa para conferir o horário de saída e explicar qual arquivo precisaria para mudar a montagem.",
+      "template": "Trecho para conferir\nArquivo que permite editar\nArquivo que mostra o resultado\nO que ainda falta para a próxima tarefa"
     },
     "takeaway": [
-      "Você aprendeu a definir uma tarefa pequena e conferir se a entrega permite continuar o trabalho."
+      "Uma entrega útil permite verificar o que ficou pronto e continuar o trabalho combinado."
     ],
     "sources": [
       {
@@ -1280,80 +1271,7 @@
       }
     ],
     "trackId": "tubeclub",
-    "oficina": {
-      "objeto": "ilha",
-      "guia": {
-        "titulo": "Qual etapa já pode mudar de mãos?",
-        "contexto": "O episódio precisa de uma legenda exportada e de uma decisão sobre a prova. Abra os dois cartões de trabalho.",
-        "experimentos": [
-          {
-            "acao": "Abrir o cartão de legenda",
-            "painel": [
-              "Arquivo e roteiro",
-              "Critério no cartão"
-            ],
-            "observacao": "O cartão traz o vídeo, o texto conferido e o instante em que a legenda deve aparecer. Outra pessoa consegue comparar o resultado."
-          },
-          {
-            "acao": "Abrir o cartão de prova",
-            "painel": [
-              "Escolher a prova",
-              "Sem critério"
-            ],
-            "observacao": "O cartão diz “use a melhor tomada”. Ninguém anotou como verificar se o enquadramento mostra a terceira ficha."
-          }
-        ],
-        "pergunta": "Qual tarefa você delega primeiro como um teste pequeno?",
-        "respostas": [
-          {
-            "texto": "A escolha da prova, porque o cartão é curto.",
-            "correta": false,
-            "feedback": "Para avaliar a entrega ainda falta definir o que a tomada precisa mostrar."
-          },
-          {
-            "texto": "A legenda de um trecho, conferindo o resultado com o cartão.",
-            "correta": true,
-            "feedback": "Há material de entrada, resultado esperado e um ponto de conferência."
-          }
-        ]
-      },
-      "caso": {
-        "titulo": "A cópia que volta para edição",
-        "contexto": "Bia precisa corrigir uma palavra depois da revisão da mostra. Examine o que duas pessoas devolveram.",
-        "experimentos": [
-          {
-            "acao": "Conferir o pacote A",
-            "painel": [
-              "Apenas MP4",
-              "Vídeo reproduz"
-            ],
-            "observacao": "A cópia de exibição abre, mas a equipe não recebeu o projeto editável combinado."
-          },
-          {
-            "acao": "Conferir o pacote B",
-            "painel": [
-              "Projeto e MP4",
-              "Faixa editável"
-            ],
-            "observacao": "O projeto abre com a faixa de legenda e a exportação permite conferir o resultado."
-          }
-        ],
-        "pergunta": "Qual entrega permite ajustar a palavra e verificar a próxima exportação?",
-        "respostas": [
-          {
-            "texto": "A entrega B, abrindo o projeto e conferindo o novo vídeo.",
-            "correta": true,
-            "feedback": "O editável permite corrigir. O vídeo exportado permite validar o resultado."
-          },
-          {
-            "texto": "A entrega A, porque o arquivo toca até o final.",
-            "correta": false,
-            "feedback": "Reproduzir não comprova que a equipe consegue editar a legenda."
-          }
-        ]
-      },
-      "fecho": "Você aprendeu a definir uma tarefa pequena e conferir se a entrega permite continuar o trabalho."
-    }
+    "formato": "entrega"
   },
   {
     "id": "tube-escala-conta",

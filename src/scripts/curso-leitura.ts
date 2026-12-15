@@ -93,7 +93,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
     pratica.append(roteiro);
     corpo.append(pratica);
 
-    if (aula.oficina || biblioteca || relatorio) {
+    if (aula.oficina || aula.formato === 'entrega' || biblioteca || relatorio) {
       const jogar = elemento('a', 'Voltar à prática', 'leitura-botao');
       jogar.href = location.pathname;
       corpo.append(jogar);
@@ -278,7 +278,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
       } else exibir(lesson);
       entrada.hidden = true;
       corpo.hidden = false;
-      if (jogoLink) jogoLink.hidden = !(jogo || lesson.oficina || biblioteca || relatorio);
+      if (jogoLink) jogoLink.hidden = !(jogo || lesson.oficina || lesson.formato === 'entrega' || biblioteca || relatorio);
     } catch (erro) {
       ocultarJogo();
       corpo.hidden = true;
