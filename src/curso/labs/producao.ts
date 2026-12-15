@@ -179,7 +179,7 @@ export const producao: Roteiros = {
       faixa('Duração total', 18, 24, solo ? 22 : 24, ' s'),
     ],
     desenhar: (azul, som, t) => {
-      const bom = (solo ? azul && som : azul && !som) && t === 24;
+      const bom = !!azul && !!som === solo && t === 24;
       const faixaTempo = (y: number, a: number, m: number, n: number) =>
         bloco(8, y, 18, 9, a ? cor[0] : cor[4]) +
         bloco(26, y, (n - 3) * 6, 9, cor[2]) +

@@ -2,6 +2,30 @@ import assert from 'node:assert/strict';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const roteiros = {
+  'ia-ambiente': [
+    [1, 11],
+    [1, 12],
+  ],
+  'ia-memoria': [
+    [1, 1, 1],
+    [1, 1, 1],
+  ],
+  'ia-instrumentos': [
+    [1, 14],
+    [0, 3],
+  ],
+  'ia-metricas': [
+    [1, 1.1],
+    [1, -0.3],
+  ],
+  'ia-guardrails': [
+    [12, 1],
+    [8, 3],
+  ],
+  'ia-entrega': [
+    [1, 1, 11],
+    [2, 1, 12],
+  ],
   'imperio-da-referencia-a-pauta': [[1], [1, 110]],
   'imperio-direcao-de-cena': [[45], [122]],
   'imperio-edicao-em-camadas': [[18], [53]],
@@ -44,7 +68,11 @@ try {
       for (const [i, n] of valores.entries()) {
         if (n === null) continue;
         const item = lab.locator('.comandos>div').nth(i);
-        if (await item.locator('button').count()) await item.locator('button').nth(n).tap();
+        if (await item.locator('a').count()) {
+          await item.locator('a').first().focus();
+          if (n) await page.keyboard.press('Tab');
+          await page.keyboard.press('Enter');
+        } else if (await item.locator('button').count()) await item.locator('button').nth(n).tap();
         else {
           const input = item.locator('input');
           const tipo = await input.getAttribute('type');

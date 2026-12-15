@@ -31,6 +31,13 @@ try {
         .first()
         .waitFor();
       await page.evaluate(() => document.fonts.ready);
+      if (id === 'ia-missao') {
+        await page.tap('[data-terminal]');
+        await page.tap('[data-acao=menu-0]');
+        await page.tap('[data-acao=menu-1]');
+        await page.tap('[data-acao=observar]');
+        await page.locator('[data-acao=preparar]').waitFor();
+      }
       if (id === 'tube-escala') {
         const testar = () => page.tap('[data-testar]');
         await testar();

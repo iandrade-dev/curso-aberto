@@ -2,6 +2,7 @@
 export type Controle = {
   nome: string;
   opcoes?: string[];
+  links?: string[];
   min?: number;
   max?: number;
   inicio: number;

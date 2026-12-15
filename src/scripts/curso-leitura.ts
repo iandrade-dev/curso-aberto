@@ -244,10 +244,12 @@ function montarLeitura(raiz: HTMLElement, id: string) {
         biblioteca.hidden = false;
         return;
       }
-      if (id.startsWith('imperio-') && !modoTexto) {
+      if ((id.startsWith('imperio-') || id.startsWith('ia-')) && !modoTexto) {
         if (jogador !== usuario) {
           const { abrir } = await import('../curso/labs/lab');
-          const { producao } = await import('../curso/labs/producao');
+          const producao = id.startsWith('ia-')
+            ? (await import('../curso/labs/ia')).ia
+            : (await import('../curso/labs/producao')).producao;
           fecharJogo = abrir(lab, id, producao[id]);
           jogador = usuario;
         }

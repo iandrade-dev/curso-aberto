@@ -66,7 +66,24 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
     cena.ferramentas.forEach((f, i) => {
       const div = document.createElement('div');
       campos.append(div);
-      if (f.opcoes) {
+      if (f.links) {
+        div.setAttribute('role', 'navigation');
+        div.setAttribute('aria-label', f.nome);
+        f.links.forEach((nome, j) => {
+          const a = document.createElement('a');
+          a.href = '#destino-feira';
+          a.textContent = nome;
+          a.onclick = (e) => {
+            e.preventDefault();
+            valores[i] = j + 1;
+            atualizar();
+            get('figcaption').focus({ preventScroll: true });
+          };
+          div.append(a);
+        });
+        get('figcaption').id = 'destino-feira';
+        get('figcaption').tabIndex = -1;
+      } else if (f.opcoes) {
         div.setAttribute('role', 'group');
         div.setAttribute('aria-label', f.nome);
         div.innerHTML =
@@ -89,8 +106,8 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
         const output = document.createElement('span');
         input.setAttribute('aria-label', f.nome);
         if (f.campo) {
-          input.type = 'number';
-          input.inputMode = 'decimal';
+          input.type = 'text';
+          input.inputMode = id === 'ia-metricas' ? 'text' : 'decimal';
           input.step = 'any';
         } else if (f.max !== undefined) {
           input.type = 'range';
@@ -102,7 +119,12 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
         label.append(f.nome, output, input);
         div.append(label);
         input.oninput = () => {
-          valores[i] = input.type === 'checkbox' ? Number(input.checked) : input.valueAsNumber;
+          valores[i] =
+            input.type === 'checkbox'
+              ? Number(input.checked)
+              : input.value.trim()
+                ? Number(input.value.replace(',', '.'))
+                : NaN;
           if (input.type === 'range') output.textContent = input.value + (f.unidade || '');
           atualizar();
         };
@@ -117,6 +139,17 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
     }
     if (solo) get('[data-voltar]').onclick = () => mudar(false);
     get('[data-reset]').onclick = () => montar(true);
+    if (id === 'ia-entrega') {
+      const baixar = document.createElement('a');
+      baixar.download = 'entrega.txt';
+      baixar.textContent = 'Baixar nota';
+      baixar.onclick = () => {
+        baixar.href =
+          'data:text/plain;charset=utf-8,' + encodeURIComponent(get('figcaption').textContent || '');
+      };
+      baixar.href = '#';
+      get('footer').append(baixar);
+    }
     if (continuar) get('[data-saltar]').onclick = continuar;
     ok.onclick = async () => {
       if (continuar) {

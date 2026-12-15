@@ -4,8 +4,8 @@ import type { EstadoEconomiaFeira } from './feira-economia';
 import { criarSessaoFeira } from './feira-sessao';
 
 const roteiro = {
-  chegada: ['Chegada', 'Bem-vindo à feira!', 'Lia precisa achar o horário do turno dela. Abra o site da feira. Você vai descobrir o que mudar, pedir a mudança à IA e testar o que ela entregou.'],
-  terminal: ['Chegada', 'Onde Lia vai clicar?', 'O site tem três links. O horário fica em “Agenda”. Veja o que Lia escolhe quando pedem que encontre o próximo turno.'],
+  chegada: ['Chegada', 'A barraca abre amanhã', 'Lia já se inscreveu para ajudar na feira. Antes de sair do trabalho, ela precisa combinar a troca de turno com outra pessoa. Abra o terminal e acompanhe a primeira tentativa dela.'],
+  terminal: ['Chegada', 'Onde está minha escala?', 'Explore o menu antes de pedir uma mudança à IA. Em qual tela aparece o turno? Compare seu caminho com o de Lia.'],
   clique: ['Chegada', 'Lia escolheu “Inscrição”.', 'Ela já é voluntária. O horário estava certo, mas o nome “Agenda” não ajudou Lia a encontrá-lo.'],
   pedido: ['Pedido à IA', 'O que a IA deve mudar?', 'A equipe pediu para “melhorar o site”. Qual pedido ajuda Lia e mantém a escala que já funciona?'],
   teste: ['Pedido à IA', 'Como saber se ficou mais fácil?', 'Depois da troca de nome, como você testaria se outra pessoa consegue encontrar o turno sozinha?'],
@@ -309,7 +309,23 @@ function iniciarFeira(raiz: HTMLElement) {
         botao('extra','Jogar meu desafio extra', abrirExtra, 'secundaria').hidden = true;
         if (s.concluida) botao('resultado','Voltar ao meu resultado', () => {s.treino = false; ir('fim');}, 'secundaria');
         break;
-      case 'terminal': seguir('observar','Ver o primeiro clique de Lia','clique'); break;
+      case 'terminal': {
+ const ver=botao('observar','Ver o primeiro clique de Lia',()=>ir('clique'),'principal')
+ ver.hidden=true
+ for(const [i,texto] of ['Inscrição','Agenda','Ajuda'].entries()){
+ const b=botao('menu-'+i,texto,()=>{
+ const achou=i===1
+ const destino=['Ficha de inscrição em branco','Terça, 14h','Contato da organização'][i]
+ retorno.textContent=destino+'. '+(achou?'Você achou o turno. Será que Lia tentou o mesmo link?':'A escala fica em outra seção. Experimente outro link.')
+ el('[data-local]').textContent=destino
+ palco.desenhar(achou?{plano:'teste',resultado:'turno',destino}:{plano:'terminal',rotulo:'Agenda',resultado:i===0?'clicou-inscricao':'menu'})
+ el('[data-vista]').setAttribute('aria-label',destino)
+ ver.hidden=!achou
+ })
+ acoes.insertBefore(b,ver)
+ }
+ break
+ }
       case 'clique': seguir('preparar','Preparar o pedido à IA','pedido'); break;
       case 'pedido':
         botao('cores','Trocar as cores do calendário', () => { retorno.textContent = 'O calendário mudaria de cor, mas o nome que confundiu Lia continuaria no menu.'; });

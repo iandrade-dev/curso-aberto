@@ -150,7 +150,7 @@
   width: 100%;
   height: 40px;
 }
-[data-lab] [type='number'] {
+[data-lab] [type='text'] {
   font: inherit;
   width: 6rem;
   padding: 0.5rem;
@@ -288,5 +288,18 @@
   [data-lab] * {
     animation: none !important;
     transition: none !important;
+  }
+}
+[data-lab] [role='navigation'] a {
+  padding: 0.65rem 0.45rem;
+  min-height: 44px;
+}
+[data-lab] .visor {
+  animation: abrirTela 0.28s steps(6);
+}
+@keyframes abrirTela {
+  from {
+    transform: translateY(6px);
+    opacity: 0.55;
   }
 }
