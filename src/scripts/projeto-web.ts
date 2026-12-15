@@ -1,5 +1,6 @@
 import { criarEnsaio } from './ensaio-web';
-import { projetor } from './projecao';
+import { abrirSala } from './sala-web';
+import { projetor, type Quadro } from './projecao';
 import { criarCabine, painel, ensaio } from './cabine-clone';
 import type { Aula } from '../data/curso';
 import { retrato } from './nina';
@@ -32,6 +33,19 @@ export function montarProjeto(root: HTMLElement, aula: Guia, usuario: string, sa
   let inicio = 0;
   let labor: ReturnType<typeof criarEnsaio> | undefined;
   let cena: ReturnType<ReturnType<typeof criarEnsaio>['cena']> | undefined;
+  let quadroSala: Quadro | undefined;
+  function inicioSala(foco = false) {
+    quadroSala = undefined;
+    cena = undefined;
+    labor = undefined;
+    root.dataset.pausa = String(!movimento);
+    abrirSala(root, aula, (q) => {
+      quadroSala = q;
+      inicio = tempo;
+      desenhar();
+    });
+    if (foco) get('.bib-fala p').focus();
+  }
   function amostra() {
     const arte = '<canvas width="360" height="144" data-praca aria-hidden="true"></canvas>';
     if (final) return arte;
@@ -54,7 +68,8 @@ export function montarProjeto(root: HTMLElement, aula: Guia, usuario: string, sa
     if (cabine && maquina) cabine(maquina, passo, movimento ? tempo : 2, ativo);
     if (nina) retrato(nina, movimento ? tempo : 0);
     const proj = root.querySelector<HTMLCanvasElement>('[data-projecao]');
-    if (proj && cena) projetar(proj, cena.quadro, tempo, movimento ? tempo - inicio : 2);
+    if (proj && quadroSala) projetar(proj, quadroSala, tempo, movimento ? tempo - inicio : 2);
+    else if (proj && cena) projetar(proj, cena.quadro, tempo, movimento ? tempo - inicio : 2);
     if (tela) {
       praca(tela, tempo, true);
       if (final && id === 'web-publicar') {
@@ -66,9 +81,9 @@ export function montarProjeto(root: HTMLElement, aula: Guia, usuario: string, sa
         c.textAlign = 'center';
         c.fillText('CINEMA NA PRAÇA', 178, 55);
         c.fillStyle = '#eaf1fb';
-        c.fillText('Site criado por', 178, 72);
+        c.fillText('Sessão de sábado', 178, 72);
         c.fillStyle = '#72e4bd';
-        c.fillText(usuario, 178, 86, 132);
+        c.fillText('20h', 178, 86, 132);
       }
     }
   }
@@ -85,8 +100,8 @@ export function montarProjeto(root: HTMLElement, aula: Guia, usuario: string, sa
       .join('  /  ');
     get('[data-http]').textContent = cena.retorno;
     for (const [id, label] of cena.acoes) get('[data-acao="' + id + '"]').textContent = label;
-    get('[data-pratica]').hidden = !cena.pronto;
-    get('[data-espera]').hidden = cena.pronto;
+    get('[data-pratica]').hidden = passo === sections.length && !cena.pronto;
+    get('[data-espera]').hidden = cena.pronto || passo < sections.length;
     get('[data-pista]').textContent = cena.pista;
     if (id === 'web-commit' && passo === sections.length) {
       const registrado = cena.quadro.valores[1] === 'salvo';
@@ -96,6 +111,7 @@ export function montarProjeto(root: HTMLElement, aula: Guia, usuario: string, sa
     desenhar();
   }
   function mostrar(foco = true) {
+    quadroSala = undefined;
     inicio = tempo = 0;
     labor = undefined;
     cena = undefined;
@@ -111,6 +127,17 @@ export function montarProjeto(root: HTMLElement, aula: Guia, usuario: string, sa
       : `<h2>Confira no seu projeto</h2><p>${texto(aula.practice.prompt)}</p><details><summary>Algo deu errado?</summary><p>${texto(aula.practice.template)}</p></details>
    <p>Marque a aula quando conseguir repetir esse resultado. Você pode voltar depois sem perder este passo.</p>
    <div class="web-botoes">${anterior}${botao('concluir', 'Consegui · Concluir aula')}</div>`;
+    const guia =
+      fim && !final
+        ? '<details class="passos-reais" open><summary>Faça no computador · instruções e arquivos</summary>' +
+          sections
+            .map(
+              (s, j) =>
+                `<details><summary>${j + 1}. ${texto(s.title)}</summary><p>${texto(s.text)}</p>${s.example ? `<pre tabindex="0"><code>${texto(s.example)}</code></pre>` : ''}${s.url?.startsWith('https://') && s.acao ? `<a class="web-link" href="${s.url}" target="_blank" rel="noopener noreferrer">${texto(s.acao)} ↗</a>` : ''}</details>`,
+            )
+            .join('') +
+          '</details>'
+        : '';
     const proxima =
       root
         .closest('article')
@@ -121,11 +148,11 @@ export function montarProjeto(root: HTMLElement, aula: Guia, usuario: string, sa
     <div class="bib-fala"><canvas width="14" height="14" aria-hidden="true" data-nina></canvas><div><small>${final ? 'Aula concluída' : cabine ? 'Faça no seu computador' : fim ? 'Sua vez' : 'Cinema na Praça · Ensaio'}</small>
     <p tabindex="-1"><strong>Nina</strong> · ${texto(final ? String(aula.takeaway || aula.objective) : fim ? (cabine ? 'Compare o resultado no seu computador com a frase abaixo.' : 'Antes de encerrar, resolva este pedido do Davi na cabine.') : item.fala || aula.objective)}</p></div></div>
     <progress aria-label="Etapa atual" max="${sections.length + 1}" value="${passo + 1}"></progress>
-    <div class="web-grade ${!final && (!cabine || !fim) ? 'com-cabine' : ''}">
+    ${guia}<div class="web-grade ${!final && (!cabine || !fim) ? 'com-cabine' : ''}">
     ${!cabine && !final ? '<aside><div class="web-amostra">' + amostra() + '</div></aside>' : ''}
     <div class="web-tarefa">${!cabine && !final ? `<div data-espera><small>${fim ? 'Desafio final' : 'Passo ' + (passo + 1) + ' de ' + sections.length}</small><h2>${item ? texto(item.title) : 'Aplique o que aprendeu'}</h2><p data-pista></p></div>` : ''}<div data-pratica>${!cabine && !fim && !final ? '<small>Agora no seu computador</small> ' : ''}${final ? `<h2>${id === 'web-publicar' ? 'Seu cinema está no ar!' : 'Aula concluída!'}</h2><a class="bib-proxima" data-bib-proxima href="${proxima}">${id === 'web-publicar' ? 'Voltar às trilhas' : 'Próxima aula →'}</a>` : tarefa}</div><p role="status" data-registro></p></div>
     ${cabine || final ? `<aside><div class="web-amostra">${amostra()}</div>${final ? '' : '<small>Exemplo da aula. As mudanças aqui ficam só nesta tela.</small>'}</aside>` : ''}</div>
-    <div class="bib-rodape">${!cabine && passo && !final ? botao('voltar', '← Voltar', true) : ''}${botao('pausa', movimento ? 'Pausar animação' : 'Animar', true)}<a href="?modo=texto">Caderno da aula</a></div>
+    <div class="bib-rodape">${!final ? botao('sala', 'Voltar à cena', true) : ''}${!cabine && passo && !final ? botao('voltar', '← Voltar', true) : ''}${botao('pausa', movimento ? 'Pausar animação' : 'Animar', true)}<a href="?modo=texto">Caderno da aula</a></div>
    </div>`;
     ativo = false;
     if (cabine && !fim) ensaio(root, passo, false);
@@ -154,8 +181,24 @@ export function montarProjeto(root: HTMLElement, aula: Guia, usuario: string, sa
       atualizar(btn.dataset.acao);
       return;
     }
+    if (!btn.dataset.acao) return;
     const registro = get('[data-registro]');
     switch (btn.dataset.acao) {
+      case 'sala':
+        inicioSala(true);
+        return;
+      case 'guia':
+        passo = 0;
+        mostrar();
+        return;
+      case 'resultado':
+        passo = sections.length;
+        try {
+          localStorage.setItem(chave, String(passo));
+        } catch {}
+        mostrar();
+        get('.passos-reais summary').focus();
+        return;
       case 'ensaiar':
         ativo = !ativo;
         tempo = 0;
@@ -216,7 +259,8 @@ export function montarProjeto(root: HTMLElement, aula: Guia, usuario: string, sa
     }
   }
   root.addEventListener('click', clique);
-  mostrar(false);
+  if (passo === 0) inicioSala();
+  else mostrar(false);
   animar();
   return () => {
     vivo = false;

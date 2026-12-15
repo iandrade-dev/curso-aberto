@@ -26,7 +26,7 @@ try {
       await page.goto(url);
       await page
         .locator(
-          '[data-lista-curso],#ponte,[data-feira],[data-lab]:visible,[data-oficina]:visible,[data-biblioteca]:visible,[data-prova-jogo]:visible,[data-relatorio-cliques]:visible,[data-entrega]:visible',
+          '[data-lista-curso],#ponte,[data-feira],[data-lab]:visible,[data-biblioteca]:visible,[data-prova-jogo]:visible,[data-relatorio-cliques]:visible,[data-entrega]:visible',
         )
         .first()
         .waitFor();
@@ -36,7 +36,53 @@ try {
         await page.tap('[data-acao=menu-0]');
         await page.tap('[data-acao=menu-1]');
         await page.tap('[data-acao=observar]');
-        await page.locator('[data-acao=preparar]').waitFor();
+        for (const a of [
+          'preparar',
+          'renomear',
+          'livre',
+          'enviar',
+          'abrir-preview',
+          'abrir-turno',
+          'desafio',
+          'versao-a',
+          'abrir-destino',
+          'versao-b',
+          'abrir-destino',
+        ]) {
+          await page.tap('[data-acao="' + a + '"]');
+        }
+        await page.check('[name=entrega][value=b]');
+        await page.tap('[data-acao=confirmar]');
+        await page.waitForFunction(() =>
+          JSON.parse(localStorage.getItem('chaminha-v3-done') || '[]').includes('ia-missao'),
+        );
+      }
+      if (id === 'tube-prova') {
+        for (const a of [
+          'abrir-pauta',
+          'pauta-professora',
+          'vao-15',
+          'plano-aberto',
+          'par-mais',
+          'par-mais',
+          'par-mais',
+          'filmar-ponte',
+          'ir-horas',
+          'hora-simples',
+          'ir-app',
+          'app-a-menu',
+          'app-a-horario',
+          'app-b-horario',
+          'filmar-app',
+          'app-evidencia',
+          'concluir',
+        ]) {
+          await page.tap('[data-prova-acao="' + a + '"]');
+        }
+        await page.tap('[data-prova-concluir]');
+        await page.waitForFunction(() =>
+          JSON.parse(localStorage.getItem('chaminha-v3-done') || '[]').includes('tube-prova'),
+        );
       }
       if (id === 'tube-escala') {
         const testar = () => page.tap('[data-testar]');

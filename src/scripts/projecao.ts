@@ -40,7 +40,7 @@ export function projetor() {
     if (q.tipo === 'cartaz') {
       const cor = q.cor || luz;
       r(106, 39, 144, 58, q.aceso ? '#0a1830' : papel);
-      letra(q.valores[0], 178, 58 + 10 * (1 - p) ** 3, 12, q.aceso ? cor : tinta, 139);
+      letra(q.valores[0], 178, 58 - 5 * (1 - p) ** 3, 12, q.aceso ? cor : tinta, 139);
       letra(q.valores[1], 178, 73, 9, q.aceso ? papel : tinta);
       letra(q.valores[2] || '', 178, 88, 8, q.aceso ? verde : tinta, 136);
       return;

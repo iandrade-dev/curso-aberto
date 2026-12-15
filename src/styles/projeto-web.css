@@ -160,3 +160,61 @@
 .web-grade:has(.web-mesa) [data-espera] {
   padding: 16px 0;
 }
+.sala [data-telas] {
+  margin: 0.75rem 1rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.sala .ferramentas {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sala label {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+}
+.sala h2 {
+  font: 700 1.6rem/1.1 var(--display);
+  margin: 0.5rem 0 1rem;
+}
+[data-biblioteca] .sala input[type='text'] {
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+}
+[data-biblioteca] .sala input[type='checkbox'] {
+  width: 1.4rem;
+  accent-color: var(--ceu);
+}
+.sala .web-amostra {
+  position: sticky;
+  top: 0.5rem;
+}
+.passos-reais {
+  padding: 0 1rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.7rem;
+  background: var(--bg-2);
+}
+.passos-reais summary {
+  font-weight: 650;
+}
+.passos-reais details {
+  border-top: 1px solid var(--linha);
+}
+.passos-reais pre {
+  background: var(--bg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .sala .web-amostra {
+    position: static;
+  }
+}

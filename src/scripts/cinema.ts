@@ -47,7 +47,7 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
   function fala() {
     switch (cena) {
       case 'abertura':
-        return 'O cartaz que você montou já abre no navegador. Daqui a uma hora começa a sessão. O Davi acabou de acender o projetor e pediu para conferir a página no celular.';
+        return 'Na praça, Davi está montando o projetor. Antes de chamar as famílias, ele quer conferir o cartaz no celular. O programa que entrega a página, o servidor, está ligado no meu computador.';
       case 'convite':
         return 'Eu já liguei um programa no meu computador que entrega a página ao navegador. Copiei o endereço que ele me deu. Será que o Davi consegue abrir também?';
       case 'mensagem':
@@ -108,8 +108,8 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
     switch (cena) {
       case 'abertura':
         return (
-          '<h2>Uma tela entre as árvores</h2><p>As cadeiras estão postas. Ainda falta uma coisa antes de receber o público.</p>' +
-          proximo('Ouvir o pedido do Davi →')
+          '<h2>Um link para a cabine</h2><p>No meu computador, localhost:3000 abre o cartaz. Veja onde o celular procura a página ao receber esse endereço.</p>' +
+          b('enviar', 'Enviar localhost:3000 ao Davi')
         );
       case 'convite':
         return (
@@ -129,7 +129,7 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
             : 'Na máquina da Nina, o servidor já está ligado. Veja o que acontece ao mudar de aparelho.') +
           '</p><div class="cine-controles">' +
           b('trocar', conectado ? 'Voltar ao computador' : 'Testar no celular', conectado) +
-          (conectado ? proximo('Ligar meu servidor') : '') +
+          proximo('Ligar meu servidor') +
           '</div>'
         );
       case 'arquivo':
@@ -289,6 +289,20 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
       alvo.textContent = pausa ? 'Animar cena' : 'Pausar cena';
       return;
     }
+    if (acao === 'enviar') {
+      cena = 'caminho';
+      conectado = true;
+      feedback = 'O celular procurou o servidor dentro dele mesmo. Compare com o computador da Nina.';
+      render();
+      return;
+    }
+    if (acao === 'voltar' && cena === 'caminho') {
+      cena = 'abertura';
+      conectado = false;
+      feedback = '';
+      render();
+      return;
+    }
     if (acao === 'proximo') return ir(1);
     if (acao === 'voltar') return ir(-1);
     if (acao === 'salvar') {
@@ -314,7 +328,12 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
           ? 'O telefone procurou nele mesmo. Não há servidor no celular.'
           : 'O pedido ficou no computador. Falta ligar o servidor da cabine.';
     }
-    if (acao === 'trocar') conectado = !conectado;
+    if (acao === 'trocar') {
+      conectado = !conectado;
+      feedback = conectado
+        ? 'Celular · nenhum servidor respondeu.'
+        : 'Computador da Nina · o servidor entregou o cartaz das 19h.';
+    }
     render(false);
     const foco =
       root.querySelector<HTMLElement>('[data-acao="' + acao + '"]') ||

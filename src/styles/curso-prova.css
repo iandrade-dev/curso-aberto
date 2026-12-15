@@ -13,10 +13,10 @@
 .curso-em-jogo .leitura-sessao { margin: .2rem 0 1rem; }
 
 .prova-jogo {
-  --prova-tinta: #eee8d8;
-  --prova-luz: #f1bf7d;
-  --prova-base: #1b2435;
-  --prova-linha: #465266;
+  --prova-tinta: var(--texto);
+  --prova-luz: var(--ceu);
+  --prova-base: var(--bg-2);
+  --prova-linha: var(--linha);
   color: var(--prova-tinta);
 }
 .prova-guia {

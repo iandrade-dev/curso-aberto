@@ -1,7 +1,7 @@
 .aula-estudio .feira {
-  --ouro: #ffd18a;
-  --papel: #f9f2e5;
-  --linha-feira: #425063;
+  --ouro: var(--ceu);
+  --papel: var(--texto);
+  --linha-feira: var(--linha);
   --muted-feira: #b9c8d0;
   color: var(--papel);
   max-width: 78rem;
@@ -20,8 +20,8 @@
 .feira-coracao, .feira-moeda { display: inline-block; width: 14px; height: 14px; margin-right: 2px; }
 .feira-coracao { background: #fa9f91; clip-path: polygon(0 15%,17% 15%,17% 0,38% 0,38% 15%,62% 15%,62% 0,83% 0,83% 15%,100% 15%,100% 55%,82% 55%,82% 72%,65% 72%,65% 88%,50% 100%,34% 88%,34% 72%,18% 72%,18% 55%,0 55%); }
 .feira-moeda { border: 2px solid #a77941; background: #ffdb89; clip-path: polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%); }
-.feira-mesa { display: grid; grid-template-columns: minmax(0, 1.66fr) minmax(17rem, 1fr); border: 1px solid var(--linha-feira); background: #142330; box-shadow: 0 12px 38px #070e1744; }
-.feira-quadro { margin: 0; align-self: start; min-width: 0; background: #0e1721; }
+.feira-mesa { display: grid; grid-template-columns: minmax(0, 1.66fr) minmax(17rem, 1fr); border: 1px solid var(--linha-feira); background: var(--bg-2); box-shadow: 0 12px 38px #070e1744; }
+.feira-quadro { margin: 0; align-self: start; min-width: 0; background: var(--bg); }
 .feira-palco { position: relative; aspect-ratio: 16 / 9; background: #232e40; }
 .feira-palco canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 .feira-quadro figcaption { padding: .58rem .9rem; color: var(--muted-feira); font: .75rem/1.25 var(--mono, monospace); }

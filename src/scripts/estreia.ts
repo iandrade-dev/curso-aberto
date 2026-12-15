@@ -54,7 +54,10 @@ export function montarEstreia(
     if (!git)
       switch (i) {
         case 0:
-          return '<div class="bilhete"><small>Davi · Cabine de projeção</small><strong>“Nina, a sessão é às 19h. Dá uma olhada no convite que mandei?”</strong></div>';
+          return (
+            '<div class="bilhete"><small>Davi · Cabine de projeção</small><strong>“A sessão é às 19h. O convite que recebi está certo?”</strong></div>' +
+            botao('conferir', 'Projetar convite do Davi')
+          );
         case 1:
           return cartaz('Convite recebido por Davi', '18');
         case 2:
@@ -216,7 +219,7 @@ export function montarEstreia(
   <div class="bib-rodape">${i ? botao('voltar', '← Voltar', true) : ''}${botao('pausa', pausa ? 'Animar cena' : 'Pausar cena', true)}<a href="?modo=texto">Caderno da aula</a></div>`;
     get('h2').textContent = item.title;
     get('[data-fala]').textContent = item.text;
-    if ((git && i < 2) || (!git && i === 3)) bot('seguir').hidden = true;
+    if ((!git && i === 0) || (git && i < 2) || (!git && i === 3)) bot('seguir').hidden = true;
     else if (!ensaio) liberar('');
     if (!git && i === 3) {
       const campo = get<HTMLInputElement>('[data-hora-edit]');
@@ -310,15 +313,45 @@ export function montarEstreia(
     }
     if (id === 'voltar') {
       if (salvando && !root.querySelector('[data-registro]')) return;
-      i = salvando ? 0 : i - 1;
+      i = salvando || (!git && i === 2) ? 0 : i - 1;
       salvando = false;
       montar();
       return;
     }
     if (salvando) return;
+    if (id === 'conferir') {
+      get('.est-objeto').innerHTML = cartaz('Convite do Davi', '18');
+      tempo = 0;
+      pintar();
+      bot('seguir').hidden = false;
+      liberar(
+        'No telão são 18h, uma hora antes do combinado. Este convite é uma página da web. Vamos abrir o arquivo que fornece esse horário.',
+      );
+      bot('seguir').textContent = 'Abrir o arquivo do convite';
+      bot('seguir').focus();
+      return;
+    }
     if (id.startsWith('copia')) {
       const hora = id === 'copia1' ? 19 : 18;
-      get('[data-leitura]').textContent = alvo.textContent + ' · Sábado às ' + hora + 'h';
+      const lista = get('[data-leitura]');
+      if (!alvo.hasAttribute('aria-pressed')) {
+        if (!lista.querySelector('div')) lista.replaceChildren();
+        const linha = document.createElement('div');
+        linha.textContent = alvo.textContent + ' · Sábado às ' + hora + 'h';
+        linha.dataset.copia = id;
+        lista.prepend(linha);
+        alvo.setAttribute('aria-pressed', 'true');
+      } else lista.prepend(get('[data-copia=' + id + ']'));
+      tempo = 0;
+      pintar();
+      if (!pausa)
+        lista.firstElementChild?.animate(
+          [
+            { transform: 'translateX(16px)', opacity: 0 },
+            { transform: 'translateX(0)', opacity: 1 },
+          ],
+          350,
+        );
       bot('seguir').hidden = false;
       liberar(
         hora === 19
@@ -350,6 +383,11 @@ export function montarEstreia(
       return;
     }
     if (id !== 'seguir') return;
+    if (!git && i === 0) {
+      i = 2;
+      montar();
+      return;
+    }
     if (!feito) {
       if (git) {
         if (get<HTMLSelectElement>('select').value !== 'Private')
