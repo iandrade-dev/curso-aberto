@@ -19,6 +19,15 @@ const grades = [...trilhas].sort((a,b) => Number(b.id === 'web') - Number(a.id =
   return { ...trilha, grupo, modulos };
 });
 
+const episodios:Record<string,string>={
+ 'web-repositorio':'Davi recebeu um convite com a hora errada. Descubra onde corrigir a página e guarde os arquivos com o GitHub e o Git.',
+ 'web-terminal':'Nina abriu a biblioteca para os ensaios. Localize o projeto no terminal, edite o HTML, ajuste a cor no CSS e ligue o botão com JavaScript.',
+ 'web-cartaz':'Faça a primeira projeção no computador. Sirva o cartaz em localhost e descubra de onde vem uma resposta 404.',
+ 'web-commit':'O sol ainda bate na tela às 19h. Corrija o horário no histórico do Git, envie ao GitHub e publique o cartaz na Vercel.',
+ 'web-destino':'A chuva mudou a sessão para o salão. Corrija o convite, ajuste a página no celular e teste a navegação por teclado.',
+ 'web-numeros':'O painel anuncia 32 pessoas numa sala de doze. Investigue a conta, filtre sessões e valide os pedidos da bilheteria.',
+ 'web-agenda':'Dois celulares querem a última cadeira. Leia a agenda em JSON e teste como uma API local resolve a disputa.'
+}
 const projetos = [
   {
     id: 'video', title: 'Um piloto de vídeo',
@@ -47,15 +56,35 @@ const projetos = [
     {grades.map(trilha => (
       <details class="curso-trilha" id={'trilha-' + trilha.id} data-grupo-aulas open={trilha.id==='web'}>
         <summary><span>{trilha.title}</span><small>{trilha.grupo.length} aulas</small></summary>
-        {trilha.id==='web' && <div class="web-capa"><canvas data-cinema-capa width="360" height="144" aria-hidden="true"></canvas><div><h3>Cinema na Praça</h3><p>Da primeira página à última vaga da bilheteria.</p><a data-web-retomar class="curso-link curso-link-jogar" href="/curso/aulas/web-repositorio/">Começar a trilha →</a><button type="button" data-pausa-capa>Pausar cena</button></div></div>}
-        <p class="trilha-proposito">{trilha.text}</p>
+        {trilha.id==='web' && <div class="web-capa">
+          <canvas data-cinema-capa width="360" height="144" aria-hidden="true"></canvas>
+          <div>
+            <small data-web-saldo>{trilha.modulos.length} módulos</small>
+            <h3>Cinema na Praça</h3>
+            <p>{trilha.text}</p>
+            <a data-web-retomar class="curso-link curso-link-jogar" href="/curso/aulas/web-repositorio/">Começar a trilha →</a>
+            <a data-web-depois hidden href="/curso/aulas/web-destino/">Ir direto à segunda sessão →</a>
+            <button type="button" data-pausa-capa>Pausar cena</button>
+          </div>
+        </div>}
+        {trilha.id!=='web' && <p class="trilha-proposito">{trilha.text}</p>}
         <p class="trilha-materiais">{materiais[trilha.id]}</p>
+        {trilha.id==='web'&& <div class="web-seletor" data-web-seletor hidden>
+          <label>Módulo
+          <select data-web-modulo>
+          {trilha.modulos.map((m,i)=><option value={m.aulas[0].id}>{i+1}. {m.titulo}</option>)}
+          <option value="todos">Todos os módulos</option>
+          </select></label>
+          <button type="button" data-web-anterior aria-label="Módulo anterior">←</button>
+          <button type="button" data-web-proximo aria-label="Próximo módulo">→</button>
+        </div>}
         {trilha.modulos.map(modulo => (
-          <section class="trilha-modulo" data-modulo-aulas>
-            <h3>{modulo.titulo}</h3>
+          <section class="trilha-modulo" data-modulo-aulas={modulo.aulas[0].id}>
+            <h3>{modulo.titulo}{trilha.id==='web' && <small data-parcial></small>}</h3>
+            {episodios[modulo.aulas[0].id] && <p class="web-enredo">{episodios[modulo.aulas[0].id]}</p>}
             <ol class="trilha-sequencia" start={modulo.inicio}>
               {modulo.aulas.map((aula, indice) => (
-                <li data-aula-id={aula.id} data-filtro={aula.title}>
+                <li data-aula-id={aula.id} data-filtro={aula.title+' '+modulo.titulo+' '+aula.objective+' '+aula.sections.map(s=>s.title).join(' ')}>
                   <a href={'/curso/aulas/' + aula.id + '/'}>
                     <span>{aula.title}</span>
                     {(modulo.inicio === 1 && indice === 0) && <span class="trilha-comeco">Começar</span>}
@@ -91,7 +120,19 @@ const projetos = [
 <script>import '../../scripts/curso-aulas';</script>
 
 <style>
-  .web-capa { display:grid; grid-template-columns:1.25fr 1fr; gap:1.4rem; align-items:center; margin-block:1rem; background:var(--bg); border-radius:12px; overflow:hidden }
+  .web-seletor{display:flex;align-items:end;gap:.45rem;margin:1rem 0}
+  .web-seletor label{display:grid;gap:.3rem;min-width:0;max-width:100%;font-size:.92rem;color:var(--suave)}
+  .web-seletor select,.web-seletor button{background:var(--marinho-2);color:var(--texto);border:1px solid var(--linha);border-radius:.5rem;min-height:44px;min-width:0;padding:.55rem;font:inherit;cursor:pointer}
+  .web-seletor select{width:100%;max-width:100%}
+  .web-seletor button{color:var(--ceu);min-width:44px;font-weight:bold}
+  .web-seletor button:disabled{opacity:.4;cursor:default}
+  #trilha-web [data-parcial]{font:500 .9rem var(--corpo);color:var(--suave);margin-left:.9rem}
+  #trilha-web .web-enredo{max-width:68ch;color:var(--texto)}
+  .web-capa [data-web-depois]{display:block;color:var(--ceu);padding:.75rem 0}
+  .web-capa small{display:block;color:var(--ceu);margin-bottom:.4rem}
+  .web-capa div{min-width:0;overflow-wrap:anywhere}
+
+  .web-capa { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:1.4rem; align-items:center; margin-block:1rem; background:var(--bg); border-radius:12px; overflow:hidden }
   .web-capa button { display:block; background:none; border:none; padding:.7rem 0; color:var(--ceu); cursor:pointer; font:inherit }
   .web-capa canvas { width:100%; image-rendering:pixelated }
   .web-capa h3 {font:750 clamp(1.5rem,3vw,2.25rem)/1 var(--display); margin:0}

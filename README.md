@@ -6,6 +6,12 @@
 
 Experimente [investigar a taxa de cliques da Bia](https://iandrade-curso-aberto.vercel.app/curso/aulas/tube-analytics/), [corrigir uma legenda e baixar o SRT](https://iandrade-curso-aberto.vercel.app/curso/aulas/tube-escala/) ou [acompanhar uma requisição HTTP](https://iandrade-curso-aberto.vercel.app/curso/ponte/).
 
+## Cinema na Praça
+
+A [trilha Web](https://iandrade-curso-aberto.vercel.app/curso/#trilha-web) tem sete módulos. A primeira sessão vai da pasta do projeto ao site publicado. A segunda inclui acesso por teclado, programação da bilheteria, leitura de JSON, persistência local e testes. A [API de exemplo](public/curso/kit/bilheteria.mjs) roda em uma única máquina com Node.js e mantém os dados em memória até encerrar o programa.
+
+As experiências novas estão em [src/curso/praca](src/curso/praca). Para adicionar uma, registre o roteiro no catálogo com o formato `praca`, associe seu ID em [index.ts](src/curso/praca/index.ts) e inclua a sequência de teste em [tests/praca.mjs](tests/praca.mjs).
+
 ## Rodar no computador
 
 Use Node.js 24 e npm. Nenhuma chave de API ou banco é necessário.
@@ -17,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço indicado pelo Astro. Para conferir o projeto, execute `npm test` e `npm run build`. Para testar as rotas no Chromium, instale Playwright com `npm install --no-save --package-lock=false playwright` e `npx playwright install chromium`. Com o site rodando, execute `node tests/navegador.mjs`. Execute também `node tests/labs.mjs` para percorrer os experimentos e `node tests/web.mjs` para o projeto do cinema e `node tests/praca.mjs` para a segunda sessão. Use a variável `ORIGIN` para escolher outra origem.
+Abra o endereço indicado pelo Astro. Para conferir o projeto, execute `npm test` e `npm run build`. Para testar as rotas no Chromium, instale Playwright com `npm install --no-save --package-lock=false playwright` e `npx playwright install chromium`. Com o site rodando, execute `node tests/navegador.mjs`. Execute também `node tests/labs.mjs` para percorrer os experimentos e `node tests/web.mjs` para o projeto do cinema e `node tests/praca.mjs` para os fundamentos e a segunda sessão. Use `node tests/gestos.mjs` para os controles no quadro e `node tests/grade.mjs` para a retomada e a busca. Use a variável `ORIGIN` para escolher outra origem.
 
 ## Como contribuir
 
