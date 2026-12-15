@@ -139,7 +139,7 @@ export const video: Roteiros = {
   'tube-embalagem': (solo) => ({
     historia: solo
       ? 'Iara autorizou a estreia do teste de tinta. Quem abre o vídeo precisa reconhecer as duas etiquetas que viu na capa.'
-      : 'A professora veio pela capa das três fichas. Quando apertou play, viu uma rega de plantas. Vamos alinhar o que o público lê, vê e recebe.',
+      : 'Bento misturou as pastas de dois episódios. A professora esperava ver as três fichas e abriu uma rega de plantas. Vamos alinhar o que o público lê, vê e recebe.',
     pedido: 'Monte a chamada e o primeiro plano do vídeo.',
     ferramentas: [
       escolher('Título', 'Qual tinta resiste?', 'Qual dobra aguenta?'),
@@ -269,7 +269,11 @@ export const video: Roteiros = {
       const abre = !permissao || !pessoa || (pessoa === 1 && permissao === 1),
         bom = permissao === +!solo && pessoa === 2;
       return quadro(
-        abre ? papel(1, 3, false) : painel('Sessão restrita', titulo('Convite necessário')),
+        '<div class="player ' +
+          (pessoa === 2 ? 'visitante' : '') +
+          '">' +
+          (abre ? papel(1, 3, false) : painel('Sessão restrita', titulo('Convite necessário'))) +
+          '</div>',
         `Convidada · ${permissao === 2 ? 'bloqueada' : 'assiste'}\nVisitante · ${permissao ? 'bloqueado' : 'assiste'}`,
         permissao === 2
           ? 'A professora também perdeu acesso.'
@@ -303,11 +307,12 @@ export const video: Roteiros = {
         const custo = 15 + r + (m ? 15 : 25),
           ganho = base - custo;
         return quadro(
-          barras([
-            ['Manual', base, base + ' min'],
-            ['Com ferramenta', custo, custo + ' min'],
-          ]),
-          `Preparação 15 + revisão ${r} + correções ${m ? 15 : 25} minutos`,
+          '<div class="relogio" style="--feito:' +
+            (custo / base) * 360 +
+            'deg"><b>' +
+            custo +
+            ' min</b></div>',
+          `Manual · ${base} min\nPreparação 15 + revisão ${r} + correções ${m ? 15 : 25} minutos`,
           r < 20
             ? 'A revisão ainda não cobre o teste mínimo de 20 minutos.'
             : ganho < meta
@@ -322,7 +327,7 @@ export const video: Roteiros = {
   },
   'tube-direitos': (solo) => ({
     historia: solo
-      ? 'O patrocínio acabou. A rádio pediu um episódio pessoal com a faixa Sopro, cujo termo exige o nome da artista, Joana.'
+      ? 'O patrocínio acabou. Joana pediu uma cópia para ouvir em casa com a faixa Sopro, cujo termo exige o nome da artista, Joana.'
       : 'Uma papelaria vai patrocinar o episódio. Nas fichas fictícias, Sopro permite só uso pessoal e Dobra permite patrocínio com crédito. O combinado com a marca inclui identificar a parceria.',
     pedido: 'Prepare a ficha de áudio conforme o acordo.',
     ferramentas: [
@@ -341,7 +346,7 @@ export const video: Roteiros = {
         `Ficha fictícia · ${d ? 'Dobra, de Ivo' : 'Sopro, de Joana'} · ${c ? 'com crédito' : 'sem crédito'} · ${p ? 'com parceria' : 'sem parceria'}`,
         d === +solo
           ? solo
-            ? 'A rádio pediu a outra faixa.'
+            ? 'Joana pediu a outra faixa.'
             : 'O termo atual não cobre este episódio patrocinado.'
           : !c
             ? 'Inclua o nome da obra e de quem fez a música.'

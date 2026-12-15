@@ -10,7 +10,6 @@ import {
   cor,
   svg,
   painel,
-  barras,
   repetir,
 } from './cena';
 const feira = (n: number, atraso: number) =>
@@ -68,7 +67,7 @@ export const ia: Roteiros = {
     return {
       historia: solo
         ? 'A palestra saiu da sala 2. A recepção quer que o próximo agente sempre confira o mapa com zoom de 200%.'
-        : 'O agente decorou o turno da Lia. Quando o horário mudou, repetiu a terça antiga. O guia é lido a cada tarefa. O que deve continuar valendo amanhã?',
+        : 'Lia quase pegou o ônibus no dia errado. O agente repetiu o horário de terça que alguém anotou no guia da equipe. Vamos ensinar onde consultar a escala e como testar o link com teclado.',
       pedido: 'Monte o guia e simule uma troca na agenda.',
       ferramentas: [
         escolher('Origem do dado', fixo, 'Ler ' + fonte),
@@ -132,7 +131,7 @@ export const ia: Roteiros = {
   }),
   'ia-metricas': (solo) => ({
     historia: solo
-      ? 'A equipe comprimiu o cartaz. Agora ele pode abrir mais devagar. Use valores negativos se a nova versão tiver piorado.'
+      ? 'A equipe comprimiu a imagem do mapa. A recepção quer conferir se a troca economizou tempo. Use valores negativos se a nova versão tiver piorado.'
       : 'O mapa da feira demora a aparecer. A primeira resposta do servidor chega em 0,4 s nas duas versões. O que importa para Lia é quando o mapa fica visível. Aqui ele é o maior elemento da página, medido pelo LCP.',
     pedido: 'Quantos segundos a versão B economizou?',
     ferramentas: [
@@ -145,10 +144,14 @@ export const ia: Roteiros = {
       const lista = (v: number[]) => v.map((t) => (t / 10).toFixed(1).replace('.', ',')).join(' / ');
       const ganho = (a[1] - b[1]) / 10;
       return quadro(
-        barras([
-          ['A · 4G', a[1] * 2.5, lista(a)],
-          ['B · ' + (frio ? '4G' : 'Wi-Fi'), b[1] * 2.5, lista(b)],
-        ]),
+        '<div class="corrida">' +
+          [a[1], b[1]]
+            .map(
+              (tempo, i) =>
+                `<div><b>${i ? 'B' : 'A'}</b><div class="mapinha" style="--espera:${tempo / 10}s">${svg(bloco(0, 0, 160, 80, '#369b94') + bloco(30, 0, 8, 80, cor[4]) + bloco(0, 34, 160, 8, cor[4]) + bloco(104, 0, 9, 80, cor[4]) + repetir(6, (k) => bloco(46 + (k % 3) * 18, 5 + Math.floor(k / 3) * 46, 13, 20, cor[1])) + bloco(100, 29, 17, 17, cor[3]))}</div><span>${(tempo / 10).toLocaleString('pt-BR')} s</span></div>`,
+            )
+            .join('') +
+          '</div>',
         `LCP em segundos · três visitas por versão\nA · ${lista(a)}\nB · ${lista(b)}`,
         !frio
           ? 'A é uma primeira visita em 4G. Reproduza a mesma condição em B antes de comparar.'
@@ -203,7 +206,7 @@ export const ia: Roteiros = {
         const acesso = ['Público', 'Voluntário', 'Recepção'][p];
         const nota = `Prévia v${alvo} · ${acesso}\n${passos ? acao : 'Sem instruções'}\n${Number.isInteger(v) ? 'Se falhar, restaurar v' + v : 'Sem plano de retorno'}`;
         return quadro(
-          painel(...nota.split('\n')),
+          '<div class="recibo">' + nota.split('\n').join('<br>') + '</div>',
           nota,
           acesso !== perfil
             ? 'A pessoa precisa do mesmo acesso usado no teste.'

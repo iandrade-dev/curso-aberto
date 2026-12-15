@@ -1,3 +1,6 @@
+import { historia } from './historia';
+import { ligarGestos } from './gestos';
+import { retrato } from '../../scripts/nina';
 import { escuta } from './som';
 import { bia } from '../cliques/bia';
 
@@ -17,7 +20,9 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
     solo = sessionStorage.getItem(chave) === 'solo';
   } catch {}
 
-  const nome = 'Bia';
+  const nome = id.startsWith('ia-') ? 'Nina' : 'Bia';
+  const [virada, fecho] = historia[id];
+  root.dataset.episodio = id;
   const botao = (attr: string, label: string) => `<button type="button" ${attr}>${label}</button>`;
   const get = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   let intervalo = 0;
@@ -28,7 +33,7 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
     const canvas = get<HTMLCanvasElement>('canvas');
     let t = 0;
     const pintar = () => {
-      bia(canvas, t);
+      (nome === 'Bia' ? bia : retrato)(canvas, t);
       t += 0.12;
       if (t > 2.4) clearInterval(intervalo);
     };
@@ -38,6 +43,7 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
   function montar(foco = false) {
     cancelarCorte();
     som?.fechar();
+    delete root.dataset.encerrado;
     const cena: Cena = roteiro(solo);
     const valores = cena.ferramentas.map((f) => f.inicio);
     root.innerHTML = `<div class="fala"><canvas width="14" height="14" aria-hidden="true"></canvas><p tabindex="-1"><strong>${nome}</strong> · ${cena.historia}</p></div>
@@ -63,7 +69,7 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
       status.textContent = q.dica;
       status.dataset.pronto = String(q.pronto);
       ok.hidden = !q.pronto;
-      ok.textContent = solo ? 'Concluir aula' : 'Resolver outro pedido →';
+      ok.textContent = solo ? 'Concluir aula' : virada + ' →';
     }
     cena.ferramentas.forEach((f, i) => {
       const div = document.createElement('div');
@@ -176,6 +182,7 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
         quadro();
       };
     }
+    ligarGestos(id, imagem, campos);
     function mudar(nova: boolean) {
       solo = nova;
       try {
@@ -220,8 +227,9 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
         texto.textContent = pratica;
         fora.append(resumo, texto);
         final.append(fora);
-        get('.fala p').textContent =
-          'Você resolveu o segundo pedido. Se quiser repetir a experiência com seu próprio material, deixei uma proposta abaixo.';
+        get('.fala p').textContent = fecho;
+        root.dataset.encerrado = '';
+        retratar();
         get('[data-repetir]').onclick = () => mudar(false);
         get('h2').focus();
       } catch {

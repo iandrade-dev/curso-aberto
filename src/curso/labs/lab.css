@@ -341,3 +341,160 @@
   color: var(--ceu);
   font-weight: 650;
 }
+[data-lab] .toque {
+  display: block;
+  padding: 0.7rem 1rem;
+  background: var(--linha);
+  font-size: 0.95rem;
+}
+[data-lab][data-encerrado] .toque {
+  display: none;
+}
+[data-lab][data-encerrado] .vista {
+  pointer-events: none;
+}
+[data-lab] .anterior {
+  position: absolute;
+  width: 33%;
+  aspect-ratio: 2;
+  left: 1%;
+  top: 1%;
+  background: var(--bg);
+  box-shadow: 0 0 0 2px var(--ceu);
+}
+[data-lab] .anexo {
+  position: absolute;
+  bottom: 0.3rem;
+  right: 0.4rem;
+  background: #fff0c9;
+  color: var(--bg);
+  padding: 0.2rem 0.45rem;
+  font-weight: 750;
+  font-size: 0.9rem;
+  animation: anexar 0.45s steps(8);
+}
+[data-lab] .cadeira {
+  animation: acenderAssento 0.35s steps(4) backwards;
+}
+[data-lab] .corrida {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 92%;
+  gap: 0.5rem;
+}
+[data-lab] .corrida > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  background: var(--bg);
+  padding: 0.45em;
+  gap: 0.2em 0.5em;
+  border: 2px solid var(--linha);
+  font-weight: 650;
+}
+[data-lab] .mapinha {
+  position: relative;
+  aspect-ratio: 2;
+  grid-area: 1/1/2/3;
+  background: var(--linha);
+}
+[data-lab] .mapinha svg {
+  animation: carregarMapa var(--espera) steps(14);
+}
+[data-lab] .recibo {
+  background: #fff2cf;
+  color: #392943;
+  font: 700 clamp(0.9rem, 1.5vw, 1.15rem)/1.7 var(--mono);
+  padding: 1em 0.65em;
+  max-width: 95%;
+  border-block: 4px dashed #b48261;
+  animation: imprimir 0.42s steps(7);
+}
+[data-lab] .relogio {
+  height: 72%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#ffc172 var(--feito), #38668833 0), var(--linha);
+  border: 4px solid var(--bg);
+  border-radius: 50%;
+  animation: rodarTempo 0.42s steps(9);
+}
+[data-lab] .relogio b {
+  border-radius: 50%;
+  width: 77%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  font: 700 1rem var(--mono);
+}
+[data-lab] .player {
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border: 6px solid #1d2c49;
+  position: absolute;
+  inset: 6%;
+  box-shadow: 0 8px 0 #071831;
+}
+[data-lab] .player.visitante {
+  inset: 12% 17%;
+  border-radius: 1rem;
+  animation: anexar 0.4s steps(8);
+}
+[data-episodio='ia-memoria'] .visor {
+  animation: folhear 0.38s steps(7);
+}
+[data-episodio='ia-ambiente'] .visor {
+  border-radius: 0.6rem;
+  border-top: 14px solid #3d5e8d;
+  animation: anexar 0.3s steps(6);
+}
+[data-episodio='tube-direitos'] .visor {
+  background: #fff2cf;
+  color: #302434;
+  border: 3px double #7b4857;
+  animation: imprimir 0.36s steps(7);
+}
+[data-episodio='tube-direitos'] .visor b {
+  color: #743751;
+}
+@keyframes carregarMapa {
+  0%,
+  96% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+@keyframes folhear {
+  from {
+    transform: perspective(440px) rotateX(-65deg);
+    transform-origin: top;
+  }
+}
+@keyframes imprimir {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+}
+@keyframes rodarTempo {
+  from {
+    transform: rotate(-15deg);
+  }
+}
+@keyframes anexar {
+  from {
+    transform: translateY(-18px);
+    opacity: 0.4;
+  }
+}
+@keyframes acenderAssento {
+  from {
+    opacity: 0.12;
+  }
+}
+[data-lab] .toque {
+  color: var(--texto);
+}

@@ -9,7 +9,6 @@ import {
   cor,
   entrar,
   svg,
-  barras,
   repetir,
 } from './cena';
 
@@ -68,13 +67,13 @@ export const producao: Roteiros = {
     return {
       historia: solo
         ? 'O segundo corte é visto do outro lado da mesa. Na tomada anterior, o triângulo aparecia à direita, com uma pequena folga.'
-        : 'A câmera mudou de lugar. No corte, a marca verde parece saltar para o outro lado da bolinha. Quem assiste acha que a cena mudou.',
+        : 'A professora parou o vídeo e perguntou se tínhamos usado duas mesas. Na troca de câmera, o triângulo verde mudou de lado. O primeiro quadro ficou guardado no canto.',
       pedido: `Mantenha a marca à ${dir} da bolinha, sem encostar.`,
       ferramentas: [faixa('Posição da marca', 26, 134, solo ? 40 : 120)],
       desenhar: (p) => {
         const d = (p - 80) * (solo ? 1 : -1);
         return quadro(
-          estante(0, 80, p),
+          estante(0, 80, p) + '<div class="anterior">' + estante(0, 80, solo ? 118 : 42) + '</div>',
           `Plano anterior · à ${dir}\nDetalhe · ${Math.abs(p - 80) <= 19 ? 'objetos sobrepostos' : p > 80 ? 'à direita' : 'à esquerda'}`,
           d > 19
             ? 'O olhar encontra os dois objetos na mesma ordem. Essa continuidade orienta quem acompanha o corte.'
@@ -91,7 +90,7 @@ export const producao: Roteiros = {
     return {
       historia: solo
         ? 'No plano seguinte, a bolinha pulou. A legenda ficou onde ela estava a salvo no quadro anterior.'
-        : 'Aos 15 segundos o público precisa ver a bolinha mudar de cor. A legenda está na frente dela. Desligue a faixa de texto para descobrir o que ficou escondido.',
+        : 'A professora pediu legenda para passar o vídeo sem som. Justo aos 15 segundos, o texto esconde a mudança de cor que a turma veio ver. Desligue a faixa para espiar o que ficou por baixo.',
       pedido: 'Deixe a cor e a legenda visíveis juntas.',
       ferramentas: [faixa('Altura do texto', 16, 65, y), ligar('Ocultar faixa de texto')],
       desenhar: (p, off) => {
@@ -123,7 +122,8 @@ export const producao: Roteiros = {
       desenhar: (v, a) => {
         const bom = !v || v === nova;
         return quadro(
-          estante(1, 80, 0, bom ? (solo ? 56 : 18) : solo ? 24 : 43, 'LUZ AZUL', solo),
+          estante(1, 80, 0, bom ? (solo ? 56 : 18) : solo ? 24 : 43, 'LUZ AZUL', solo) +
+            (a ? '<span class="anexo">Anexo · v0' + a + '.mp4</span>' : ''),
           `${['Editor', 'v01.mp4', 'v02.mp4'][v]} · ${bom ? 'bolinha visível' : 'texto sobre a bolinha'}\nAnexo · ${['nenhum', 'v01.mp4', 'v02.mp4'][a]}`,
           !v
             ? 'Abra uma das cópias no ponto da troca.'
@@ -151,11 +151,26 @@ export const producao: Roteiros = {
         const p = (a[1] * 100) / a[0],
           q = (b[1] * 100) / b[0];
         return quadro(
-          barras([
-            ['Branca', p, a[1] + ' de ' + a[0]],
-            ['Azul', q, b[1] + ' de ' + b[0]],
-          ]),
-          'Cada barra inteira representa a sala no início. A parte colorida chegou aos 15 segundos.',
+          svg(
+            bloco(2, 5, 156, 70, cor[5]) +
+              [p, q]
+                .map((n, i) =>
+                  repetir(100, (k) => {
+                    const x = 10 + 76 * i + (k % 10) * 7,
+                      y = 10 + Math.floor(k / 10) * 6;
+                    return (
+                      '<g class="cadeira" style="animation-delay:' +
+                      Math.floor(k / 10) * 50 +
+                      'ms">' +
+                      bloco(x, y, 5, 4, k < n ? (i ? cor[0] : cor[4]) : '#395379') +
+                      bloco(x + 1, y - 1, 3, 1, k < n ? cor[1] : '#395379') +
+                      '</g>'
+                    );
+                  }),
+                )
+                .join(''),
+          ),
+          `Branca · ${a[1]} de ${a[0]} / Azul · ${b[1]} de ${b[0]}\nCada sala tem 100 assentos na escala do desenho. Os acesos representam quem chegou à troca.`,
           x !== p
             ? 'Na branca, divida quem chegou pela quantidade inicial e multiplique por 100.'
             : y !== q
