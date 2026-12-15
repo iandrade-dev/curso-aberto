@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --bg: #0a1830;
+  --bg-2: #12284a;
+  --marinho-2: #0f2444;
+  --linha: #22406b;
+  --texto: #eaf1fb;
+  --suave: #93a8c6;
+  --ceu: #6cb8ff;
+  --destaque: var(--ceu);
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --corpo: 'Figtree Variable', 'Figtree', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --max: 1280px;
+}
+/* Blog: o mesmo marinho, um tom mais fundo e calmo para leitura longa. */
+body[data-tema='blog'] {
+  --bg: #08142a;
+  --bg-2: #0f2142;
+  --linha: #1d3760;
+  --texto: #dfe8f5;
+  --suave: #8ea2bf;
+}

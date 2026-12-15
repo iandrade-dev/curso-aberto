@@ -1,0 +1,64 @@
+---
+import CursoEstudio from '../../layouts/CursoEstudio.astro';
+import '../../styles/tokens.css';
+import '../../styles/biblioteca.css';
+import '../../curso/ponte/ponte.css';
+---
+<CursoEstudio biblioteca titulo="O link da estreia" descricao="O site caiu ou só o link parou de funcionar? Acompanhe um pedido do navegador até o servidor.">
+ <article id="ponte" class="abertura">
+  <header class="titulo">
+   <div><small class="serie">Laboratório Web <span>✦</span> Episódio 01</small><h1>O link da estreia</h1></div>
+   <div class="ferramentas">
+    <button id="som" aria-pressed="false" aria-label="Ativar som" title="Som"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="ondas" d="M16 9l6 6m0-6-6 6"/></svg></button>
+    <button id="pausa" aria-label="Pausar animação" title="Pausar animação"><svg viewBox="0 0 24 24"><path id="icone" d="M8 5v14M16 5v14"/></svg></button>
+    <button id="ajuda" title="Como investigar" aria-label="Como investigar">?</button>
+   </div>
+  </header>
+  <div class="fala">
+   <canvas width="14" height="14" id="nina" aria-hidden="true"></canvas>
+   <div><strong>Nina</strong><p role="status" id="texto">Sou a Nina, cuido do site do cinema. Vamos descobrir se o site caiu ou se o problema é só neste link.</p></div>
+   <button id="dica" hidden>Uma pista</button>
+  </div>
+  <section class="jogo" aria-label="Cidade interativa">
+   <div class="mapa">
+    <canvas aria-hidden="true" id="cidade" width="432" height="184"></canvas>
+    <div class="marcas">
+     <button id="casa" aria-label="Navegador, ver o que chegou"><i></i>Navegador</button>
+     <button id="travessia" aria-label="Conexão, abrir controles"><i></i>Conexão</button>
+     <button id="cinema" aria-label="Servidor, examinar o cinema"><i></i>Servidor</button>
+    </div>
+    <div id="legenda" hidden></div>
+   </div>
+   <section id="convite" aria-labelledby="chamada">
+    <small>Cinema da Praça · 18h42</small>
+    <h2 id="chamada">Faltam 18 minutos.</h2>
+    <p>Hoje estreia o primeiro curta do Davi. Você e a Nina cuidam do site do cinema. Chega uma mensagem dele.</p>
+    <blockquote>“O link que eu mandei ontem parou de abrir. Será que o site caiu?”</blockquote>
+    <button class="principal" id="investigar">Abrir o link do Davi →</button>
+    <small>cine.example/cartaz · Simulação</small>
+   </section>
+   <form id="navegar">
+    <label for="caminho" class="endereco"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>cine.example</span><input id="caminho" value="/cartaz" aria-label="Caminho da página" maxlength="36" autocapitalize="none" autocomplete="off" spellcheck="false"/></label>
+    <button id="enviar">Abrir link <span aria-hidden="true">→</span></button>
+   </form>
+   <div id="missao"><span id="objetivo">Encontre o cartaz da estreia</span><div id="bilhetes" role="img" aria-label="Nenhum ingresso conquistado"><i></i><i></i><i></i></div></div>
+  </section>
+  <noscript>Ative o JavaScript para explorar a cidade.</noscript>
+  <div class="registro"><button id="historico"><span>Histórico de pedidos</span> <b id="contagem">0</b></button><button id="reset">↺ Recomeçar</button></div>
+  <aside id="vitoria" hidden><h2>Casa cheia!</h2><canvas width="360" height="144" id="curta" role="img" aria-label="Um avião de papel dá voltas sobre as montanhas à luz da lua."></canvas><p>O projetor está ligado. Experimente desconectar a rede quando o envelope já estiver voltando. O que chega ao navegador?</p><button id="livre">Explorar a cidade</button> <button id="testar">Testar pedidos reais</button> <a href="/curso/aulas/web-requisicao/">Investigar no navegador ↗</a></aside>
+  <details id="real">
+   <summary>Do jogo para a Web · Experimente no site real</summary>
+   <p>Aqui você sai da simulação. Há dois links para o mesmo cinema. Só um deles ainda funciona. Faça os pedidos e compare o que o navegador recebeu.</p>
+   <div class="provas"><div><button data-arquivo="cartaz">Pedir cartaz.txt</button><pre role="status"></pre></div><div><button data-arquivo="sessao">Pedir sessao.txt</button><pre role="status"></pre></div></div>
+   <p id="descoberta" hidden>Os dois pedidos chegaram. O 404 também veio do servidor. Se você estiver no computador, abra Inspecionar → Rede e repita as duas ações para ver as respostas.</p>
+  </details>
+  <details><summary>O que acontece na internet de verdade?</summary>
+   <p>O navegador pede uma página a um programa chamado servidor. O pedido segue as regras do HTTP. Ele pode dizer <code>GET /sessao</code>, ou seja, “quero consultar a página /sessao”. O servidor envia uma resposta com um código e, em geral, algum conteúdo.</p>
+   <p>Um 200 indica sucesso. Um 404 também é uma resposta. O servidor não encontrou o recurso solicitado. Sem resposta, falta investigar a conexão, o servidor ou outro ponto da viagem.</p>
+   <p>O cinema e a ponte são uma simulação. Na internet os dados viajam em partes e podem passar por vários caminhos. A cena omite a consulta de nomes, a criptografia, o cache e novas tentativas de entrega. O endereço .example é fictício.</p>
+   <p>Para ir além, leia na MDN <a href="https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">como a Web funciona</a> e o que significam <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status/200">200</a> e <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status/404">404</a>.</p>
+  </details>
+  <dialog aria-labelledby="nome"><div class="cab"><h2 id="nome"></h2><button id="fechar" aria-label="Fechar">×</button></div><div id="painel"></div></dialog>
+ </article>
+ <script>import '../../curso/ponte/jogar';</script>
+</CursoEstudio>

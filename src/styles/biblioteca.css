@@ -1,0 +1,179 @@
+body.aula-estudio.biblioteca {
+  --bg: inherit;
+  --bg-2: inherit;
+  --linha: inherit;
+  --texto: inherit;
+  --suave: inherit;
+  --destaque: var(--ceu);
+  background: var(--bg);
+  color: var(--texto);
+  font: 17px/1.45 var(--corpo);
+  margin: 0;
+}
+.biblioteca .estudio-topo {
+  background: var(--bg);
+  border-color: var(--linha);
+}
+.biblioteca .curso-leitura.wrap {
+  width: min(960px, 94%);
+  margin: auto;
+  padding: 12px 0 36px;
+}
+.biblioteca .leitura-cabecalho h1 {
+  font: 750 clamp(24px, 4vw, 39px)/1.1 var(--display);
+  letter-spacing: -0.035em;
+  margin: 6px 0 16px;
+}
+.biblioteca .leitura-ordem {
+  margin: 0;
+}
+.biblioteca .leitura-sessao {
+  display: none;
+}
+[data-biblioteca] {
+  --ink: #06132a;
+  font-size: clamp(16px, 1.65vw, 19px);
+}
+[data-biblioteca] * {
+  box-sizing: border-box;
+}
+[data-biblioteca] [hidden] {
+  display: none;
+}
+[data-biblioteca] button,
+[data-biblioteca] input {
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--ceu);
+  border: 0;
+  border-radius: 5px;
+  padding: 10px 16px;
+  min-height: 44px;
+  cursor: pointer;
+}
+[data-biblioteca] input {
+  width: 5ch;
+  padding: 5px;
+  text-align: center;
+  background: var(--texto);
+  cursor: text;
+}
+[data-biblioteca] button:hover {
+  background: var(--texto);
+}
+[data-biblioteca] :focus-visible:not(p[tabindex="-1"]) {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+[data-biblioteca] .sec {
+  background: var(--bg-2);
+  color: var(--ceu);
+  border: 1px solid var(--linha);
+}
+[data-biblioteca] .sec:hover {
+  color: var(--bg);
+}
+[data-biblioteca] p {
+  margin: 6px 0 12px;
+}
+[data-biblioteca] small {
+  color: var(--suave);
+  font-size: 0.84em;
+}
+[data-biblioteca] b,
+[data-biblioteca] a {
+  color: var(--ceu);
+}
+[data-biblioteca] h2 {
+  margin: 4px 0 12px;
+  font: 750 clamp(23px, 3vw, 32px)/1.1 var(--display);
+}
+.bib-fala {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 98px;
+  margin-bottom: 8px;
+}
+.bib-fala canvas {
+  width: 76px;
+  height: 76px;
+  image-rendering: pixelated;
+  flex: none;
+  background: var(--bg-2);
+  border-radius: 50%;
+}
+.bib-fala p {
+  margin: 2px 0;
+}
+.bib-acoes,
+.bib-rodape {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bib-rodape {
+  justify-content: space-between;
+  margin: 14px 0;
+}
+.bib-fala strong {
+  color: var(--ceu);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bib-fala canvas {
+    animation: respirar 3s ease-in-out infinite;
+  }
+  @keyframes respirar {
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .bib-fala canvas {
+    width: 52px;
+    height: 52px;
+  }
+  .bib-fala {
+    gap: 10px;
+  }
+  [data-biblioteca] button {
+    padding: 9px 11px;
+  }
+}
+[data-biblioteca] progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  accent-color: var(--ceu);
+  margin: 12px 0 18px;
+  border: 0;
+}
+[data-biblioteca] progress::-webkit-progress-bar {
+  background: var(--linha);
+}
+[data-biblioteca] progress::-webkit-progress-value {
+  background: var(--ceu);
+}
+[data-biblioteca] summary {
+  color: var(--ceu);
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 0.93em;
+}
+[data-biblioteca][data-pausa='true'] * {
+  animation: none;
+}
+[data-biblioteca] .bib-proxima {
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--ceu);
+  color: var(--ink);
+  font-weight: 750;
+  border-radius: 5px;
+}
+.biblioteca .curso-leitura:has([data-passo='fim']) .leitura-vizinhas {
+  display: none;
+}

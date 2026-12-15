@@ -1,0 +1,50 @@
+.aula-estudio .curso-leitura.com-oficina { width: min(calc(100% - 2rem), 72rem); padding-block: 1.3rem 3rem; }
+.com-oficina .leitura-cabecalho h1 { max-width: 23ch; font-size: clamp(2rem,4.2vw,3.7rem); text-wrap: balance; }
+.com-oficina .leitura-sessao { margin: .45rem 0; }
+.oficina { --mel: #ffd18a; --borda: #435665; margin-top: 1.1rem; color: #f9f2df; }
+.oficina [hidden] { display: none !important; }
+.oficina-trilho { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; padding: .55rem 0; }
+.oficina-trilho p { margin: 0; color: #e6c790; font-size: .88rem; }
+.oficina-trilho p:last-child { color: #d0d9d9; }
+.oficina-mesa { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(16rem,1fr); background: #182835; border: 1px solid var(--borda); }
+.oficina figure { min-width: 0; margin: 0; align-self: start; }
+.oficina-palco { position: relative; aspect-ratio: 16/9; background: #192b3b; }
+.oficina-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.oficina-visor { position: absolute; left: 49.5%; top: 37%; width: 40%; height: 23%; display: flex; flex-direction: column; justify-content: center; gap: 5%; pointer-events: none; color: #ffe0a1; font: 650 clamp(.72rem,1.8vw,1.18rem)/1.15 var(--mono); }
+.oficina-visor span { color: #d5e7df; font-size: .87em; }
+.oficina figcaption { min-height: 3.5rem; padding: .8rem 1rem 0; line-height: 1.45; color: #dfebe9; }
+.oficina-instrumentos { display: flex; gap: .45rem; flex-wrap: wrap; padding: .65rem 1rem 1rem; }
+.oficina button { min-height: 44px; font: 650 1rem/1.3 var(--sans); text-align: left; border: 1px solid #697b87; background: #223947; color: #faf5e8; border-radius: 3px; padding: .6rem .85rem; cursor: pointer; }
+.oficina-instrumentos button { flex: 1 1 7.5rem; font-size: .92rem; }
+.oficina button[aria-pressed=true] { border-color: var(--mel); box-shadow: inset 0 -3px var(--mel); }
+.oficina button:focus-visible, .oficina a:focus-visible, .oficina input:focus-visible { outline: 2px solid var(--mel); outline-offset: 3px; }
+.oficina button:disabled { opacity: .62; cursor: default; }
+.oficina .principal { background: var(--mel); color: #192532; border-color: var(--mel); }
+.oficina .texto { border: 0; background: none; text-decoration: underline; text-underline-offset: .22em; padding-left: 0; }
+.oficina-mesa figure { grid-column:1; grid-row:1 / 3; }
+.oficina-abertura { grid-column:2; padding:clamp(1rem,2.3vw,1.8rem) clamp(1rem,2.3vw,1.8rem) 0; border-left:1px solid var(--borda); }
+.oficina-abertura .oficina-pista { color:#ffdb9e; font-size:.92rem; }
+.oficina-pista:empty { display:none; }
+.oficina-abertura p { margin:.5rem 0; line-height:1.45; }
+.oficina-painel { grid-column:2; padding: 0 clamp(1rem,2.3vw,1.8rem) 1.2rem; border-left: 1px solid var(--borda); }
+.oficina-abertura h2 { margin: 0; font: 730 clamp(1.5rem,2.4vw,2.15rem)/1.12 'Bricolage Grotesque Variable',system-ui; text-wrap: balance; }
+.oficina-painel p { margin: .7rem 0; line-height: 1.45; }
+.oficina fieldset { padding: 0; margin: 1rem 0 .5rem; border: 0; }
+.oficina legend { color: var(--mel); font-weight: 650; padding: 0 0 .3rem; }
+.oficina label { display: flex; align-items: baseline; gap: .5rem; padding: .45rem .15rem; min-height: 44px; cursor: pointer; }
+.oficina label + label { border-top: 1px solid #384d5b; }
+.oficina input { accent-color: var(--mel); }
+.oficina-retorno:not(:empty) { color: var(--mel); border-left: 3px solid var(--mel); padding: .3rem .7rem; }
+.oficina-retorno:empty { display:none; }
+.oficina-acoes { display: grid; gap: .45rem; margin-top: .7rem; }
+.oficina footer { padding: .65rem 0; }
+.oficina footer a { display: inline-flex; align-items: center; min-height: 44px; color: #d9e5e9; }
+@media(max-width:760px) {
+  .aula-estudio .curso-leitura.com-oficina { width:calc(100% - 1.35rem); }
+  .oficina-mesa { display:flex; flex-direction:column; }
+  .oficina figure { width:100%; }
+  .oficina-abertura { padding:.85rem 1rem; border:0; }
+  .oficina-painel { padding-top:.6rem; border-left: 0; border-top:1px solid var(--borda); }
+  .oficina-visor { font-size:clamp(.63rem,2.75vw,1.05rem); }
+  .oficina figcaption { min-height:0; }
+}

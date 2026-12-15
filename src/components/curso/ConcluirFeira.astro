@@ -1,0 +1,32 @@
+---
+interface Props { proxima: { id: string; title: string } }
+const { proxima } = Astro.props;
+---
+<section class="feira-conclusao" id="feira-conclusao" hidden aria-label="Conclusão da aula">
+  <p data-feira-registro role="status"></p>
+  <a class="feira-acao" href={'/curso/aulas/' + proxima.id + '/'}>Próxima aula · {proxima.title}</a>
+</section>
+<script>
+ import {guardarConclusaoLocal,lerProgressoLocal} from '../../scripts/curso-conta';
+ const painel=document.getElementById('feira-conclusao')!;
+ function mostrar(ok:boolean){
+   painel.hidden=false;
+   painel.querySelector('[data-feira-registro]')!.textContent=ok?'Aula concluída neste navegador.':'Aula concluída. Não foi possível salvar neste navegador.';
+ }
+ document.addEventListener('curso:ia-missao-concluida',()=>{
+   mostrar(guardarConclusaoLocal('ia-missao'));
+   document.dispatchEvent(new Event('curso:ia-progresso-atualizado'));
+ });
+ if(lerProgressoLocal().includes('ia-missao'))mostrar(true);
+</script>
+<style>
+  :global([data-feira]:not([data-passo="fim"])) .feira-conclusao,
+  :global([data-feira]:not([data-treino="false"])) .feira-conclusao,
+  .feira-conclusao [hidden], .feira-conclusao[hidden] { display: none; }
+  .feira-conclusao { margin-block-start: 1.15rem; padding-block-start: .95rem; border-top: 1px solid var(--linha-feira); }
+  .feira-conclusao [role="status"] { font-weight: 650; }
+  .feira-avisos { color: var(--muted-feira); font-size: .88rem; }
+  .feira-continuar { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+  .feira-continuar a, .feira-acao { display: inline-flex; align-items: center; min-height: 44px; }
+  .feira-acao { background: var(--ouro); color: #182432; font: inherit; font-weight: 700; text-decoration: none; padding: .5rem .85rem; border: 0; border-radius: 3px; cursor: pointer; }
+</style>

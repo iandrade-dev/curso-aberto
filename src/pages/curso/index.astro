@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/CursoEstudio.astro';
+import '../../styles/global.css';
+import '../../styles/biblioteca.css';
+import Aulas from '../../components/curso/Aulas.astro';
+import Abertura from '../../components/curso/Abertura.astro';
+import '../../styles/curso-route.css';
+import '../../styles/curso-aulas.css';
+---
+<Base biblioteca titulo="Curso aberto" descricao="Filme um piloto, monte uma cena, teste uma mudança com IA ou acompanhe um projeto Web da edição à publicação.">
+  <div class="wrap curso-rota">
+    <Abertura>
+      <p class="aberto">Sem cadastro. O progresso fica neste navegador. <a href="https://github.com/iandrade-dev/curso-aberto#como-contribuir">Melhorar uma aula ou skill ↗</a></p>
+    </Abertura>
+    <Aulas />
+    <details id="jogos" class="curso-laboratorios">
+      <summary>Laboratórios de prática</summary>
+      <ul>
+        <li><a href="/curso/piloto/">Compare duas aberturas na bancada de retenção</a></li>
+        <li><a href="/curso/jogos/missoes/edicao.html">Monte um corte na ilha de edição</a></li>
+        <li><a href="/curso/jogos/missoes/producao.html">Organize uma produção dentro do orçamento</a></li>
+        <li><a href="/curso/jogos/missoes/codigo.html">Teste uma correção no terminal de código</a></li>
+      </ul>
+    </details>
+  </div>
+</Base>
+
+<style>
+  .aberto {padding:1rem 0;border-block:1px solid var(--linha);color:var(--suave)}
+  .aberto a{color:var(--ceu);font-weight:700}
+  .curso-laboratorios {margin-top:2rem}
+  .curso-laboratorios summary{cursor:pointer;color:var(--ceu)}
+  .curso-laboratorios a{display:inline-flex;min-height:44px;align-items:center}
+</style>

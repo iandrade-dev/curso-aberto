@@ -1,0 +1,55 @@
+---
+import '../../styles/feira-ia.css';
+import { aulas } from '../../data/curso';
+
+const aula = aulas.find(item => item.id === 'ia-missao')!;
+---
+<section class="feira" data-feira aria-labelledby="feira-titulo">
+  <header class="feira-topo">
+    <div>
+      <p class="feira-trilha"><a href="/curso/#trilha-ia">Código com IA</a><span aria-hidden="true">/</span>Aula 01</p>
+      <h1 id="feira-titulo">A escala da feira</h1>
+    </div>
+    <div class="feira-carteira" aria-label="Vidas e moedas" data-carteira hidden>
+      <span><i class="feira-coracao" aria-hidden="true"></i><b data-vidas></b> vidas</span>
+      <span><i class="feira-moeda" aria-hidden="true"></i><b data-moedas></b> moedas</span>
+    </div>
+  </header>
+  <div class="feira-mesa">
+    <figure class="feira-quadro">
+      <div class="feira-palco" data-palco>
+        <div class="feira-vista" role="img" data-vista aria-label="Lia chega à feira para descobrir o horário do seu turno.">
+        <canvas data-prova-canvas width="480" height="270" hidden></canvas>
+        <canvas data-prova-reserva width="480" height="270"></canvas>
+        </div>
+        <button type="button" class="feira-alvo" data-terminal hidden>Abrir o terminal</button>
+      </div>
+      <figcaption><span data-local>Feira comunitária</span><span>Simulação</span></figcaption>
+    </figure>
+    <section class="feira-painel" aria-labelledby="feira-passo">
+      <div class="feira-posicao"><span data-etapa>Chegada</span><ol aria-label="Etapas da aula">
+        {['Chegada', 'Pedido à IA', 'Teste', 'Desafio'].map((etapa, indice) => <li aria-label={etapa} aria-current={indice === 0 ? 'step' : undefined}></li>)}
+      </ol></div>
+      <h2 id="feira-passo" tabindex="-1">Bem-vindo à feira!</h2>
+      <p data-instrucao>Lia precisa achar o horário do turno dela. Abra o site da feira. Você vai descobrir o que mudar, pedir a mudança à IA e testar o que ela entregou.</p>
+      <blockquote class="feira-pedido" data-pedido hidden></blockquote>
+      <p class="feira-retorno" role="status" aria-atomic="true" data-retorno></p>
+      <div class="feira-acoes" data-acoes></div>
+      <slot name="resultado" />
+      <p class="feira-tempo" data-tempo hidden></p>
+    </section>
+  </div>
+  <details class="feira-caderno" data-caderno>
+    <summary>Caderno da missão <span>· leitura e exemplo de código</span></summary>
+    <div>
+      {aula.sections.map(secao => <section>
+        <h3>{secao.title}</h3><p>{secao.text}</p>
+        {secao.example && <pre><code>{secao.example}</code></pre>}
+      </section>)}
+      <h3>Fontes da aula</h3>
+      <ul>{aula.sources.map(fonte => <li><a href={fonte.url}>{fonte.label}</a></li>)}</ul>
+    </div>
+  </details>
+  <noscript><p>Lia precisa encontrar o horário do próximo turno. O link “Agenda” abre a escala, mas ela escolhe “Inscrição”. Uma missão pequena para a IA é renomear apenas “Agenda” para “Meus turnos”. Para verificar, peça a outra pessoa que encontre o horário sem indicar o link. Observe onde ela clica e qual horário encontra. Ative o JavaScript para jogar a cena.</p></noscript>
+</section>
+<script>import '../../scripts/feira-ia';</script>

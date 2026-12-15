@@ -1,0 +1,57 @@
+---
+interface Props {
+  href: string;
+  rotulo: string;
+  aberta?: boolean;
+  estudio?: boolean;
+}
+const { href, rotulo, aberta = false, estudio = false } = Astro.props;
+---
+<a href={href} class:list={['logo', { estudio }]} aria-label={rotulo} data-logo-aberto={aberta ? '' : undefined}><span class="i" aria-hidden="true">ı</span><span class="resto" aria-hidden="true">andrade</span></a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-height: 44px;
+    min-width: 44px;
+    margin-right: auto;
+    font-family: var(--display, 'Bricolage Grotesque Variable', system-ui, sans-serif);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.03em;
+    text-decoration: none;
+  }
+  .logo.estudio { margin-right: 0; font-size: 1.5rem; letter-spacing: -.075em; }
+  .i { position: relative; display: inline-block; color: var(--destaque); }
+  .i::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -.02em;
+    width: .3em;
+    height: .3em;
+    border-radius: 50%;
+    background: var(--destaque);
+    transform: translateX(-50%);
+    transition: transform .35s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .resto {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    color: inherit;
+    transition: max-width .45s cubic-bezier(.2, .8, .2, 1), opacity .25s;
+  }
+  .logo:hover .resto, .logo:focus-visible .resto, [data-logo-aberto] .resto {
+    max-width: 6em;
+    opacity: 1;
+  }
+  .logo:hover .i::after, .logo:focus-visible .i::after { transform: translate(-50%, -.18em); }
+  @media (prefers-reduced-motion: reduce) {
+    .resto, .i::after { transition: none; }
+  }
+</style>

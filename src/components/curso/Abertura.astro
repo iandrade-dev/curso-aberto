@@ -1,0 +1,286 @@
+---
+import { aulas, trilhas } from '../../data/curso';
+import { estacoesAbertura } from '../../curso/abertura-cena.mjs';
+
+const apresentacoes = [
+  {
+    id: 'tubeclub', breve: 'Roteiro e piloto',
+    resultado: 'Seu primeiro episódio',
+    pratica: 'Escolha uma pauta que dá para filmar, escreva junto com as imagens e monte o piloto de um canal sem rosto.',
+  },
+  {
+    id: 'ia', breve: 'Código e testes',
+    resultado: 'Uma correção que outra pessoa consegue testar',
+    pratica: 'Use IA para fazer uma mudança pequena num site. Compare antes e depois e deixe um teste que outra pessoa possa repetir.',
+  },
+  {
+    id: 'imperio', breve: 'Captação e edição',
+    resultado: 'Dois cortes de uma mesma cena',
+    pratica: 'Planeje os planos, encaixe imagem e som na timeline e monte duas versões de uma demonstração mudando só a abertura.',
+  },
+  {
+    id:'web', breve:'Seu primeiro site',
+    resultado:'Cinema na Praça, do zero ao ar',
+    pratica:'Faça o cartaz interativo de uma sessão de cinema. Você vai instalar as ferramentas, guardar o projeto no GitHub e publicar na Vercel.',
+  },
+].map(item => {
+  const trilha = trilhas.find(t => t.id === item.id)!;
+  const grupo = aulas.filter(aula => aula.trackId === trilha.id);
+  return { ...item, ...trilha, quantidade: grupo.length, primeira: grupo[0] };
+});
+---
+<header class="curso-boas-vindas">
+  <div class="abertura-grade">
+    <div class="abertura-texto">
+      <p class="abertura-formato">Estúdio iandrade · Curso aberto</p>
+      <h1>O que você quer <span class="abertura-inicial">criar?</span></h1>
+      <p class="abertura-convite">Investigue a queda de cliques com a Bia, publique o site de um cinema ou edite uma cena. Experimente direto no navegador.</p>
+      <a class="curso-link" href="/curso/ponte/">Descobrir por que o link falhou →</a>
+      <div class="abertura-acoes"><a class="curso-link curso-link-jogar" href="/curso/aulas/tube-analytics/">Abrir a oficina da Bia</a><a class="curso-link" href="#aulas">Todas as trilhas</a></div>
+    </div>
+    <section class="abertura-oficina" data-curso-abertura aria-label="Explore as trilhas">
+      <div class="abertura-visor" data-abertura-palco>
+        <img src="/curso/abertura/estudio.png" alt="" width="960" height="540" fetchpriority="high" data-abertura-poster />
+        <canvas width="480" height="270" data-abertura-canvas aria-hidden="true" hidden></canvas>
+        <canvas width="480" height="270" data-abertura-reserva aria-hidden="true" hidden></canvas>
+        {estacoesAbertura.map(estacao => (
+          <span
+            class="abertura-alvo"
+            data-abertura-alvo={estacao.id}
+            style={{
+              left: estacao.x / 4.8 + '%',
+              top: estacao.y / 2.7 + '%',
+              width: estacao.w / 4.8 + '%',
+              height: estacao.h / 2.7 + '%',
+            }}
+            aria-hidden="true"
+            hidden
+          ></span>
+        ))}
+      </div>
+      <ul class="abertura-escolhas">
+        {apresentacoes.map(trilha => (
+          <li>
+            <a class="abertura-escolha" href={'#trilha-' + trilha.id} data-abertura-atalho>
+              <strong>{trilha.title}</strong><span>{trilha.breve}</span>
+            </a>
+            <button
+              type="button"
+              class="abertura-escolha"
+              aria-pressed="false"
+              aria-controls={'abertura-' + trilha.id}
+              data-abertura-escolha={trilha.id}
+              hidden
+            >
+              <strong>{trilha.title}</strong><span>{trilha.breve}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="abertura-projetos" aria-live="polite">
+        <p data-abertura-guia>Escolha o que você quer aprender primeiro.</p>
+        {apresentacoes.map(trilha => (
+          <article id={'abertura-' + trilha.id} data-abertura-projeto={trilha.id} hidden>
+            <h2>{trilha.resultado}</h2>
+            <p>{trilha.pratica}</p>
+            <div class="abertura-acoes">
+              <a class="curso-link curso-link-jogar" href={'/curso/aulas/' + trilha.primeira.id + '/'}>
+                {trilha.id === 'ia' ? 'Jogar a primeira aula grátis' : 'Começar ' + trilha.title}
+              </a>
+              <a class="curso-link" href={'#trilha-' + trilha.id}>Ver as {trilha.quantidade} aulas</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+  <slot />
+</header>
+
+<script>
+  import { quadroAbertura } from '../../curso/abertura-cena.mjs';
+  import { criarPalco } from '../../curso/prova-palco.mjs';
+
+  let aberta: HTMLElement | null = null;
+  let fecharPalco: (() => void) | undefined;
+
+  function iniciarAbertura() {
+    const raiz = document.querySelector<HTMLElement>('[data-curso-abertura]');
+    if (!raiz || raiz === aberta) return;
+    aberta = raiz;
+
+    const quadro = raiz.querySelector<HTMLElement>('[data-abertura-palco]')!;
+    const poster = raiz.querySelector<HTMLImageElement>('[data-abertura-poster]')!;
+    const guia = raiz.querySelector<HTMLElement>('[data-abertura-guia]')!;
+    const escolhas = raiz.querySelectorAll<HTMLButtonElement>('[data-abertura-escolha]');
+    const projetos = raiz.querySelectorAll<HTMLElement>('[data-abertura-projeto]');
+    let palco: ReturnType<typeof criarPalco> | undefined;
+
+    try {
+      palco = criarPalco(quadro, null, {
+        canvas: quadro.querySelector<HTMLCanvasElement>('[data-abertura-canvas]')!,
+        reserva: quadro.querySelector<HTMLCanvasElement>('[data-abertura-reserva]')!,
+        desenho(destino, trilha) {
+          const { commands, lights } = quadroAbertura(trilha);
+          for (const [metodo, ...parametros] of commands) destino[metodo](...parametros);
+          for (const luz of lights) destino.light(...luz);
+        },
+      });
+      fecharPalco = palco.fechar;
+      poster.hidden = true;
+    } catch {
+      // O pôster e as escolhas continuam disponíveis em navegadores sem canvas.
+    }
+
+    function escolher(trilha: string) {
+      if (quadro.dataset.aberturaTrilha === trilha) return;
+      quadro.dataset.aberturaTrilha = trilha;
+      guia.hidden = true;
+      for (const botao of escolhas) {
+        botao.setAttribute('aria-pressed', String(botao.dataset.aberturaEscolha === trilha));
+      }
+      for (const projeto of projetos) projeto.hidden = projeto.dataset.aberturaProjeto !== trilha;
+      palco?.desenhar(trilha);
+    }
+
+    for (const atalho of raiz.querySelectorAll<HTMLAnchorElement>('[data-abertura-atalho]')) atalho.hidden = true;
+    for (const botao of escolhas) {
+      botao.hidden = false;
+      botao.addEventListener('click', () => escolher(botao.dataset.aberturaEscolha!));
+    }
+    for (const alvo of quadro.querySelectorAll<HTMLElement>('[data-abertura-alvo]')) {
+      alvo.hidden = false;
+      alvo.addEventListener('click', () => escolher(alvo.dataset.aberturaAlvo!));
+    }
+  }
+
+  document.addEventListener('astro:page-load', iniciarAbertura);
+  document.addEventListener('astro:before-swap', () => {
+    fecharPalco?.();
+    fecharPalco = undefined;
+    aberta = null;
+  });
+  iniciarAbertura();
+</script>
+
+<style>
+  .abertura-grade {
+    display: grid;
+    grid-template-columns: minmax(15rem, .79fr) minmax(0, 1.55fr);
+    align-items: start;
+    gap: clamp(1.6rem, 4vw, 3.5rem);
+  }
+  .abertura-texto { padding-top: clamp(.3rem, 2.8vw, 2.5rem); }
+  .abertura-formato {
+    color: var(--destaque);
+    font-size: .88rem;
+    font-weight: 650;
+    margin: 0 0 .85rem;
+  }
+  .abertura-texto h1 {
+    max-width: 12ch;
+    margin: 0;
+    font-size: clamp(2.6rem, 4.6vw, 4.75rem);
+    line-height: .99;
+    letter-spacing: -.06em;
+    text-wrap: balance;
+  }
+  .abertura-inicial { color: var(--destaque); }
+  .abertura-convite {
+    max-width: 32ch;
+    margin: 1rem 0 .45rem;
+    color: var(--suave);
+    font-size: clamp(1rem, 1.38vw, 1.16rem);
+    line-height: 1.5;
+  }
+  .abertura-oficina {
+    padding: 0;
+    border: 1px solid var(--linha);
+    background: #1b212c;
+    color: #f4ecdb;
+  }
+  .abertura-visor {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 16 / 9;
+    background: #16232a;
+  }
+  .abertura-visor img, .abertura-visor canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .abertura-alvo {
+    position: absolute;
+    cursor: pointer;
+    touch-action: manipulation;
+    border: 1px solid transparent;
+  }
+  @media (hover: hover) {
+    .abertura-alvo:hover { border-color: #ffe1a982; background: #f6cb6b16; }
+  }
+  .abertura-escolhas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block: 1px solid #525461;
+  }
+  .abertura-escolhas li + li { border-inline-start: 1px solid #525461; }
+  .abertura-escolha {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .14rem;
+    width: 100%;
+    height: 100%;
+    min-height: 60px;
+    padding: .52rem .64rem;
+    text-align: start;
+    text-decoration: none;
+    color: inherit;
+    background: #252d3a;
+    border: 0;
+    box-shadow: inset 0 -3px 0 transparent;
+    cursor: pointer;
+    font: inherit;
+    line-height: 1.24;
+  }
+  .abertura-escolha strong { font-size: clamp(.82rem, 1.55vw, 1.1rem); }
+  .abertura-escolha span { color: #d0cbd0; font-size: .79rem; }
+  .abertura-escolha:hover { background-color: #333d4c; color: #fff4db; }
+  .abertura-escolha[aria-pressed='true'] {
+    background-color: #303744;
+    box-shadow: inset 0 -3px 0 #ffc471;
+    color: #ffdeaa;
+  }
+  .abertura-escolha:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid #fff1d0;
+    outline-offset: -4px;
+  }
+  .abertura-projetos { padding: .7rem .9rem; }
+  .abertura-projetos h2 { margin: 0; font-size: clamp(1.17rem, 2.5vw, 1.52rem); line-height: 1.2; }
+  .abertura-projetos p { margin: .28rem 0 0; color: #ded7cb; line-height: 1.43; font-size: .97rem; }
+  .abertura-projetos > p { margin: 0; }
+  .abertura-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem 1rem; margin-top: .65rem; }
+  .abertura-oficina [hidden] { display: none; }
+  @media (max-width: 740px) {
+    .abertura-grade { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+    .abertura-texto { padding-top: 0; }
+    .abertura-texto h1 { max-width: none; }
+    .abertura-convite { max-width: 52ch; margin-top: .66rem; }
+  }
+  @media (max-width: 560px) {
+    .abertura-escolhas { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .abertura-escolhas li:nth-child(n+3) { border-top: 1px solid #525461; }
+  }
+  @media (max-width: 400px) {
+    .abertura-escolha { padding-inline: .48rem; }
+    .abertura-escolha span { font-size: .73rem; }
+  }
+</style>

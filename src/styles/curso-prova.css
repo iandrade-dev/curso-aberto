@@ -1,0 +1,149 @@
+.aula-estudio .curso-em-jogo {
+  width: min(calc(100% - 2rem), 67rem);
+  padding-top: clamp(.85rem, 2.5vw, 1.6rem);
+}
+.curso-em-jogo .leitura-cabecalho h1 {
+  font-size: clamp(1.65rem, 4vw, 2.55rem);
+  max-width: 32ch;
+  line-height: 1.05;
+  margin: .3rem 0;
+}
+.curso-em-jogo .leitura-ordem { margin: .3rem 0; }
+.curso-em-jogo .leitura-topo a { min-height: 30px; }
+.curso-em-jogo .leitura-sessao { margin: .2rem 0 1rem; }
+
+.prova-jogo {
+  --prova-tinta: #eee8d8;
+  --prova-luz: #f1bf7d;
+  --prova-base: #1b2435;
+  --prova-linha: #465266;
+  color: var(--prova-tinta);
+}
+.prova-guia {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .15rem .75rem;
+  border-top: 1px solid var(--prova-linha);
+}
+.prova-missao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.prova-missao li {
+  font-size: .83rem;
+  letter-spacing: .024em;
+  color: #b6beca;
+  padding: .45rem .7rem;
+  border-bottom: 2px solid transparent;
+}
+.prova-missao li:first-child { padding-inline-start: 0; }
+.prova-missao [data-estado='atual'] { color: var(--prova-luz); border-bottom-color: var(--prova-luz); font-weight: 750; }
+.prova-missao [data-estado='pronta'] { color: #afd6c1; }
+.prova-objetivo { padding: .6rem 0 .75rem; }
+.prova-objetivo h2 { font-size: clamp(1.22rem, 3vw, 1.78rem); margin: 0; line-height: 1.16; }
+.prova-objetivo p { margin: .25rem 0 0; line-height: 1.4; color: #d6d5d4; }
+.prova-jogo[data-prova-abertura] .prova-objetivo p { max-width: 64ch; }
+
+.prova-palco {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #151923;
+  border: 1px solid var(--prova-linha);
+  overflow: hidden;
+}
+.prova-palco canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.prova-palco canvas[hidden] { display: none; }
+.prova-alvos { position: absolute; inset: 0; pointer-events: none; }
+.prova-alvos span {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  touch-action: manipulation;
+}
+.prova-alvos span:hover { border-color: var(--prova-luz); background: #ffe4a918; }
+.prova-alvos span:active { background: #ffe4a937; }
+.prova-verificacao, .prova-resposta, .prova-registro {
+  font-size: .91rem;
+  margin: .5rem 0;
+  line-height: 1.45;
+}
+.prova-verificacao { color: #c0c6d0; }
+.prova-resposta { color: #ffd99d; }
+.prova-verificacao:empty, .prova-resposta:empty, .prova-registro:empty { margin: 0; }
+
+.prova-controles { display: flex; flex-wrap: wrap; gap: .5rem .7rem; margin-block: .55rem; }
+.prova-controles[hidden] { display: none; }
+.prova-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .35rem;
+  align-content: start;
+  align-items: stretch;
+  background: var(--prova-base);
+  padding: .35rem;
+  border: 1px solid var(--prova-linha);
+}
+.prova-grupo > span { flex-basis: 100%; font: .77rem/1.3 var(--mono); color: #c8cbd1; }
+.prova-acao {
+  font: 650 .9rem/1.25 var(--sans);
+  background: #293449;
+  color: var(--prova-tinta);
+  border: 1px solid #59647a;
+  border-radius: 3px;
+  min-height: 44px;
+  padding: .44rem .62rem;
+  text-align: start;
+  cursor: pointer;
+}
+.prova-acao:hover { border-color: var(--prova-luz); }
+.prova-principal { background: var(--prova-luz); border-color: var(--prova-luz); color: #1f2029; }
+.prova-acao:disabled { cursor: wait; opacity: .66; }
+.prova-jogo .prova-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: #f4ca98;
+  font: .9rem var(--sans);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.prova-fim .prova-pratica {
+  padding: .55rem .8rem;
+  margin-block: .8rem;
+  border-block: 1px solid var(--prova-linha);
+  background: var(--prova-base);
+}
+.prova-pratica summary { cursor: pointer; color: var(--prova-luz); }
+.prova-pratica pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .84rem/1.55 var(--mono); }
+.prova-acoes { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+.prova-jogo [hidden] { display: none; }
+
+@media (max-width: 540px) {
+  .aula-estudio .curso-em-jogo { width: calc(100% - 1rem); }
+  .curso-em-jogo .leitura-cabecalho, .prova-guia, .prova-objetivo,
+  .prova-controles, .prova-verificacao, .prova-resposta, .prova-acoes, .prova-fim {
+    margin-inline: .35rem;
+  }
+  .prova-missao li { padding-inline: .45rem; }
+  .prova-controles { gap: .45rem; }
+  .prova-grupo { flex: 1 0 min(45%, 165px); }
+  .prova-grupo button { flex-grow: 1; }
+}

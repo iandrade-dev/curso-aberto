@@ -1,0 +1,104 @@
+---
+import Marca from '../components/Marca.astro';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/source-serif-4';
+
+interface Props {
+  biblioteca?: boolean;
+  titulo: string;
+  descricao: string;
+}
+const { titulo, descricao, biblioteca } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content={biblioteca ? '#0a1830' : '#151621'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{titulo} · Curso do iandrade</title>
+  </head>
+  <body class:list={['aula-estudio', { biblioteca }]}>
+    <a class="estudio-pular" href="#main">Pular para a aula</a>
+    <header class="estudio-topo">
+      <nav aria-label="Curso do iandrade">
+        <Marca href="/curso/" rotulo="Curso do iandrade" aberta estudio />
+        <a class="estudio-trilhas" href="/curso/#aulas">Todas as trilhas</a>
+        <a class="contribuir" href={`https://github.com/iandrade-dev/curso-aberto/issues/new?title=${encodeURIComponent('Sugestão · '+titulo)}&body=${encodeURIComponent(Astro.url.pathname+'\n\nO que eu tentei\n\nO que ajudaria\n')}`}>Sugerir melhoria</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+  </body>
+</html>
+
+<style is:global>
+  .contribuir{margin-left:auto;font-size:.9rem;color:var(--ceu)!important}
+  @media(max-width:540px){.aula-estudio .estudio-topo nav{gap:.65rem}.aula-estudio .estudio-topo .estudio-trilhas{font-size:.84rem;padding-left:0}.estudio-trilhas::before{display:none}.contribuir{font-size:.82rem;text-align:right}}
+
+  body.aula-estudio {
+    --bg: #121420;
+    --bg-2: #1c1d2b;
+    --linha: #3e4151;
+    --texto: #f6efdf;
+    --suave: #c3bcc0;
+    --destaque: #ffc471;
+    --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    --sans: 'Figtree Variable', system-ui, sans-serif;
+    min-width: 0;
+    min-height: 100svh;
+    margin: 0;
+    color-scheme: dark;
+    color: var(--texto);
+    background: radial-gradient(ellipse at 50% 22%, #272536, var(--bg) 70%);
+    font: 16px/1.48 var(--sans);
+  }
+  .aula-estudio *, .aula-estudio *::before, .aula-estudio *::after { box-sizing: border-box; }
+  .aula-estudio a { color: inherit; }
+  .estudio-topo { border-bottom: 1px solid #333545; background: #151621; }
+  .estudio-topo nav {
+    width: min(calc(100% - 32px), 936px);
+    min-height: 61px;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-inline: auto;
+  }
+  .estudio-topo .estudio-trilhas {
+    display: inline-flex;
+    align-items: center;
+    padding-inline-start: 1rem;
+    min-height: 44px;
+    font-size: .92rem;
+    color: var(--suave);
+  }
+  .estudio-trilhas::before {
+    content: '';
+    display: inline-block;
+    height: 1.2em;
+    width: 1px;
+    margin-inline-end: 1rem;
+    margin-inline-start: -1rem;
+    background: var(--linha);
+  }
+  .aula-estudio .estudio-pular {
+    position: absolute;
+    z-index: 4;
+    top: .5rem;
+    left: .5rem;
+    padding: .55rem;
+    transform: translateY(-150%);
+    color: #151621;
+    background: var(--destaque);
+  }
+  .estudio-pular:focus { transform: none; }
+  .aula-estudio .wrap { width: min(calc(100% - 32px), 850px); margin-inline: auto; }
+  .aula-estudio .cena-cabecalho h1, .aula-estudio .leitura-cabecalho h1 {
+    font-family: 'Bricolage Grotesque Variable', var(--sans);
+    letter-spacing: -.045em;
+  }
+  .aula-estudio :focus-visible { outline: 2px solid #a8d8ff; outline-offset: 4px; }
+</style>

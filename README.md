@@ -1,0 +1,37 @@
+# Curso aberto do iandrade
+
+[Estudar sem cadastro](https://iandrade-curso-aberto.vercel.app/) · [Sugerir uma melhoria](https://github.com/iandrade-dev/curso-aberto/issues/new) · [Contribuir](#como-contribuir)
+
+37 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. O site é estático. O navegador guarda seu progresso neste dispositivo. A edição aberta é independente da conta do portfólio.
+
+Experimente [investigar a taxa de cliques da Bia](https://iandrade-curso-aberto.vercel.app/curso/aulas/tube-analytics/), [corrigir uma legenda e baixar o SRT](https://iandrade-curso-aberto.vercel.app/curso/aulas/tube-escala/) ou [acompanhar uma requisição HTTP](https://iandrade-curso-aberto.vercel.app/curso/ponte/).
+
+## Rodar no computador
+
+Use Node.js 24 e npm. Nenhuma chave de API ou banco é necessário.
+
+```sh
+git clone https://github.com/iandrade-dev/curso-aberto.git
+cd curso-aberto
+npm ci
+npm run dev
+```
+
+Abra o endereço indicado pelo Astro. Para conferir o projeto, execute `npm test` e `npm run build`. Para testar as rotas no Chromium, instale Playwright com `npm install --no-save --package-lock=false playwright` e `npx playwright install chromium`. Com o site rodando, execute `node tests/navegador.mjs`. Use a variável `ORIGIN` para escolher outra origem.
+
+## Como contribuir
+
+Ao estudar, use **Sugerir melhoria** no topo da aula. Informe onde travou, o que tentou e qual resultado esperava. Evite expor dados pessoais nas capturas.
+
+Para enviar código ou conteúdo, faça um fork, crie uma branch e abra uma pull request. Conte o que mudou para o aluno e como você verificou. Os testes automáticos rodam nas propostas. A equipe revisa a mudança antes da publicação.
+
+| Quero melhorar | Por onde começar |
+|---|---|
+| Textos, fontes e práticas | [Catálogo](src/data/curso-aulas.json) e [ordem das trilhas](src/data/curso.ts) |
+| Cenas e controles | [Componentes](src/components/curso), [cenas](src/curso) e [seleção da prática](src/scripts/curso-leitura.ts) |
+| Aula de análise da Bia | [Roteiro e dados](src/curso/cliques) e [interação](src/scripts/relatorio-cliques.ts) |
+| Entrega de legenda | [Cena](src/components/curso/Entrega.astro) e [lógica](src/curso/entrega.ts) |
+| Didática da criação de aulas | [aula-pixel-guiada](.agents/skills/aula-pixel-guiada/SKILL.md) |
+| Pixel art, movimento e usabilidade | [aula-ux-gamificada](.agents/skills/aula-ux-gamificada/SKILL.md) |
+
+Contribua com material autoral ou compatível e indique as fontes. Ao enviar uma contribuição, concorde com as [licenças de cada tipo de material](CONTEUDO.md). O código e as skills usam MIT. As aulas e a arte autoral usam CC BY 4.0.

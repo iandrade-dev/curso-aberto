@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina de código | Curso do iAndrade</title>
+<link rel="stylesheet" href="codigo.css">
+<script src="codigo.js" defer></script>
+</head>
+<body>
+<main>
+<nav aria-label="Navegação da missão"><a href="/curso#jogos">Voltar ao mapa</a><a href="/curso#jogos">Ver todos os jogos</a></nav>
+<header>
+<h1>O pedido que saiu duas vezes</h1>
+<p>A oficina recebeu duas fichas do mesmo pedido. A primeira resposta demorou; o caixa tentou de novo. Conserta a repetição, sem bloquear a próxima compra.</p>
+</header>
+<div class="layout">
+<section class="world" aria-label="Oficina em pixel art">
+<svg viewBox="0 0 320 176" shape-rendering="crispEdges" aria-hidden="true">
+<rect width="320" height="176" fill="#172a38"/>
+<path d="M0 101H320V176H0Z" fill="#223e4b"/>
+<path d="M0 106H320M0 128H320M0 152H320M0 174H320M41 106L0 169M86 106L67 176M130 106L121 176M176 106L183 176M221 106L247 176M267 106L320 175" fill="none" stroke="#2d4d57" stroke-width="1"/>
+<path d="M15 20H102V72H15Z" fill="#101e29"/>
+<path d="M19 24H98V68H19Z" fill="#294756"/>
+<path d="M23 28H94V64H23Z" fill="#213440"/>
+<path d="M26 59H91M29 60V51H39V60M43 60V45H51V60M55 60V52H67V60M71 60V38H78V60M81 60V48H89V60" fill="none" stroke="#46606c" stroke-width="2"/>
+<path d="M107 27H220V29H107Z" fill="#3e5f66"/>
+<path d="M123 29V42H127V29M177 29V44H181V29M207 29V39H211V29" fill="none" stroke="#597179" stroke-width="2"/>
+<path d="M254 28H299V96H254Z" fill="#101e29"/>
+<path d="M259 33H294V96H259Z" fill="#34505a"/>
+<path d="M265 37H289V62H265Z" fill="#476774"/>
+<path d="M283 75H289V78H283Z" fill="#dec67e"/>
+<path id="doorLamp" d="M268 19H286V25H268Z" fill="#a77559"/>
+<path d="M19 114H101V119H19Z M26 119H32V151H26Z M88 119H94V149H88Z" fill="#6e523d"/>
+<path d="M21 109H99V114H21Z" fill="#a27857"/>
+<path d="M40 74H81V103H40Z M55 103H68V110H55Z" fill="#111f2a"/>
+<path d="M44 78H77V100H44Z" fill="#43737a"/>
+<path id="logLamp" d="M47 82H67V85H47Z M47 89H73V92H47Z M47 95H61V97H47Z" fill="#aad3cb"/>
+<path d="M117 123H200V129H117Z M123 129H131V157H123Z M187 129H195V155H187Z" fill="#6e523d"/>
+<path d="M113 117H203V123H113Z" fill="#b18b63"/>
+<path d="M132 110V104H145V110H137V117H133V110Z M162 109H180V113H162Z" fill="#bdc2a1"/>
+<path d="M210 114H253V153H210Z" fill="#51686a"/>
+<path d="M214 118H249V138H214Z" fill="#233b45"/>
+<path id="testLamp" d="M221 125H241V130H221Z" fill="#9f8069"/>
+<path d="M213 140H250V144H213Z M220 153H224V158H220Z M240 153H244V158H240Z" fill="#111f2a"/>
+<path d="M10 161H310V165H10Z" fill="#182833"/>
+<g id="runner" transform="translate(58 151)">
+<path d="M-8 7H9V10H-8Z" fill="#142835"/>
+<path d="M-5-13H5V-8H-5Z" fill="#e1b775"/>
+<path d="M-4-8H4V-3H-4Z" fill="#ae7455"/>
+<path d="M-5-3H5V4H-5Z" fill="#6da29d"/>
+<path d="M-4 4H-1V8H-4Z M2 4H5V8H2Z" fill="#b7b3a0"/>
+</g>
+</svg>
+<button type="button" class="spot terminal" data-zone="terminal" aria-controls="console" aria-pressed="true"><kbd>1</kbd> Terminal</button>
+<button type="button" class="spot bench" data-zone="bench" aria-controls="console" aria-pressed="false"><kbd>2</kbd> Bancada</button>
+<button type="button" class="spot test" data-zone="test" aria-controls="console" aria-pressed="false"><kbd>3</kbd> Testes</button>
+<button type="button" class="spot exit" data-zone="exit" aria-controls="console" aria-pressed="false"><kbd>4</kbd> Saída</button>
+</section>
+<section class="console" id="console" aria-labelledby="zoneTitle">
+<div class="screenHead"><h2 id="zoneTitle" tabindex="-1">Terminal</h2><span id="version">Versão atual</span></div>
+<div id="controls"></div>
+<p class="result" id="result" role="status" aria-live="polite" aria-atomic="true">No terminal, repete a operação que o caixa relatou.</p>
+<div class="receipts" id="receipts" aria-label="Fichas emitidas nesta operação" hidden></div>
+<noscript><p>Ativa JavaScript para usar a bancada. A aula continua disponível no link acima.</p></noscript>
+</section>
+</div>
+<section class="paper" aria-labelledby="log-title">
+<div class="paper-head"><h2 id="log-title">Registro da rodada</h2><button type="button" id="reset">Recomeçar</button></div>
+<dl class="ledger">
+<div><dt>Falha reproduzida</dt><dd id="evidence">Ainda não</dd></div>
+<div><dt>Reenvio do pedido</dt><dd id="retry">Não rodou</dd></div>
+<div><dt>Compra nova no mesmo caixa</dt><dd id="new">Não rodou</dd></div>
+</dl>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+:root {
+  color-scheme:dark; --bg:#0a1830; --surface:#12284a; --edge:#3b5d84;
+  --ink:#eaf1fb; --muted:#b4c7e1; --accent:#6cb8ff; --light:#ffd69a;
+  font:16px/1.48 Figtree,system-ui,sans-serif; color:var(--ink); background:var(--bg);
+}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0} main{max-width:1100px;margin:auto;padding:14px clamp(12px,3.5vw,34px) 20px}
+nav a{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:4px;color:var(--accent)}
+h1{font:780 clamp(2.05rem,5vw,3.6rem)/.98 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.045em;margin:.25em 0 .18em}
+header p{font-size:1.05rem;color:var(--muted);max-width:64ch;margin:0 0 20px}
+.bancada{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,30px);align-items:start}
+.monitor{position:sticky;top:12px;min-width:0;border:2px solid var(--edge);padding:10px;background:#0f2444;box-shadow:0 6px 0 #071225}
+.monitor h2{font:700 1.15rem 'Bricolage Grotesque',system-ui,sans-serif;margin:0 0 8px}
+.picture{aspect-ratio:2;border:2px solid #030f22;background:#08192e;overflow:hidden}
+.picture canvas,.picture svg{width:100%;height:100%;display:block;image-rendering:pixelated}
+.monitor-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 0}
+.monitor-strip p{margin:0;min-height:2.85em;flex:1 1 15rem;color:var(--muted)}
+.timeline{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.timeline li{border:1px solid var(--edge);background:#09172b;padding:.45em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.timeline [aria-current="step"]{border-color:var(--light);color:var(--light)}
+form{min-width:0}
+.budgets{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:13px;border-bottom:2px solid var(--edge);padding-bottom:9px;color:var(--muted)}
+.budgets b{color:var(--ink);font-variant-numeric:tabular-nums}
+fieldset{min-width:0;border:0;margin:0 0 14px;padding:0}
+legend{font-size:1rem;font-weight:750;padding:0 0 5px}
+.options{border:1px solid var(--edge);background:#0e213d}
+.option{position:relative;display:flex;align-items:flex-start;gap:9px;padding:7px 9px;min-height:44px;cursor:pointer}
+.option+.option{border-top:1px solid var(--edge)}
+.option:hover,.option:has(input:checked){background:var(--surface)}
+.option:has(input:checked){box-shadow:inset 3px 0 var(--accent)}
+.option input{margin:.29em 0 0;accent-color:var(--accent);width:17px;height:17px;flex:none}
+.option span{flex:auto;min-width:0}
+.option b{font-size:.96rem}
+.option small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35}
+.option .price{color:var(--light);font:600 .84rem Figtree,system-ui,sans-serif;white-space:nowrap;flex:none;text-align:right;padding:.18em 0 0}
+button{font:750 .93rem Figtree,system-ui,sans-serif;min-height:44px;padding:.45em .7em;border:1px solid var(--edge);border-radius:3px;background:var(--surface);color:var(--ink);cursor:pointer}
+button[type="submit"]{background:var(--accent);color:#0a1830;border-color:var(--accent)}
+button:disabled{opacity:.6;cursor:default}
+button:not(:disabled):hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.option:focus-within{outline:2px solid var(--light);outline-offset:0;z-index:1}
+.check{border-top:2px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:10px}
+.check p{font-weight:800;margin:0;color:var(--light);font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.feedback:empty{display:none}
+.feedback{border-left:3px solid var(--light);padding:8px 11px;margin-top:13px;background:#0e213d}
+.feedback strong,.feedback ul{display:block;margin:0}
+.feedback ul{padding-left:18px;margin-top:4px}
+.feedback[data-state="ready"]{border-color:var(--accent)}
+footer{color:var(--muted);font-size:.88rem;margin-top:16px}
+@media(max-width:690px){.bancada{grid-template-columns:minmax(0,1fr);gap:16px}.monitor{position:static}.monitor-strip p{min-height:0}.option{padding-block:9px}}

@@ -1,0 +1,138 @@
+{
+  "lessonId": "tube-analytics",
+  "version": 1,
+  "periodo": "Primeiros sete dias completos de cada vídeo",
+  "unidade": "impressões registradas de miniatura",
+  "tipo": "Simulação autoral: números fictícios, vídeos comuns, nenhum dado de conta",
+  "nomes": {
+    "navegacao": "Recursos de navegação",
+    "pesquisa": "Pesquisa do YouTube"
+  },
+  "lote": 500,
+  "relatorios": {
+    "papel": {
+      "serie": "Bancada de Papel",
+      "A": {
+        "nome": "Ponte de papel",
+        "origens": {
+          "navegacao": {
+            "impressoes": 1000,
+            "visualizacoes": 90
+          },
+          "pesquisa": {
+            "impressoes": 1000,
+            "visualizacoes": 20
+          }
+        },
+        "externas": 30
+      },
+      "B": {
+        "nome": "Torre de jornal",
+        "origens": {
+          "navegacao": {
+            "impressoes": 500,
+            "visualizacoes": 45
+          },
+          "pesquisa": {
+            "impressoes": 3500,
+            "visualizacoes": 70
+          }
+        },
+        "externas": 85
+      }
+    },
+    "horta": {
+      "serie": "Horta na varanda",
+      "A": {
+        "nome": "Hortelã no copo",
+        "origens": {
+          "navegacao": {
+            "impressoes": 1500,
+            "visualizacoes": 60
+          },
+          "pesquisa": {
+            "impressoes": 500,
+            "visualizacoes": 60
+          }
+        },
+        "externas": 0
+      },
+      "B": {
+        "nome": "Manjericão na janela",
+        "origens": {
+          "navegacao": {
+            "impressoes": 500,
+            "visualizacoes": 20
+          },
+          "pesquisa": {
+            "impressoes": 1500,
+            "visualizacoes": 120
+          }
+        },
+        "externas": 0
+      }
+    },
+    "cinema": {
+      "serie": "Cinema na Praça",
+      "A": {
+        "nome": "O som da praça",
+        "origens": {
+          "navegacao": {
+            "impressoes": 1000,
+            "visualizacoes": 40
+          },
+          "pesquisa": {
+            "impressoes": 1000,
+            "visualizacoes": 80
+          }
+        },
+        "externas": 0
+      },
+      "B": {
+        "nome": "A tela no varal",
+        "origens": {
+          "navegacao": {
+            "impressoes": 500,
+            "visualizacoes": 20
+          },
+          "pesquisa": {
+            "impressoes": 1500,
+            "visualizacoes": 120
+          }
+        },
+        "externas": 0
+      }
+    },
+    "radio": {
+      "serie": "Rádio da Feira",
+      "A": {
+        "nome": "A voz na arquibancada",
+        "origens": {
+          "navegacao": {
+            "impressoes": 500,
+            "visualizacoes": 60
+          },
+          "pesquisa": {
+            "impressoes": 1500,
+            "visualizacoes": 60
+          }
+        },
+        "externas": 0
+      },
+      "B": {
+        "nome": "O microfone de lata",
+        "origens": {
+          "navegacao": {
+            "impressoes": 1500,
+            "visualizacoes": 120
+          },
+          "pesquisa": {
+            "impressoes": 500,
+            "visualizacoes": 20
+          }
+        },
+        "externas": 0
+      }
+    }
+  }
+}

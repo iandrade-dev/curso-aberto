@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow, noarchive, nosnippet"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Retenção: onde olhar primeiro</title><link rel="stylesheet" href="./pixel-labs.css"></head>
+<body class="pixel-lab">
+<header><a class="lab-back" href="/curso#jogos">Curso do iAndrade</a><h1>Qual trecho perde mais gente?</h1><p>Simulação: duas versões de 24 segundos, com 1.000 pessoas em cada grupo. Compare quem chegou a cada ponto.</p></header>
+<figure class="scene"><div class="visual">
+<svg id="fallback" viewBox="0 0 320 160" role="img" aria-label="Gráfico de retenção por tempo dos cortes A e B"></svg>
+<canvas id="pixel" width="320" height="160" aria-label="Gráfico pixelado de retenção por tempo dos cortes A e B" hidden></canvas>
+</div><figcaption class="legend"><span><b></b>Corte A</span><span><b></b>Corte B</span><span>100% no topo · 0% na base</span></figcaption></figure>
+<div id="moments" class="controls" role="group" aria-label="Escolher ponto da medição">
+<button data-t="0" aria-pressed="false">Início</button><button data-t="1" aria-pressed="true">3 s</button><button data-t="2" aria-pressed="false">8 s</button><button data-t="3" aria-pressed="false">Final</button></div>
+<div aria-live="polite"><h2 id="moment">3 s · Primeira promessa</h2><div class="metrics"><div>Corte A <output id="measure-a"></output></div><div>Corte B <output id="measure-b"></output></div></div><p id="interval" class="note"></p></div>
+<section class="exercise" aria-labelledby="decision">
+<h2 id="decision">Onde você revisaria o Corte B primeiro?</h2>
+<div class="answers"><button data-answer="a" aria-pressed="false">No mesmo gancho, antes de 3 s</button><button data-answer="b" aria-pressed="false">Na passagem de 3 a 8 s</button></div>
+<p class="feedback" id="feedback" role="status" hidden></p>
+</section>
+<section class="practice" id="plano-teste" aria-labelledby="plano-title">
+<h2 id="plano-title">Escreva o próximo teste</h2>
+<p>Você suspeita que a explicação demora a engrenar. Como testar isso sem misturar a edição com o público?</p>
+<form id="plan">
+<div class="plan-grid">
+<label for="plan-edit">O que mudar<select id="plan-edit" name="edit" required><option value="">Escolha a edição</option><option value="transition">Só trocar a passagem de 3 a 8 s, sem mudar os demais segundos</option><option value="hook">Trocar só o gancho inicial</option><option value="all">Trocar o gancho, a imagem e a transição</option></select></label>
+<label for="plan-groups">Quem recebe cada versão<select id="plan-groups" name="groups" required><option value="">Escolha a distribuição</option><option value="different">Uma no feed e a outra para assinantes</option><option value="shared">Grupos aleatórios da mesma origem e período</option></select></label>
+<label for="plan-measure">O que medir<select id="plan-measure" name="measure" required><option value="">Escolha a métrica</option><option value="views">Visualizações totais de cada versão</option><option value="end">Quem chegou ao último segundo</option><option value="conditional">Percentual de perda de 3 a 8 s, entre quem chegou aos 3 s</option></select></label>
+</div>
+<div class="controls practice-actions"><button type="submit">Conferir meu plano</button><button type="reset">Limpar escolhas</button></div>
+</form>
+<div class="feedback" id="plan-feedback" role="status" hidden></div>
+</section>
+<details><summary>O que dá pra concluir desse gráfico?</summary><p>O trecho aponta onde investigar, não a causa. Antes de comparar cortes reais, confira se público, origem do tráfego e posição do vídeo são comparáveis. O número de pessoas que chegaram ao fim também não mede vendas.</p></details>
+<script type="module" src="./retencao.js"></script>
+</body></html>

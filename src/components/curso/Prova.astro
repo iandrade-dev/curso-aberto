@@ -1,0 +1,36 @@
+<section class="prova-jogo" data-prova-jogo aria-labelledby="prova-titulo" hidden>
+  <div class="prova-guia">
+    <ol class="prova-missao" aria-label="Etapas da missão">
+      <li data-prova-etapa="pauta">Pauta</li>
+      <li data-prova-etapa="ponte">Prova</li>
+      <li data-prova-etapa="horas">Prazo</li>
+      <li data-prova-etapa="app">Novo caso</li>
+    </ol>
+    <a class="prova-link" href="?modo=texto">Ler a aula</a>
+  </div>
+  <header class="prova-objetivo">
+    <h2 id="prova-titulo" data-prova-titulo tabindex="-1"></h2>
+    <p data-prova-instrucao></p>
+  </header>
+  <div class="prova-palco" data-prova-palco>
+    <canvas data-prova-canvas width="480" height="270" aria-hidden="true" hidden></canvas>
+    <canvas data-prova-reserva width="480" height="270" aria-hidden="true"></canvas>
+    <div class="prova-alvos" data-prova-alvos aria-hidden="true"></div>
+  </div>
+  <p class="prova-verificacao" data-prova-verificacao aria-live="polite" aria-atomic="true"></p>
+  <div class="prova-controles" data-prova-controles role="group" aria-label="Controles da cena"></div>
+  <p class="prova-resposta" data-prova-resposta role="status" aria-atomic="true"></p>
+  <div class="prova-fim" data-prova-fim hidden>
+    <details class="prova-pratica">
+      <summary>Planeje o seu vídeo</summary>
+      <p data-prova-pratica-texto></p>
+      <pre data-prova-pratica-modelo></pre>
+    </details>
+    <button class="prova-acao prova-principal" type="button" data-prova-concluir>Marcar aula como concluída</button>
+    <p class="prova-registro" data-prova-registro tabindex="-1" role="status"></p>
+    <a class="prova-link" data-prova-reentrar href="/curso/#aulas" hidden>Entrar novamente</a>
+  </div>
+  <footer class="prova-acoes">
+    <button class="prova-link" type="button" data-prova-reiniciar>Reiniciar missão</button>
+  </footer>
+</section>

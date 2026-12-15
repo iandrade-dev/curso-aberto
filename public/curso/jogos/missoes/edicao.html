@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive, nosnippet"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2b"><title>Ilha de edição | Curso do iAndrade</title><link rel="stylesheet" href="./edicao.css"></head>
+<body><a class="skip" href="#jogo">Pular para o jogo</a>
+<header class="rail"><a href="/curso#jogos">‹ Voltar aos jogos</a><span>Curso do iAndrade</span></header>
+<main id="jogo">
+  <div class="intro"><h1>Ilha de edição</h1><p>Monte um corte de 8 segundos que mostre que a ponte de papel aguenta o peso. Compare com o corte original sem trocar a duração.</p></div>
+  <div class="workbench">
+    <section aria-labelledby="estudio"><h2 id="estudio">1. Encontre os planos</h2>
+      <div class="stage" id="estagio">
+        <canvas id="canvas" width="320" height="160" hidden aria-hidden="true"></canvas>
+        <svg id="fallback" viewBox="0 0 320 160" aria-hidden="true"></svg>
+        <div class="stations" id="stations" role="group" aria-label="Prateleira de planos. Setas para mover, Espaço para pegar."></div>
+      </div>
+      <div class="stagebar"><span id="here">Você está no plano B.</span><button id="collect">Pegar plano B</button></div>
+      <p class="hint">Toque em um plano para ir até ele. No teclado, use ← → e Espaço com o mapa em foco.</p>
+    </section>
+    <section class="splice" aria-labelledby="mesa"><h2 id="mesa">2. Monte seu corte</h2>
+      <p>Quatro planos de dois segundos. Escolha um no mapa ou na bandeja e toque em um dos quatro espaços. Use ↑ e ↓ para trocar a ordem.</p>
+      <div id="tray" class="tray" aria-label="Planos coletados"></div>
+      <ol id="timeline" class="timeline" aria-label="Linha do tempo de oito segundos"></ol>
+      <div class="ops"><button id="compare" class="primary" disabled>Projetar meu corte</button><button id="reset">Recomeçar montagem</button></div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <section id="results" class="results" hidden aria-labelledby="result-title">
+    <h2 id="result-title" tabindex="-1">3. O que mudou?</h2>
+    <div class="projection">
+      <div class="monitor"><div id="film-pixel" aria-hidden="true"></div><p id="film-caption"></p></div>
+      <div><p id="score"></p><div class="ops"><button id="original">Ver original</button><button id="mine">Ver meu corte</button><button id="play">Reproduzir</button></div>
+      <label class="scrub">Segundo <input type="range" id="scrub" min="0" max="8" step="0.25" value="0"><output id="seconds">0,0 s</output></label>
+      <div id="curve" aria-label="Comparação entre os cortes"></div><p id="insight"></p></div>
+    </div>
+    <p class="hint">Simulação didática com regras fixas, não previsão de retenção no YouTube.</p>
+  </section>
+  <noscript>Este jogo precisa de JavaScript para montar e comparar os cortes.</noscript>
+</main>
+<footer><span id="render-mode">Cena interativa</span><a href="/curso#jogos">Voltar aos jogos</a></footer>
+<script type="module" src="./edicao.js"></script>
+</body></html>

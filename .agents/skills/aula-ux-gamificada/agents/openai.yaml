@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aula · UX gamificada"
+  short_description: "Direção de arte, movimento e interação para aprender"
+  default_prompt: "Use $aula-ux-gamificada para transformar este roteiro em uma experiência jogável e acessível."

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow, noarchive, nosnippet"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>O corte que mostra a promessa</title><link rel="stylesheet" href="./pixel-labs.css"></head>
+<body class="pixel-lab">
+<header><a class="lab-back" href="/curso#jogos">Curso do iAndrade</a><h1>Reordene os quatro planos</h1><p>Mesmos quatro planos, mesmos oito segundos. Mude só o que o público vê primeiro.</p></header>
+<figure class="scene"><div class="visual">
+<svg id="fallback" viewBox="0 0 320 160" role="img" aria-label="Bancada de uma oficina escura com uma lamparina" preserveAspectRatio="xMidYMid meet"></svg>
+<canvas id="pixel" width="320" height="160" aria-label="Planos animados da lamparina na bancada" hidden></canvas>
+</div><figcaption id="caption"><span id="view-label" class="bare">Corte A</span> · <strong id="shot">Plano aberto</strong> · <span id="description">A oficina está escura.</span></figcaption></figure>
+<ol id="scene-strip" class="scene-strip" aria-label="Planos neste corte"></ol>
+<div class="controls" role="group" aria-label="Escolher montagem">
+<button id="cut-a" aria-pressed="true">Corte A</button><button id="cut-b" aria-pressed="false">Corte B</button><button id="play" aria-label="Reproduzir corte">Reproduzir</button></div>
+<div class="scrub"><label for="time">Passe pelos quadros</label><input id="time" type="range" min="0" max="8" step=".1" value="0"><output class="tempo" for="time" id="tempo">0,0 s</output></div>
+<div class="bench-jump"><p class="mode" id="mode">Cena interativa</p><a href="#montagem">Montar meu corte</a></div>
+<section class="practice" id="montagem" aria-labelledby="montagem-title">
+<h2 id="montagem-title">Monte uma abertura para o feed</h2>
+<p>Seu desafio: mostre a <strong>faísca no primeiro plano</strong> e deixe a <strong>revelação por último</strong>. Mude a ordem, não a duração. Use os botões de mover em cada cartão.</p>
+<ol class="edit-list" id="edit-list" aria-label="Sua ordem de planos"></ol>
+<div class="controls practice-actions"><button id="preview-edit" type="button">Ver minha montagem</button><button id="check-edit" type="button">Conferir montagem</button><button id="reset-edit" type="button">Voltar à ordem inicial</button></div>
+<p id="move-status" class="screen-reader" role="status"></p>
+<p class="feedback" id="edit-feedback" role="status" hidden></p>
+<noscript>Ative o JavaScript para montar os planos. As duas ordens de referência estão abaixo.</noscript>
+</section>
+<section class="exercise" aria-labelledby="q-title">
+<h2 id="q-title">Qual corte entrega mais cedo a primeira pista?</h2>
+<div class="answers"><button data-answer="a" aria-pressed="false">O corte A</button><button data-answer="b" aria-pressed="false">O corte B</button></div>
+<p class="feedback" id="feedback" role="status" hidden></p>
+</section>
+<details><summary>Comparar a ordem dos planos em texto</summary><ul><li>A: oficina (0 s), faísca (2,4 s), vidro (4,5 s), lamparina acesa (6 s).</li><li>B: faísca (0 s), oficina (2,1 s), vidro (4,5 s), lamparina acesa (6 s).</li></ul><p class="note">O experimento muda apenas a ordem. Não muda o gancho falado, a duração nem a prova final. Os quadros são mudos.</p></details>
+<script type="module" src="./corte-ab.js"></script>
+</body></html>

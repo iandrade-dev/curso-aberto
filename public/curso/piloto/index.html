@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="theme-color" content="#11131d">
+  <title>Qual abertura repetir? · iandrade</title>
+  <link rel="stylesheet" href="./piloto.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="../" aria-label="iandrade, voltar ao curso"><span>ı</span>andrade</a>
+      <span class="top-course">Oficina de vídeo</span>
+      <div class="journey">
+        <progress id="progress" value="1" max="5" aria-label="Progresso na aula"></progress>
+        <span id="position" aria-hidden="true">1 / 5</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="brief">
+      <span class="chapter" id="chapter">Sala de edição · Simulação</span>
+      <h1 tabindex="-1" id="title">Qual abertura repetir?</h1>
+      <p id="guide">Você filmou uma folha que muda de cor sob a luminária. Abra os dois cortes para ver o que o público tinha de esperar até o segundo 9.</p>
+    </div>
+
+    <section data-stage="watch" aria-labelledby="title">
+      <figure class="desk">
+        <img class="desk-art" src="./arte/bancada.png" width="384" height="216" alt="">
+        <button class="monitor monitor-a" type="button" data-watch="0" aria-label="Reproduzir corte A, plano aberto">
+          <img class="before" src="./arte/corte-a-antes.png" alt="">
+          <img class="after" src="./arte/prova.png" alt="">
+          <span class="monitor-tag">A</span><span class="timecode">00:00</span>
+          <span class="play-symbol" aria-hidden="true"></span>
+        </button>
+        <button class="monitor monitor-b" type="button" data-watch="1" aria-label="Reproduzir corte B, plano fechado">
+          <img class="before" src="./arte/corte-b-antes.png" alt="">
+          <img class="after" src="./arte/prova.png" alt="">
+          <span class="monitor-tag">B</span><span class="timecode">00:00</span>
+          <span class="play-symbol" aria-hidden="true"></span>
+        </button>
+        <figcaption class="desk-caption">
+          <span><b class="cut-letter" data-letter="A">A</b> Plano aberto</span>
+          <span><b class="cut-letter" data-letter="B">B</b> Plano fechado</span>
+        </figcaption>
+      </figure>
+      <p class="feedback" id="watch-feedback" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section data-stage="compare" aria-labelledby="title" hidden>
+      <div class="splicer">
+        <div class="splicer-top"><span>Mesa de montagem</span><span id="scale-mode">Contagem do teste</span></div>
+        <div id="compare-reels" class="reels"></div>
+        <div class="splicer-controls">
+          <button class="lever" type="button" id="equalize" aria-pressed="false"><span class="lever-switch" aria-hidden="true"></span><span>Régua de 100 inícios</span></button>
+          <p class="key" id="scale-key"><span class="key-light"></span> Chegaram ao segundo 9</p>
+        </div>
+      </div>
+      <p class="feedback" id="compare-feedback" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section data-stage="choose" aria-labelledby="title" hidden>
+      <div class="splicer">
+        <div class="splicer-top"><span>Fitas na mesma escala</span><span>Por 100 inícios</span></div>
+        <div id="choose-reels" class="reels"></div>
+        <div class="splicer-controls">
+          <p class="key"><span class="key-light"></span> Cada fotograma aceso vale 5 chegadas</p>
+        </div>
+      </div>
+      <p class="feedback" id="choose-feedback" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section data-stage="challenge" aria-labelledby="title" hidden>
+      <div class="splicer">
+        <div class="splicer-top">
+          <span class="bridge-shot"><img src="./arte/ponte.png" width="144" height="81" alt=""> A ponte aguenta o peso</span>
+          <span id="challenge-mode">Contagem do teste</span>
+        </div>
+        <div id="challenge-reels" class="reels"></div>
+        <div class="splicer-controls">
+          <p class="key" id="challenge-key"><span class="key-light"></span> Viram a ponte aguentar o peso</p>
+          <button class="hint" type="button" id="hint" hidden>Usar a régua de 100</button>
+        </div>
+      </div>
+      <p class="feedback" id="challenge-feedback" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section data-stage="done" aria-labelledby="title" hidden>
+      <div class="finish">
+        <figure class="print">
+          <img src="./arte/prova.png" alt="Sob a luz da luminária, a folha de papel ficou dourada." width="144" height="81">
+          <figcaption><span>Folha · abertura B</span><span>00:09</span></figcaption>
+        </figure>
+        <div class="summary">
+          <div><span>Folha sob a luminária</span><strong>B <small>60 de 100</small></strong></div>
+          <div><span>Ponte de papel</span><strong>C <small>70 de 100</small></strong></div>
+          <p>Retenção até um momento do vídeo é a parte de quem deu play que chegou lá. Divida as chegadas pelos inícios e multiplique por 100. Por exemplo, 60 de 100 é 60%.</p>
+        </div>
+      </div>
+      <div class="finish-account" id="finish-account" hidden>
+        <button type="button" id="save-progress" hidden>Guardar conclusão</button>
+        <a href="/curso/#aulas" id="account-link" hidden>Voltar às aulas</a>
+        <p id="account-feedback" role="status"></p>
+      </div>
+    </section>
+
+    <footer class="navigation">
+      <button class="back" type="button" id="back" hidden><span aria-hidden="true">←</span> Voltar</button>
+      <button class="forward" type="button" id="next" disabled><span id="next-label">Ver as fitas</span><span id="next-symbol" aria-hidden="true">→</span></button>
+    </footer>
+    <noscript><p>Ative o JavaScript para reproduzir os cortes e comparar as fitas.</p></noscript>
+  </main>
+  <script src="./piloto.js"></script>
+</body>
+</html>

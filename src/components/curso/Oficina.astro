@@ -1,0 +1,21 @@
+<section class="oficina" data-oficina hidden aria-labelledby="oficina-titulo">
+  <div class="oficina-trilho"><p data-oficina-etapa></p><p data-oficina-saldo aria-live="polite"></p></div>
+  <div class="oficina-mesa">
+    <header class="oficina-abertura"><h2 id="oficina-titulo" tabindex="-1"></h2><p data-oficina-contexto></p><p class="oficina-pista" data-oficina-pista role="status"></p></header>
+    <figure>
+      <div class="oficina-palco" data-oficina-palco role="img" aria-label="Bancada da aula">
+        <canvas width="480" height="270" data-prova-canvas hidden></canvas>
+        <canvas width="480" height="270" data-prova-reserva></canvas>
+        <div class="oficina-visor" aria-hidden="true"><b data-visor-a></b><span data-visor-b></span></div>
+      </div>
+      <figcaption data-oficina-observacao aria-live="polite"></figcaption>
+      <div class="oficina-instrumentos" data-instrumentos role="group" aria-label="Ações na bancada"></div>
+    </figure>
+    <section class="oficina-painel">
+      <div data-oficina-decisao></div>
+      <p class="oficina-retorno" data-oficina-retorno role="status" aria-atomic="true"></p>
+      <div class="oficina-acoes" data-oficina-acoes></div>
+    </section>
+  </div>
+  <footer><a href="?modo=texto">Abrir o caderno da aula</a></footer>
+</section>

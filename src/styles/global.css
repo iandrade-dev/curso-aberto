@@ -1,0 +1,10 @@
+@import './tokens.css';
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--texto);font-family:var(--corpo);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--destaque);outline-offset:3px;border-radius:4px}
+::selection{background:var(--destaque);color:var(--bg)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:-.03em;margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}

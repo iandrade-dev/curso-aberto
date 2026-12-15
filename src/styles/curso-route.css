@@ -1,0 +1,65 @@
+.curso-rota{padding-top:clamp(1.5rem,4vw,3.6rem);padding-bottom:clamp(2.5rem,6vw,5.2rem)}
+.curso-abertura{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(1.5rem,5.2vw,5rem);align-items:center}
+.curso-apresentacao h1{font-size:clamp(3rem,7.2vw,6.55rem);line-height:.88;letter-spacing:-.068em;text-wrap:initial;max-width:8ch}
+.curso-apresentacao p{max-width:32ch;margin:1.16rem 0 .57rem;font-size:clamp(1.069rem,1.65vw,1.31rem);line-height:1.43;color:var(--suave)}
+.curso-link{display:inline-flex;align-items:center;gap:.48rem;min-height:44px;width:max-content;max-width:100%;color:var(--destaque);font-weight:700;text-decoration-thickness:1px;text-underline-offset:.24em}
+.curso-link-jogar{font-size:1rem;color:var(--bg);background:var(--destaque);padding:.45rem .8rem;border-radius:5px;text-decoration:none}
+.curso-link-jogar:hover{color:var(--bg);background:var(--texto)}
+.curso-link:hover{color:var(--texto)}
+.curso-visor{margin:0;border:1px solid var(--linha);border-radius:14px;background:var(--bg-2);overflow:hidden}
+.curso-visor svg{width:100%;height:auto;aspect-ratio:320/176;image-rendering:pixelated}
+.curso-visor figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:0;padding:.71rem .96rem;font-family:var(--mono);font-size:.77rem;line-height:1.4;color:var(--suave);border-top:1px solid var(--linha)}
+.curso-visor figcaption span:first-child{color:var(--texto)}
+.curso-missao{margin-top:clamp(2rem,4.8vw,4.25rem);padding:0;scroll-margin-top:5rem}
+.curso-missao-cab{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:.85rem;padding-top:.9rem;border-top:1px solid var(--linha)}
+.curso-missao-cab h2,.curso-acervo h2{font-size:clamp(1.68rem,3.6vw,2.95rem);line-height:1.02}
+.curso-tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;list-style:none;margin:0;padding:0;flex:none}
+.curso-tira li{padding:.33rem .68rem .28rem;color:var(--suave);border-bottom:3px solid var(--linha);font-family:var(--mono);font-size:.73rem;font-variant-numeric:tabular-nums}
+.curso-tira li[data-estado="atual"]{color:var(--texto);border-bottom-color:var(--destaque);background:var(--marinho-2)}
+.curso-tira li[data-estado="pronto"]{color:var(--destaque);border-bottom-color:var(--destaque)}
+.curso-tira li[data-estado="pronto"]::after{content:" ✓";font-weight:700}
+.curso-bancada,.curso-resultado{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(1rem,4vw,3rem);margin:0;padding:clamp(.83rem,2.6vw,1.68rem);align-items:start;border:1px solid var(--linha);border-radius:14px;background:var(--marinho-2)}
+.curso-bancada[hidden],.curso-resultado[hidden],.curso-fallback[hidden]{display:none}
+.curso-detalhe{min-width:0;background:var(--bg);margin:0;border:1px solid var(--linha);border-radius:8px;overflow:hidden}
+.curso-detalhe svg,.curso-resultado svg{width:100%;height:auto;aspect-ratio:320/176;image-rendering:pixelated}
+.curso-detalhe figcaption{margin:0;border-top:1px solid var(--linha);padding:.48rem .65rem;font-size:.75rem;line-height:1.35;color:var(--suave);font-family:var(--mono)}
+.curso-decisao{min-width:0}
+.curso-decisao h3,.curso-resultado h3{font-size:clamp(1.32rem,2.65vw,2.15rem);line-height:1.04;letter-spacing:-.035em}
+.curso-contexto,.curso-resultado p{max-width:41ch;margin:.52rem 0 .72rem;color:var(--suave);font-size:1.02rem;line-height:1.44}
+.curso-opcoes{display:flex;flex-direction:column;gap:.32rem}
+.curso-opcoes button,.curso-reinicio{display:flex;align-items:center;gap:.65rem;min-height:44px;width:100%;padding:.47rem .65rem;border-radius:5px;border:1px solid var(--linha);background:var(--bg-2);color:var(--texto);text-align:left;font:inherit;font-weight:700;font-size:.99rem;line-height:1.32;cursor:pointer}
+.curso-opcoes button::before{content:"";display:inline-block;width:7px;height:7px;flex:none;border:1px solid var(--destaque)}
+.curso-opcoes button[data-tentativa="rever"]{border-color:var(--suave)}
+.curso-feedback{margin:.64rem 0 0;line-height:1.41;font-size:.94rem;color:var(--texto)}
+.curso-feedback:empty{display:none}
+.curso-feedback[data-tono="acerto"]{color:var(--destaque)}
+.curso-reinicio{width:max-content;max-width:100%;color:var(--destaque)}
+.curso-resultado p.curso-duracao{margin:.67rem 0;font-family:var(--mono);color:var(--destaque);font-size:.81rem;line-height:1.4}
+.curso-acervo{display:flex;justify-content:space-between;align-items:center;gap:1.3rem;margin-top:clamp(2.2rem,5vw,4.9rem);padding:.95rem 0 0;border-top:1px solid var(--linha)}
+.curso-acervo p{margin:.56rem 0 0;color:var(--suave);font-size:1rem;max-width:50ch}
+@media (hover:hover){.curso-opcoes button:hover,.curso-reinicio:hover{border-color:var(--destaque)}}
+@media(max-width:800px){.curso-abertura{gap:1.3rem}.curso-apresentacao h1{font-size:clamp(3rem,7.3vw,4.4rem)}.curso-bancada,.curso-resultado{gap:1rem}}
+@media(max-width:640px){
+  .curso-rota{padding-top:1.35rem}
+  .curso-abertura{display:block}
+  .curso-apresentacao h1{font-size:clamp(2.58rem,9.65vw,4rem);max-width:none;line-height:.94}
+  .curso-apresentacao p{font-size:1.035rem;margin:.68rem 0 .19rem;max-width:35ch}
+  .curso-visor{margin-top:.42rem}
+  .curso-visor figcaption{padding:.45rem .62rem}
+  .curso-missao{margin-top:1.25rem}
+  .curso-missao-cab{align-items:start;flex-direction:column;gap:.51rem;margin-bottom:.56rem;padding-top:.66rem}
+  .curso-tira{width:100%}
+  .curso-tira li{padding-left:.38rem}
+  .curso-bancada,.curso-resultado{grid-template-columns:minmax(0,1fr);padding:.63rem;gap:.66rem}
+  .curso-detalhe svg{max-height:165px;background:var(--bg);object-fit:contain}
+  .curso-opcoes button{font-size:.99rem}
+  .curso-acervo{align-items:flex-start;flex-direction:column;gap:.25rem}
+}
+@media(prefers-reduced-motion:reduce){.curso-rota *{animation:none!important;transition:none!important}}
+
+.curso-jogos{margin-top:clamp(2rem,4.8vw,4.25rem);scroll-margin-top:5rem}
+.curso-jogos h2{font-size:clamp(1.68rem,3.6vw,2.95rem);line-height:1.02;margin-bottom:.75rem}
+.curso-jogos ol{list-style:none;padding:0;margin:0;border-top:1px solid var(--linha)}
+.curso-jogos li{display:grid;grid-template-columns:2.1rem 1fr auto;align-items:center;gap:clamp(.65rem,2.4vw,1.65rem);padding:.75rem 0;border-bottom:1px solid var(--linha)}
+.curso-jogos h3{font-size:clamp(1.12rem,2.5vw,1.65rem);margin:0;line-height:1.15}.curso-jogos p{margin:.22rem 0 0;color:var(--suave);line-height:1.35}.curso-num{display:grid;place-items:center;width:2.1rem;height:2.1rem;color:var(--destaque);background:var(--marinho-2);font-family:var(--mono);border:1px solid var(--linha);font-size:.78rem}
+.biblioteca .curso-link-jogar {color:var(--bg)}

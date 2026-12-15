@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive, nosnippet"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bancada de formatos | Curso do iAndrade</title>
+<link rel="stylesheet" href="./producao.css">
+<script type="module" src="./producao.js"></script>
+</head>
+<body>
+<main>
+<nav aria-label="Curso"><a href="/curso#jogos">Voltar aos jogos</a></nav>
+<header><h1>Bancada de formatos</h1><p>Monte um vídeo vertical que mostre como uma folha branca rebate a luz. A ideia é fazer o piloto hoje e conseguir repetir a série amanhã.</p></header>
+<div class="bancada">
+<section class="monitor" aria-labelledby="monitor-title">
+ <h2 id="monitor-title">Mesa de luz</h2>
+ <div class="picture">
+ <canvas id="pixel" width="320" height="160" aria-hidden="true" hidden></canvas>
+ <svg id="fallback" viewBox="0 0 320 160" shape-rendering="crispEdges" role="img" aria-label="Bancada ilustrada com luminária e papel branco"></svg>
+ </div>
+ <div class="monitor-strip"><p id="shot-text">A amostra aparece quando você escolhe uma cena.</p><button id="play" type="button" disabled>Assistir ao ensaio</button></div>
+ <ol id="timeline" class="timeline" aria-label="Ordem do vídeo"><li>1. Apresentar o teste</li><li>2. Mostrar o resultado</li></ol>
+</section>
+<form id="assembly" aria-label="Montagem do piloto">
+ <div class="budgets" aria-label="Limites da encomenda"><span>Orçamento: <b>R$ 16</b></span><span>Tempo: <b>25 min</b></span></div>
+ <fieldset>
+  <legend>1. Como o vídeo vai falar?</legend>
+  <div class="options" id="format-options"></div>
+ </fieldset>
+ <fieldset>
+  <legend>2. O que entra no primeiro plano?</legend>
+  <div class="options" id="start-options"></div>
+ </fieldset>
+ <fieldset>
+  <legend>3. O que comprova o resultado?</legend>
+  <div class="options" id="end-options"></div>
+ </fieldset>
+ <div class="check">
+   <p id="totals">R$ 0 · 0 min</p>
+   <div class="actions"><button type="submit">Conferir montagem</button><button type="reset">Desmontar</button></div>
+ </div>
+ <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+</form>
+</div>
+<footer>Simulação do curso. A prévia é muda e não publica nada.</footer>
+</main>
+</body>
+</html>

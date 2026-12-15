@@ -1,0 +1,92 @@
+---
+import Entrega from '../../../components/curso/Entrega.astro';
+import '../../../styles/tokens.css';
+import '../../../styles/biblioteca.css';
+import CursoEstudio from '../../../layouts/CursoEstudio.astro';
+import FeiraIa from '../../../components/curso/FeiraIa.astro';
+import ConcluirFeira from '../../../components/curso/ConcluirFeira.astro';
+import Oficina from '../../../components/curso/Oficina.astro';
+import '../../../styles/curso-oficina.css';
+import Prova from '../../../components/curso/Prova.astro';
+import { aulas, trilhas } from '../../../data/curso';
+import ilustracoes from '../../../data/curso-ilustracoes-leitura.json';
+import '../../../styles/curso-leitura.css';
+import '../../../styles/curso-prova.css';
+
+type Ilustracao = { section: number; alt: string; caption: string; width: number; height: number };
+const artePorAula = ilustracoes as Record<string, Ilustracao>;
+
+export function getStaticPaths() {
+  return aulas.map(({ id, title, trackId, phase, minutes }) => ({
+    params: { aula: id },
+    props: { aula: { id, title, trackId, phase, minutes } },
+  }));
+}
+
+const { aula } = Astro.props;
+const arte = aula.id === 'tube-prova' ? artePorAula[aula.id] : undefined;
+const temHistoria = aula.trackId === 'web';
+const temJogo = aula.id === 'tube-prova';
+const temRelatorio = aula.id === 'tube-analytics';
+const trilha = trilhas.find(item => item.id === aula.trackId)!;
+const grupo = aulas.filter(item => item.trackId === aula.trackId);
+const indice = grupo.findIndex(item => item.id === aula.id);
+const linkConta='/curso/#aulas';
+const anterior = grupo[indice - 1];
+const proxima = grupo[indice + 1];
+const linkTrilha = '/curso/#trilha-' + aula.trackId;
+---
+<CursoEstudio biblioteca={temHistoria || temRelatorio || aula.id==='tube-escala'} titulo={aula.id === 'ia-missao' ? 'A escala da feira' : aula.title} descricao={'Aula do Curso do iandrade na trilha ' + trilha.title + '.'}>
+  {aula.id === 'ia-missao' ? (
+    <FeiraIa>
+      <ConcluirFeira slot="resultado" proxima={proxima} />
+    </FeiraIa>
+  ) : (
+  <article class="wrap curso-leitura" data-curso-leitura={aula.id}>
+    <header class="leitura-cabecalho">
+      <div class="leitura-topo">
+        <a href={linkTrilha}>{trilha.title}</a>
+        <a href="?modo=jogo" data-leitura-jogar hidden>Voltar à prática</a>
+        <a href="/curso/#aulas" data-leitura-conta hidden>Meu progresso</a>
+      </div>
+      <p class="leitura-ordem">
+        {aula.phase && <span>{aula.phase}</span>}
+        <span>Aula {indice + 1} de {grupo.length}</span>
+        <span>{aula.minutes} min</span>
+      </p>
+      <h1>{aula.title}</h1>
+      <p class="leitura-sessao" data-leitura-sessao hidden></p>
+    </header>
+
+    <section class="leitura-acesso" data-leitura-entrada aria-label="Acesso à aula">
+      <p role="status" data-leitura-status>Carregando a aula…</p>
+      <a class="leitura-botao" href={linkConta} data-leitura-entrar hidden>Todas as aulas</a>
+      <button class="leitura-botao" type="button" data-leitura-tentar hidden>Tentar novamente</button>
+      <noscript><p>Ative o JavaScript para ler a aula.</p></noscript>
+    </section>
+    {arte && (
+      <template data-leitura-ilustracao data-secao={arte.section}>
+        <figure class="leitura-ilustracao">
+          <img src={'/curso/ilustracoes/' + aula.id + '.png'} width={arte.width} height={arte.height}
+            alt={arte.alt} loading="lazy" decoding="async" />
+          <figcaption>{arte.caption}</figcaption>
+        </figure>
+      </template>
+    )}
+    {aula.id==='tube-escala' && <Entrega />}
+    {temRelatorio ? (
+      <section data-relatorio-cliques hidden aria-label="Relatório de cliques"></section>
+    ) : temHistoria ? (
+      <section data-biblioteca hidden aria-label={aula.title}></section>
+    ) : temJogo ? <Prova /> : <Oficina />}
+    <div class="leitura-corpo" data-leitura-corpo hidden></div>
+    <nav class="leitura-vizinhas" aria-label="Aulas vizinhas">
+      {anterior && <a href={'/curso/aulas/' + anterior.id + '/'}>← {anterior.title}</a>}
+      {proxima
+        ? <a data-proxima-aula href={'/curso/aulas/' + proxima.id + '/'}>{proxima.title} →</a>
+        : <a data-proxima-aula href={linkTrilha}>Rever a trilha →</a>}
+    </nav>
+  </article>
+  )}
+</CursoEstudio>
+<script>import '../../../scripts/curso-leitura';</script>

@@ -1,0 +1,644 @@
+[data-relatorio-cliques] {
+  --ceus: #b7dafc;
+  --dia: #ffd496;
+  font: clamp(1rem, 1.37vw, 1.16rem)/1.4 var(--corpo);
+  scroll-margin-block-start: 0.5rem;
+}
+.ct-filme {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: var(--bg-2);
+  border: 1px solid var(--linha);
+  border-radius: 17px;
+  overflow: hidden;
+}
+.ct-filme figure {
+  margin: 0;
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  background: var(--bg);
+}
+.ct-cenario,
+.ct-oficina {
+  position: relative;
+  overflow: hidden;
+}
+.ct-cenario canvas,
+.ct-oficina img,
+.ct-caso img,
+.ct-guia canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+.ct-cenario canvas,
+.ct-oficina img {
+  width: 100%;
+  height: auto;
+}
+.ct-oficina svg {
+  position: absolute;
+  left: 16%;
+  top: 24%;
+  transform: rotate(-4deg);
+}
+.ct-animar .ct-oficina svg {
+  animation: ct-voo 8s ease-in-out infinite;
+}
+@keyframes ct-voo {
+  0%,
+  100% {
+    translate: -160% 10px;
+  }
+  30% {
+    translate: 35% -12px;
+  }
+  70% {
+    translate: 450% 15px;
+    transform: rotate(9deg);
+  }
+  85% {
+    translate: 1020% -20px;
+    opacity: 1;
+  }
+  86%,
+  99% {
+    opacity: 0;
+  }
+}
+.ct-filme figcaption {
+  background: #0d203e;
+  border-block-start: 1px solid var(--linha);
+  padding: 14px 18px;
+}
+.ct-placa {
+  font-size: 0.87em;
+  color: #aec6e8;
+  margin-bottom: 8px;
+}
+.ct-dados {
+  font-variant-numeric: tabular-nums;
+}
+.ct-par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ct-dados .ct-par > div {
+  color: var(--ceu);
+  font-weight: 600;
+  font-size: 0.9em;
+}
+.ct-dados .ct-par > div + div {
+  padding-left: 12px;
+  border-left: 1px solid var(--linha);
+  color: var(--dia);
+}
+.ct-dados .ct-par strong {
+  display: block;
+  font: 700 clamp(1.1rem, 1.8vw, 1.53rem)/1.3 var(--display);
+  color: var(--texto);
+}
+.ct-dado {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+.ct-dado + .ct-dado {
+  color: var(--ceu);
+  margin-top: 3px;
+}
+.ct-guia {
+  padding: clamp(17px, 2vw, 28px);
+  min-width: 0;
+}
+.ct-guia header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ct-guia header b {
+  color: var(--ceu);
+  font-size: 0.83em;
+}
+.ct-guia header canvas {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  background: var(--bg);
+  border-radius: 100%;
+}
+.ct-guia h2 {
+  font: 750 clamp(1.4rem, 2.3vw, 1.83rem)/1.1 var(--display);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.ct-guia h2:focus {
+  outline: none;
+}
+.ct-fala {
+  margin: 1em 0;
+}
+.ct-exemplo:not(:empty) {
+  padding: 12px 15px;
+  margin: 0 0 16px;
+  background: var(--bg);
+  border-radius: 10px;
+  font-weight: 650;
+}
+.ct-acoes {
+  display: grid;
+  gap: 10px;
+}
+[data-relatorio-cliques] button {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--ceu);
+  font: 700 1em/1.25 var(--corpo);
+  padding: 10px 12px;
+  border: 1px solid #395e8b;
+  border-radius: 5px;
+  background: var(--marinho-2);
+}
+.ct-acoes button.principal {
+  color: #06132a;
+  background: var(--ceu);
+  border-color: transparent;
+  justify-self: start;
+}
+.ct-acoes button[aria-pressed='true'],
+[data-relatorio-cliques] button:not(:disabled):hover {
+  background: var(--texto);
+  color: var(--bg);
+}
+[data-relatorio-cliques] button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.ct-acoes button small {
+  display: block;
+  font-size: 0.83em;
+  margin-top: 5px;
+  font-weight: 500;
+  color: inherit;
+}
+
+.ct-pista,
+.ct-guia [data-registro] {
+  font-size: 0.95em;
+  margin: 0;
+  color: var(--ceus);
+}
+.ct-guia [data-registro]:not(:empty) {
+  margin-top: 0.8rem;
+}
+.ct-guia [data-retorno] {
+  margin-top: 0.7rem;
+}
+.ct-comandos {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ct-caso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ct-caso img {
+  width: 84px;
+  height: auto;
+}
+.ct-caso strong {
+  display: block;
+  color: var(--ceus);
+  font-weight: 650;
+}
+
+.ct-acoes label {
+  font-weight: 650;
+}
+.ct-acoes textarea {
+  font: inherit;
+  font-size: 0.94em;
+  color: var(--texto);
+  background: var(--bg);
+  border: 1px solid #395e8b;
+  border-radius: 6px;
+  padding: 0.6em 0.8em;
+  resize: vertical;
+  width: 100%;
+}
+.ct-rodape {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.ct-rodape a {
+  margin-inline-start: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.ct-fonte {
+  font-size: 0.82em;
+  color: var(--suave);
+  margin: 0.5em 0 0;
+}
+.ct-sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .ct-filme {
+    display: block;
+  }
+  .ct-filme figure {
+    display: block;
+  }
+  .ct-oficina img,
+  .ct-cenario canvas {
+    max-height: min(36svh, 310px);
+    object-fit: contain;
+  }
+  .ct-placa {
+    margin-bottom: 5px;
+  }
+  .ct-filme figcaption {
+    padding: 9px 14px;
+  }
+  .ct-guia {
+    padding: 13px 15px 16px;
+  }
+  .ct-guia header {
+    gap: 11px;
+  }
+  .ct-guia header canvas {
+    width: 42px;
+    height: 42px;
+  }
+  .ct-guia header b {
+    line-height: 1.1;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .ct-fala {
+    margin: 0.64em 0;
+  }
+  .ct-exemplo:not(:empty) {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .ct-acoes button {
+    padding: 9px 6px;
+  }
+  .ct-acoes button.principal {
+    justify-self: stretch;
+  }
+  .ct-rodape {
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.95em;
+  }
+  .ct-rodape button {
+    padding: 8px 9px;
+  }
+  .ct-acoes {
+    gap: 8px;
+  }
+
+  .ct-caso img {
+    width: 72px;
+  }
+  .ct-dados .ct-par > div + div {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 370px) {
+  .ct-rodape {
+    font-size: 0.9rem;
+  }
+  .ct-rodape button {
+    padding: 7px 6px;
+  }
+  .ct-dado {
+    font-size: 0.93em;
+  }
+  .ct-acoes .ct-par button {
+    font-size: 0.9em;
+  }
+  .ct-guia {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-animar .ct-oficina svg {
+    animation: none;
+  }
+}
+.ct-guia [data-registro] {
+  scroll-margin-bottom: 20px;
+}
+.ct-acoes {
+  scroll-margin-bottom: 12px;
+}
+
+[data-relatorio-cliques][data-passo='4'] .ct-dados .ct-par > div,
+[data-relatorio-cliques][data-passo='5'] .ct-dados .ct-par > div,
+[data-relatorio-cliques][data-passo='6'] .ct-dados .ct-par > div {
+  color: var(--texto);
+}
+.biblioteca .curso-leitura.com-relatorio {
+  width: min(1090px, 94%);
+}
+.ct-filme {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+.ct-oficina::after {
+  content: '';
+  position: absolute;
+  left: 57%;
+  top: 35%;
+  width: 19%;
+  height: 40%;
+  background:
+    linear-gradient(var(--dia) 0 0) left top,
+    linear-gradient(var(--dia) 0 0) right bottom;
+  background-repeat: no-repeat;
+  background-size: 20% 2px;
+  outline: 1px dashed #ffeac2aa;
+}
+[data-passo='7'] .ct-oficina::after {
+  display: none;
+}
+.ct-animar .ct-oficina::after {
+  animation: ct-mira 3s steps(9) infinite alternate;
+}
+@keyframes ct-mira {
+  0%,
+  20% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  44%,
+  85% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+.ct-animar .ct-caso img {
+  animation: ct-aparece 0.36s steps(6);
+}
+@keyframes ct-aparece {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.ct-slider {
+  display: block;
+  color: var(--ceus);
+  font-size: 0.93em;
+  margin-top: 12px;
+}
+.ct-slider input {
+  cursor: ew-resize;
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--ceu);
+  height: 42px;
+}
+.ct-origens span {
+  display: block;
+  font-size: 0.9em;
+  color: var(--ceu);
+}
+.ct-origens strong {
+  display: block;
+  font-size: 1.25em;
+  color: var(--texto);
+}
+.ct-origens span + span {
+  text-align: right;
+  color: var(--dia);
+}
+.ct-guia .ct-exemplo {
+  font-weight: 500;
+  border-left: 3px solid var(--ceu);
+}
+[data-passo='0'] .ct-exemplo {
+  border-color: var(--dia);
+  font-size: 1.06em;
+}
+.ct-filme button {
+  border-radius: 10px;
+}
+.ct-acoes button.principal {
+  justify-self: stretch;
+}
+.ct-acoes button[aria-pressed='true'] {
+  background: #203f66;
+  color: var(--texto);
+  border-color: var(--ceu);
+  box-shadow: inset 0 -3px var(--ceu);
+}
+[data-relatorio-cliques] :is(button, input, textarea, a):focus-visible {
+  outline: 3px solid var(--dia);
+  outline-offset: 3px;
+}
+.ct-guia [data-registro]:not(:empty) {
+  padding: 11px;
+  border-left: 3px solid var(--dia);
+  background: var(--bg);
+}
+.ct-comandos [data-acao='salvar'] {
+  flex: auto;
+}
+@media (max-width: 760px) {
+  .ct-cenario canvas,
+  .ct-oficina img {
+    max-height: none;
+  }
+  .ct-filme figure {
+    max-width: 500px;
+    margin: auto;
+  }
+  .ct-origens span {
+    font-size: 14px;
+  }
+  .ct-slider {
+    margin-top: 6px;
+  }
+  .ct-slider input {
+    height: 36px;
+  }
+  .ct-guia {
+    padding: 14px;
+  }
+  .ct-placa {
+    font-size: 0.86em;
+  }
+  .ct-dados .ct-par strong {
+    font-size: 1em;
+  }
+  .ct-dados .ct-par > div {
+    font-size: 0.94em;
+  }
+}
+@media (max-width: 440px) {
+  .ct-oficina img {
+    height: clamp(120px, 22svh, 240px);
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+  .ct-guia h2 {
+    font-size: 1.3rem;
+  }
+  .ct-guia .ct-fala {
+    margin: 8px 0;
+  }
+  .ct-exemplo:not(:empty) {
+    margin-bottom: 10px;
+  }
+  .ct-filme figcaption {
+    padding: 8px 12px;
+  }
+  .ct-filme {
+    font-size: 16px;
+  }
+  .ct-oficina::after {
+    top: 30%;
+    height: 46%;
+  }
+}
+@media (max-width: 440px) and (max-height: 740px) {
+  .com-relatorio .leitura-ordem {
+    display: none;
+  }
+  .com-relatorio .leitura-cabecalho h1 {
+    font-size: 20px;
+    margin: 0 0 9px;
+  }
+  [data-passo='0'] .ct-fala {
+    font-size: 15px;
+  }
+  .ct-filme .ct-guia {
+    padding: 11px;
+  }
+  .ct-filme .ct-dados .ct-par strong {
+    font-size: 0.95em;
+  }
+}
+.ct-atalhos button[data-acao] {
+  position: absolute;
+  top: 17%;
+  left: 3%;
+  width: 40%;
+  height: 46%;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+}
+.ct-atalhos button[data-acao='escola'] {
+  left: 57%;
+}
+.ct-atalhos button[data-acao]:not(:disabled):hover {
+  background: #6cb8ff22;
+  outline: 2px solid var(--ceu);
+}
+.ct-atalhos button::after {
+  content: '↗';
+  font-size: 16px;
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  color: var(--texto);
+  background: var(--bg);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+.ct-isolou .ct-atalhos button:first-child::after {
+  content: '✓';
+  color: var(--dia);
+}
+.ct-resolvido .ct-caso::after {
+  content: '✓';
+  margin-inline-start: auto;
+  font-weight: bold;
+  background: var(--ceu);
+  color: var(--bg);
+  border-radius: 50%;
+  padding: 2px 8px;
+}
+.ct-resolvido.ct-animar .ct-caso::after {
+  animation: ct-selo 0.3s ease-out;
+}
+@keyframes ct-selo {
+  from {
+    transform: scale(1.7) rotate(-15deg);
+    opacity: 0.1;
+  }
+}
+[data-passo='0'] .ct-guia header b,
+[data-passo='7'] .ct-guia header b {
+  color: var(--dia);
+}
+.ct-animar[data-passo='7'] .ct-oficina::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 35%, #ffe7bd66 48%, transparent 60%);
+  transform: translateX(100%);
+  animation: ct-luz 1.4s ease-in-out;
+}
+@keyframes ct-luz {
+  from {
+    transform: translateX(-100%);
+  }
+}
+.ct-animar .ct-atalhos button::after {
+  animation: ct-toque 2.4s ease-in-out infinite;
+}
+@keyframes ct-toque {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 440px) and (max-height: 740px) {
+  .com-relatorio .leitura-topo {
+    font-size: 0.9rem;
+  }
+  .com-relatorio .leitura-topo a {
+    min-height: 33px;
+  }
+  [data-passo='0'] .ct-exemplo:not(:empty) {
+    font-size: 15px;
+    padding: 7px 9px;
+  }
+  [data-passo='0'] .ct-oficina img {
+    height: 17svh;
+  }
+  [data-passo='0'] .ct-filme figcaption {
+    padding: 6px 10px;
+  }
+  [data-passo='0'] .ct-placa {
+    display: none;
+  }
+}
