@@ -4548,5 +4548,137 @@
         "note": "Referência para experimentar no computador."
       }
     ]
+  },
+  {
+    "id": "web-agenda",
+    "title": "Leia a agenda que veio do servidor",
+    "minutes": 15,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "Dados e testes",
+    "objective": "Separe a resposta HTTP dos dados que a tela precisa exibir.",
+    "sections": [
+      {
+        "title": "Fetch e JSON",
+        "text": "fetch inicia o pedido e devolve uma promessa. await aguarda o resultado. Uma resposta 404 também pode chegar ao código. Verifique ok e só depois use json() para interpretar o corpo. Uma resposta bem-sucedida ainda pode vir com campos diferentes dos esperados.",
+        "example": "async function agenda() {\n  const r = await fetch(\"/curso/kit/agenda.json\");\n  if (!r.ok) throw new Error(String(r.status));\n  const dados = await r.json();\n  console.table(dados.sessoes);\n}\nagenda();",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Na aba Rede das ferramentas do navegador, encontre agenda.json. Abra a resposta e confira se a hora é um número. O arquivo da aula é estático e traz dados fictícios."
+      }
+    ],
+    "practice": {
+      "prompt": "Salve o JSON junto do seu site e adapte o caminho ao endereço usado pelo servidor. Mostre na página o campo de vagas da segunda sessão.",
+      "template": "Pedido → status → propriedade lida → texto na página"
+    },
+    "takeaway": "Separe a resposta HTTP dos dados que a tela precisa exibir.",
+    "sources": [
+      {
+        "label": "MDN · Fetch e JSON",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
+  },
+  {
+    "id": "web-preferencia",
+    "title": "Lembre a sessão depois de fechar a aba",
+    "minutes": 11,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "Dados e testes",
+    "objective": "Guarde uma preferência no navegador e diferencie essa lembrança de uma reserva.",
+    "sections": [
+      {
+        "title": "Armazenamento local",
+        "text": "Uma variável da página desaparece quando a página é recriada. O localStorage guarda pares de chave e texto na origem do site e pode ser bloqueado ou limpo. Outro navegador tem seu próprio armazenamento.",
+        "example": "localStorage.setItem(\"cinema.hora\", \"18\");\nconsole.log(localStorage.getItem(\"cinema.hora\"));\nlocalStorage.removeItem(\"cinema.hora\");",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Execute as duas primeiras linhas no console da página, recarregue e leia de novo. Depois remova somente a chave do exercício. Uma chave ausente retorna null."
+      }
+    ],
+    "practice": {
+      "prompt": "Guarde o horário preferido. Teste a primeira visita sem valor, uma visita com o valor e outra depois de apagar a preferência.",
+      "template": "Preferência neste navegador → horário lembrado → vagas ainda por confirmar"
+    },
+    "takeaway": "Guarde uma preferência no navegador e diferencie essa lembrança de uma reserva.",
+    "sources": [
+      {
+        "label": "MDN · Armazenamento local",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
+  },
+  {
+    "id": "web-testes",
+    "title": "Um teste que teria evitado a fila",
+    "minutes": 16,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "Dados e testes",
+    "objective": "Escreva um caso que detecta uma falha antes de alterar a implementação.",
+    "sections": [
+      {
+        "title": "Testes com node:test",
+        "text": "Um teste compara um resultado esperado com o que o programa devolve. Escolha um caso em que as duas regras tomam decisões diferentes. Veja o teste falhar com o erro antigo, corrija a regra e rode a suíte inteira.",
+        "example": "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\nconst cabe = (pedido, vagas) => pedido < vagas;\ntest(\"último lugar\", () => {\n  assert.equal(cabe(1, 1), true);\n});",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Salve o trecho em fila.test.mjs e rode node --test fila.test.mjs. O exemplo começa com um erro intencional. Ajuste a comparação e confira a contagem de falhas."
+      }
+    ],
+    "practice": {
+      "prompt": "Acrescente dois testes, um para uma cadeira a menos e outro para uma cadeira a mais. Rode os três após cada mudança.",
+      "template": "Entrada → resultado que deveria ocorrer → resultado observado"
+    },
+    "takeaway": "Escreva um caso que detecta uma falha antes de alterar a implementação.",
+    "sources": [
+      {
+        "label": "Node.js · Testes com node:test",
+        "url": "https://nodejs.org/api/test.html",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
+  },
+  {
+    "id": "web-api",
+    "title": "Duas telas, uma última cadeira",
+    "minutes": 22,
+    "trackId": "web",
+    "formato": "praca",
+    "phase": "Dados e testes",
+    "objective": "Implemente uma reserva em memória e teste o que acontece quando dois pedidos disputam a última vaga.",
+    "sections": [
+      {
+        "title": "Servidor HTTP em Node.js",
+        "text": "Uma API define como outros programas podem conversar com o servidor. GET /vagas consulta o saldo. POST /reservas tenta consumir uma vaga. Neste exemplo, um só processo confere e decrementa o saldo sem esperar outra operação no meio. A segunda tentativa recebe 409 quando já não há cadeira.",
+        "example": "node bilheteria.mjs\n# No navegador, abra http://127.0.0.1:3030/ em duas abas.\n# Para encerrar, pressione Ctrl+C no terminal.\nnode bilheteria.mjs --teste",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "Como conferir",
+        "text": "Baixe o arquivo da aula e abra o terminal na pasta do download. Confirme a compra simulada na primeira aba e tente na segunda sem recarregar. O teste automático envia dois pedidos. Reiniciar o programa devolve a vaga."
+      }
+    ],
+    "practice": {
+      "prompt": "No arquivo baixado, altere a quantidade inicial de lugares para dois. Tente reservar três vezes. Adapte o teste para o novo limite.",
+      "template": "Saldo no servidor → respostas de cada aba → saldo depois de reiniciar"
+    },
+    "takeaway": "Implemente uma reserva em memória e teste o que acontece quando dois pedidos disputam a última vaga.",
+    "sources": [
+      {
+        "label": "Node.js · Servidor HTTP em Node.js",
+        "url": "https://nodejs.org/api/http.html",
+        "note": "Referência para experimentar no computador."
+      }
+    ]
   }
 ]

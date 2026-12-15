@@ -1,3 +1,4 @@
+import { dados } from './dados';
 import { bilheteria } from './bilheteria';
 import { desenhar, type Plano } from './arte';
 import type { Aula } from '../../data/curso';
@@ -5,7 +6,7 @@ import { retrato } from '../../scripts/nina';
 import type { Cena, Palco } from './tipos';
 import { chuva } from './chuva';
 import './praca.css';
-const cenas: Record<string, Cena> = { ...chuva, ...bilheteria };
+const cenas: Record<string, Cena> = { ...chuva, ...bilheteria, ...dados };
 export function montarPraca(
   root: HTMLElement,
   aula: Pick<Aula, 'id' | 'practice' | 'sections'>,
@@ -139,9 +140,7 @@ export function montarPraca(
       status.textContent = 'Não foi possível salvar. Confira se o navegador permite armazenamento local.';
     }
   };
-  get('[data-repetir]').addEventListener('click', () => {
-    objeto.inert = false;
-  });
+
   return () => {
     ativo = false;
     clearInterval(timer);

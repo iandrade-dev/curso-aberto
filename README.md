@@ -2,7 +2,7 @@
 
 [Estudar sem cadastro](https://iandrade-curso-aberto.vercel.app/) · [Sugerir uma melhoria](https://github.com/iandrade-dev/curso-aberto/issues/new) · [Contribuir](#como-contribuir)
 
-45 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. O site é estático. O navegador guarda seu progresso neste dispositivo. A edição aberta é independente da conta do portfólio.
+49 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. O site é estático. O navegador guarda seu progresso neste dispositivo. A edição aberta é independente da conta do portfólio.
 
 Experimente [investigar a taxa de cliques da Bia](https://iandrade-curso-aberto.vercel.app/curso/aulas/tube-analytics/), [corrigir uma legenda e baixar o SRT](https://iandrade-curso-aberto.vercel.app/curso/aulas/tube-escala/) ou [acompanhar uma requisição HTTP](https://iandrade-curso-aberto.vercel.app/curso/ponte/).
 
@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço indicado pelo Astro. Para conferir o projeto, execute `npm test` e `npm run build`. Para testar as rotas no Chromium, instale Playwright com `npm install --no-save --package-lock=false playwright` e `npx playwright install chromium`. Com o site rodando, execute `node tests/navegador.mjs`. Execute também `node tests/labs.mjs` para percorrer os experimentos e `node tests/web.mjs` para o projeto do cinema. Use a variável `ORIGIN` para escolher outra origem.
+Abra o endereço indicado pelo Astro. Para conferir o projeto, execute `npm test` e `npm run build`. Para testar as rotas no Chromium, instale Playwright com `npm install --no-save --package-lock=false playwright` e `npx playwright install chromium`. Com o site rodando, execute `node tests/navegador.mjs`. Execute também `node tests/labs.mjs` para percorrer os experimentos e `node tests/web.mjs` para o projeto do cinema e `node tests/praca.mjs` para a segunda sessão. Use a variável `ORIGIN` para escolher outra origem.
 
 ## Como contribuir
 

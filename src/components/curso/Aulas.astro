@@ -47,7 +47,7 @@ const projetos = [
     {grades.map(trilha => (
       <details class="curso-trilha" id={'trilha-' + trilha.id} data-grupo-aulas open={trilha.id==='web'}>
         <summary><span>{trilha.title}</span><small>{trilha.grupo.length} aulas</small></summary>
-        {trilha.id==='web' && <div class="web-capa"><canvas data-cinema-capa width="360" height="144" aria-hidden="true"></canvas><div><h3>Cinema na Praça</h3><p>Da estreia na praça à mudança para o salão.</p><a data-web-retomar class="curso-link curso-link-jogar" href="/curso/aulas/web-repositorio/">Começar a trilha →</a><button type="button" data-pausa-capa>Pausar cena</button></div></div>}
+        {trilha.id==='web' && <div class="web-capa"><canvas data-cinema-capa width="360" height="144" aria-hidden="true"></canvas><div><h3>Cinema na Praça</h3><p>Da primeira página à última vaga da bilheteria.</p><a data-web-retomar class="curso-link curso-link-jogar" href="/curso/aulas/web-repositorio/">Começar a trilha →</a><button type="button" data-pausa-capa>Pausar cena</button></div></div>}
         <p class="trilha-proposito">{trilha.text}</p>
         <p class="trilha-materiais">{materiais[trilha.id]}</p>
         {trilha.modulos.map(modulo => (

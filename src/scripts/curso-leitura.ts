@@ -77,10 +77,11 @@ function montarLeitura(raiz: HTMLElement, id: string) {
         link.rel = 'noopener noreferrer';
         secao.append(link);
       }
-      if (aula.id === 'web-ambiente' && indice === 0) {
-        const arquivo = elemento('a', 'Baixar servidor.mjs');
-        arquivo.href = '/curso/kit/servidor.mjs';
-        arquivo.download = 'servidor.mjs';
+      if ((aula.id === 'web-ambiente' || aula.id === 'web-api') && indice === 0) {
+        const nome = aula.id === 'web-api' ? 'bilheteria.mjs' : 'servidor.mjs';
+        const arquivo = elemento('a', 'Baixar ' + nome);
+        arquivo.href = '/curso/kit/' + nome;
+        arquivo.download = nome;
         secao.append(arquivo);
       }
       corpo.append(secao);

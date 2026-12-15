@@ -11,7 +11,7 @@ export const aulas = dados as Aula[];
 export const trilhas = [
   {id:'tubeclub',title:'Vídeo',text:'Escolha uma pauta que você pode provar, monte o vídeo e registre o que faria no próximo episódio.'},
   {id:'imperio',title:'Produção',text:'Leve uma demonstração da pauta ao arquivo final, com roteiro de cena, montagem e revisão.'},
-  {id:'web',title:'Web',text:'Publique o cartaz do Cinema na Praça e acompanhe o público na segunda sessão. Você vai ajustar a página para telas pequenas e testar os caminhos de quem usa o teclado.'},
+  {id:'web',title:'Web',text:'Comece com o cartaz do Cinema na Praça. Depois da publicação, adapte a programação ao celular, resolva a fila de ingressos com JavaScript e teste sua primeira API local.'},
   {id:'ia',title:'Código com IA',text:'Transforme um pedido em uma mudança pequena e deixe evidência para outra pessoa repetir a verificação.'}
 ];
 export const atividades: Record<string,{url:string; name:string}> = {

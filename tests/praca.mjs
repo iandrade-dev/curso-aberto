@@ -16,6 +16,36 @@ try {
   const digitar = async (v, i = 0) => q('.operar input').nth(i).fill(String(v));
   const fim = q('[data-fim]');
   const planos = {
+    agenda: async () => {
+      await acao('Buscar agenda.json');
+      await digitar(0);
+      assert.ok(await fim.isHidden());
+      await digitar(1);
+    },
+    preferencia: async () => {
+      await acao('Reabrir painel');
+      await acao('Escolher 18h');
+      await acao('Guardar neste navegador');
+      await acao('Reabrir painel');
+    },
+    testes: async () => {
+      await acao('Rodar testes');
+      await digitar(1);
+      await acao('Rodar testes');
+      await acao('Corrigir a regra para <=');
+      await acao('Rodar testes');
+    },
+    api: async () => {
+      await acao('Rui · 1 vaga');
+      await acao('Lia · 1 vaga');
+      assert.match(await q('.duas-telas').innerText(), /Lia · 409/);
+      const [download] = await Promise.all([pagina.waitForEvent('download'), q('[download]').click()]);
+      assert.equal(
+        await readFile(await download.path(), 'utf8'),
+        await readFile('public/curso/kit/bilheteria.mjs', 'utf8'),
+      );
+    },
+
     numeros: async () => {
       await acao('Ver os tipos dos valores');
       await acao('Converter “2” com Number');

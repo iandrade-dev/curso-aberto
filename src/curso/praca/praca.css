@@ -220,3 +220,58 @@
     transform: translateX(-14px);
   }
 }
+.noite .objeto pre {
+  font: 600 clamp(0.83rem, 3vw, 1rem)/1.6 var(--mono);
+  white-space: pre-wrap;
+  margin: 0;
+  background: var(--bg);
+  color: #94e8d3;
+  padding: 0.75rem;
+}
+.noite .celular {
+  width: 13rem;
+  max-width: 100%;
+  text-align: center;
+  margin: auto;
+  border: 4px solid var(--linha);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 0.65rem;
+  animation: ligarTela 0.44s steps(7);
+}
+.noite .celular b {
+  display: block;
+}
+.noite .duas-telas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+[data-biblioteca] .noite .duas-telas button {
+  background: var(--bg);
+  color: var(--ceu);
+  border: 3px solid var(--ceu);
+  border-radius: 0.8rem;
+  min-height: 75px;
+  padding: 0.5rem;
+}
+[data-biblioteca] .noite .duas-telas button:disabled {
+  opacity: 1;
+  color: var(--texto);
+  border-color: var(--linha);
+  animation: ligarTela 0.45s steps(8);
+}
+.noite .operar p {
+  font-size: 1rem;
+  margin: 0;
+}
+@keyframes ligarTela {
+  from {
+    clip-path: inset(48% 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-biblioteca] .noite * {
+    animation: none !important;
+  }
+}

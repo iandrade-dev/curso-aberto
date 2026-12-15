@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test src/curso/*.test.mjs"
+    "test": "node --test src/curso/*.test.mjs && node public/curso/kit/bilheteria.mjs --teste"
   },
   "engines": {
     "node": ">=24"
