@@ -64,120 +64,40 @@
 .cine-instrucao {
   min-width: 0;
 }
-.cine-device {
-  border-radius: 10px;
-  border: 5px solid #345889;
-  box-shadow: 0 8px #06132a;
-  overflow: hidden;
+.cine-aparelho canvas {
+  width: 100%;
+  image-rendering: pixelated;
+  display: block;
+  border-radius: 8px;
+}
+.cine-telas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.cine-telas > div {
+  text-align: center;
   background: var(--bg);
-}
-.cine-device.celular {
-  width: min(100%, 265px);
-  margin: auto;
-  border-radius: 22px;
-  border-width: 7px;
-}
-.cine-device small,
-.cine-url {
-  display: block;
-  padding: 7px 12px;
-  font-size: 0.85em;
-}
-.cine-url {
-  background: #203e66;
-  font: 14px/1.4 monospace;
+  border-radius: 6px;
+  padding: 8px 4px;
+  font-size: 0.93em;
   overflow-wrap: anywhere;
-}
-.cine-visor {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  min-height: 145px;
-  padding: 16px;
-  overflow-wrap: anywhere;
-}
-.celular .cine-visor {
-  min-height: 200px;
-}
-.cine-ok {
-  color: var(--acento);
-}
-.cine-cartaz {
-  background: linear-gradient(160deg, #533881 10%, #a54961 95%);
-  color: #fff4dc;
-  display: grid;
-  gap: 12px;
-  padding: 18px 6px;
-  text-align: center;
-  font-size: 0.84em;
-}
-.cine-cartaz strong {
-  font: 800 clamp(24px, 2.5vw, 36px)/1.05 var(--display);
-  letter-spacing: -0.03em;
-}
-.cine-mapa {
-  margin: 24px auto 0;
-  display: grid;
-  grid-template-columns: 38px 1fr 20px;
-  align-items: center;
-  gap: 12px;
-  width: min(92%, 300px);
-  text-align: center;
-  color: var(--suave);
-  font-size: 0.83em;
-}
-.cine-mapa span {
-  grid-column: 1/-1;
-}
-.cine-pc,
-.cine-fone {
-  position: relative;
-  display: block;
-  border: 3px solid currentColor;
-  border-radius: 4px;
-  height: 26px;
-}
-.cine-pc:after {
-  content: '';
-  position: absolute;
-  bottom: -8px;
-  left: 6px;
-  width: 20px;
-  height: 3px;
-  background: currentColor;
-}
-.cine-fone {
-  height: 33px;
-}
-.cine-linha {
-  height: 2px;
-  background: repeating-linear-gradient(90deg, var(--linha) 0 6px, transparent 6px 10px);
-  position: relative;
-}
-.cine-mapa.ponte,
-.cine-mapa.ligado .cine-pc,
-.cine-mapa.local .cine-fone {
-  color: var(--acento);
-}
-.cine-mapa.ponte .cine-linha {
-  background: var(--acento);
-}
-.ponte .cine-linha:after,
-.local .cine-fone:before,
-.ligado .cine-pc:before {
-  content: '';
-  position: absolute;
-  background: #fff2bc;
-  width: 7px;
-  height: 7px;
-  top: calc(50% - 3px);
-  left: calc(50% - 3px);
-  box-shadow: 0 0 8px var(--ceu);
 }
 .cine-controles {
   display: grid;
   gap: 8px;
+  margin-block: 12px;
+}
+.cine-controles span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font: 1rem var(--mono);
+}
+[data-biblioteca] .cine-controles input {
+  width: 7ch;
 }
 .cinema [data-retorno]:not(:empty) {
   color: var(--acento);
@@ -185,39 +105,25 @@
 }
 .cinema code {
   color: var(--acento);
-  font-size: 0.88em;
+  font: 0.88em var(--mono);
+  overflow-wrap: anywhere;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .cine-mapa.ponte .cine-linha:after {
-    animation: pedido 2.4s ease-in-out infinite alternate;
-  }
-  .cine-mapa.local .cine-fone:before,
-  .cine-mapa.ligado .cine-pc:before {
-    animation: piscar 1.2s infinite alternate;
-  }
-  .cine-cartaz,
-  .cine-bilhete {
-    animation: entrada-cine 0.35s ease-out;
-  }
-  @keyframes entrada-cine {
-    from {
-      transform: translateY(8px);
-      opacity: 0.3;
-    }
-  }
-  @keyframes pedido {
-    from {
-      left: 100%;
-    }
-    to {
-      left: 0;
-    }
-  }
-  @keyframes piscar {
-    to {
-      opacity: 0.25;
-    }
-  }
+.cine-pratica {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+}
+.cine-pratica summary {
+  cursor: pointer;
+  color: var(--ceu);
+}
+.cine-pratica li + li {
+  margin-top: 10px;
+}
+.cine-intro .cine-instrucao .bib-proxima {
+  grid-column: 2;
+  grid-row: 1/4;
 }
 @media (max-width: 720px) {
   .cinema .cine-intro .cine-instrucao {
@@ -227,110 +133,7 @@
     grid-template-columns: 100%;
   }
   .cine-palco canvas {
-    height: auto;
-    object-fit: cover;
-  }
-  .cine-legenda {
-    bottom: 5px;
-    left: 6px;
-    font-size: 12px;
-  }
-  .cine-bilhete {
-    margin-bottom: 14px;
-  }
-  .cine-mapa {
-    margin-top: 16px;
-    gap: 8px;
-  }
-  .cine-visor,
-  .celular .cine-visor {
-    min-height: 95px;
-    padding: 10px;
-  }
-  .cine-cartaz {
-    padding: 8px;
-    gap: 4px;
-  }
-  .cine-device small,
-  .cine-url {
-    padding: 4px 9px;
-  }
-  .cine-intro .bib-proxima {
-    margin-bottom: 8px;
-  }
-}
-.cine-legenda {
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-.cine-davi,
-.cine-aviso {
-  position: absolute;
-  background: #0a1830;
-  color: var(--texto);
-  border: 1px solid var(--ceu);
-  border-radius: 8px;
-}
-.cine-davi {
-  bottom: 40%;
-  left: 84%;
-  transform: translateX(-50%);
-  padding: 4px 9px;
-  white-space: nowrap;
-  font-size: 0.85em;
-}
-.cine-aviso {
-  left: 50%;
-  top: 44%;
-  transform: translate(-50%, -50%);
-  display: grid;
-  gap: 6px;
-  text-align: center;
-  padding: 14px 24px;
-  box-shadow: 0 6px 24px #0a183080;
-}
-.cinema[data-passo='mensagem'] .cine-palco canvas {
-  filter: brightness(0.65);
-}
-.cinema[data-passo='convite'] .cine-palco canvas {
-  transform-origin: 85% 82%;
-  transform: scale(1.65);
-}
-.cinema[data-passo='convite'] .cine-davi {
-  bottom: 56%;
-}
-.cine-intro .cine-instrucao .bib-proxima {
-  grid-column: 2;
-  grid-row: 1/4;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .cinema[data-passo='convite'] .cine-palco canvas {
-    animation: aproximar-davi 0.7s ease-out;
-  }
-  @keyframes aproximar-davi {
-    from {
-      transform: scale(1);
-    }
-  }
-}
-@media (max-width: 720px) {
-  .cine-aviso {
-    padding: 8px 16px;
-    gap: 2px;
-  }
-  .cine-davi {
-    left: 82%;
-    font-size: 0.77em;
-  }
-  .cinema[data-passo='convite'] .cine-palco canvas {
-    object-position: 85% 50%;
-  }
-  .cine-legenda {
-    font-size: 11px;
-  }
-  .cine-palco canvas {
-    height: auto;
     min-height: 142px;
+    object-fit: cover;
   }
 }

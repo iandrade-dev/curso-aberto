@@ -62,7 +62,7 @@ export function projetor() {
     r(0, 118, 360, 26, '#61415c');
     r(0, 118, 360, 4, '#b07467');
     const pos = q.valores.length === 3 ? [57, 180, 303] : [66, 294];
-    for (let j = 0; j < pos.length - 1; j++) {
+    for (let j = 0; q.tipo !== "local" && j < pos.length - 1; j++) {
       const x = pos[j] + 45;
       r(x, 85, pos[j + 1] - pos[j] - 90, 6, tinta);
       for (let k = x; k < pos[j + 1] - 45; k += 8) r(k, 87, 4, 2, azul);

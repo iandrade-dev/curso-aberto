@@ -6,14 +6,9 @@ import '../styles/cinema.css';
 export function montarCinema(root: HTMLElement, usuario: string, salvar: () => Promise<string>) {
   const roteiro = {
     abertura: 'Cinema na praça',
-    convite: 'Uma noite de estreia',
-    mensagem: 'O telefone de Davi',
     caminho: 'Dois aparelhos',
-    arquivo: 'Prepare seu projeto',
-    terminal: 'Ligue o servidor',
-    navegador: 'Visite o cartaz',
-    cabine: 'Teste na cabine',
-    sessao: 'Ensaio geral',
+    terminal: 'Uma prévia local',
+    cabine: 'Ensaio de projeção',
     fim: 'Aula concluída',
   };
   type Cena = keyof typeof roteiro;
@@ -22,13 +17,25 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
     conectado = false;
   const chave = 'curso.web.' + usuario + '.web-ambiente';
   try {
-    const anterior = localStorage.getItem(chave) as Cena;
-    if (anterior !== 'fim' && cenas.includes(anterior)) cena = anterior;
+    const anterior = localStorage.getItem(chave);
+    if (anterior === 'convite' || anterior === 'mensagem') cena = 'caminho';
+    else if (anterior === 'arquivo' || anterior === 'navegador') cena = 'terminal';
+    else if (anterior === 'sessao') cena = 'cabine';
+    else if (anterior && anterior !== 'fim' && cenas.includes(anterior as Cena)) cena = anterior as Cena;
   } catch {}
+  conectado = cena === 'caminho';
   const desenhar = projetor();
   let ligado = false,
     aparelho = '',
-    abriu = false;
+    abriu = false,
+    comparou = false;
+  let porta = cena === 'terminal' ? '3001' : '3000';
+  const telas = ['PC 1', 'PC 2'];
+  const indiceProjetor = Math.floor(Math.random() * 2);
+  const portas = [
+    String(3100 + Math.floor(Math.random() * 80)),
+    String(4100 + Math.floor(Math.random() * 80)),
+  ];
   let tempo = 0,
     inicio = 0,
     ultimo = 0,
@@ -41,161 +48,103 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
   const get = (s: string) => root.querySelector<HTMLElement>(s)!;
   const b = (id: string, t: string, sec = false) =>
     `<button type="button" data-acao="${id}" class="${sec ? 'sec' : ''}">${t}</button>`;
-  const mais = (t: string, txt: string) => `<details><summary>${t}</summary><p>${txt}</p></details>`;
-  const proximo = (t: string) => b('proximo', t);
-  const intro = () => ['abertura', 'convite', 'mensagem', 'sessao', 'fim'].includes(cena);
+  const intro = () => cena === 'abertura' || cena === 'fim';
   function fala() {
     switch (cena) {
       case 'abertura':
-        return 'Na praça, Davi está montando o projetor. Antes de chamar as famílias, ele quer conferir o cartaz no celular. O programa que entrega a página, o servidor, está ligado no meu computador.';
-      case 'convite':
-        return 'Eu já liguei um programa no meu computador que entrega a página ao navegador. Copiei o endereço que ele me deu. Será que o Davi consegue abrir também?';
-      case 'mensagem':
-        return 'Preparei o cartaz no computador. Antes de publicar, mandei o endereço pro Davi conferir o horário. No meu computador abriu. No celular dele…';
+        return 'O Davi vai projetar o cartaz na praça. Ele quer conferir o horário no celular. No meu computador, o programa que entrega a página já está ligado. Vamos mandar o endereço que funciona aqui.';
       case 'caminho':
-        return 'Diga “aqui” e aponte para o chão. Se o Davi fizer isso lá na cabine, vai apontar para outro lugar. localhost é o “aqui” de cada aparelho.';
-      case 'arquivo':
-        return 'Agora é com você. Na aula passada, abrimos o arquivo direto do disco. Hoje o navegador vai pedir esse arquivo a um programa chamado servidor. Preparei um bem pequeno para você.';
+        return 'Quando o navegador lê localhost, procura um servidor no próprio aparelho. Veja em qual tela o pedido encontra o programa que entrega o cartaz. Esse programa é o servidor.';
       case 'terminal':
-        return 'O Node.js que você instalou vai executar o programa. A porta 3000 é o número que o navegador usa para encontrar esse servidor no seu computador.';
-      case 'navegador':
-        return 'Deixe o terminal aberto. Na mesma máquina, abra o endereço abaixo. O servidor vai ler public/index.html e devolver o seu cartaz. Confira o título e teste o botão.';
+        return 'Copiei a pasta do cartaz para a cabine. O arquivo sozinho não atende pedidos. O Node.js executa o servidor e o terminal mostra a porta, o número que vem depois dos dois pontos.';
       case 'cabine':
-        return 'O Davi levou uma cópia dos arquivos para o computador da cabine. O servidor dele ainda está desligado. Faça o cartaz abrir usando localhost.';
-      case 'sessao':
-        return 'Funcionou na cabine! O Davi pode ensaiar a projeção. Para as famílias abrirem o cartaz de casa, ainda precisamos publicar o site.';
+        return 'A equipe abriu duas prévias em portas diferentes. Uma é o rascunho da edição. A outra está no computador ligado ao projetor. Coloque o cartaz das 19h na tela da praça.';
       case 'fim':
-        return 'Deixe o servidor ligado para a próxima aula. Vamos ver o que ele responde quando alguém procura uma sala que não existe.';
+        return 'O Davi conferiu o horário na tela. A prévia ainda é local. Para as famílias consultarem de casa, vamos precisar de um endereço público.';
     }
   }
   function palco() {
-    const legenda =
-      cena === 'abertura'
-        ? '18h · Ensaio'
-        : cena === 'convite'
-          ? 'Davi · Projeção'
-          : cena === 'mensagem'
-            ? '18h02 · Mensagem'
-            : '18h15 · Ensaio';
     return `<div class="cine-palco"><canvas width="360" height="144" aria-hidden="true"></canvas>
-      <div class="cine-legenda">${legenda}</div>
-      ${cena === 'convite' ? '<span class="cine-davi">Davi ↓</span>' : ''}
-      ${cena === 'mensagem' ? '<div class="cine-aviso"><small>Celular do Davi</small><code>localhost:3000</code><strong>Sem resposta</strong></div>' : ''}
-    </div>`;
+      <div class="cine-legenda">${cena === 'fim' ? 'Em projeção · Sábado às 19h' : '18h · Ensaio'}</div></div>`;
   }
   function mesa() {
-    if (cena === 'cabine' || cena === 'caminho')
-      return '<canvas data-localhost width="360" height="144" aria-hidden="true" style="width:100%;image-rendering:pixelated"></canvas>';
-
-    const painel = (titulo: string, html: string) =>
-      `<div class="cine-device pc"><small>${titulo}</small><div class="cine-visor">${html}</div></div>`;
-    if (cena === 'arquivo')
-      return painel(
-        'VS Code · cinema-na-praca',
-        '<code>README.md<br>servidor.mjs<br>public/<br>└ index.html</code>',
-      );
+    let dados = ['Nina · servidor ligado', 'Davi · sem servidor'];
     if (cena === 'terminal')
-      return painel(
-        'Terminal · Exemplo',
-        '<code>node servidor.mjs</code><span class="cine-ok">Abra http://localhost:3000/ · Ctrl+C para parar.</span>',
+      dados = [ligado ? 'Servidor na porta 3000' : 'Servidor parado', 'Celular sem servidor'];
+    if (cena === 'cabine')
+      dados = telas.map(
+        (tela, i) =>
+          `<strong>${tela}</strong><br>${i === indiceProjetor ? 'Projetor' : 'Rascunho'}<br><code>porta ${portas[i]}</code>`,
       );
-    return painel(
-      'Exemplo da Nina',
-      '<div class="cine-url">localhost:3000</div><div class="cine-cartaz"><span>Cinema na Praça</span><strong>O avião de papel</strong><span>Sábado · 19h</span></div>',
-    );
+    return `<canvas data-localhost width="360" height="144" aria-hidden="true"></canvas>
+      <div class="cine-telas">${dados.map((d) => '<div>' + d + '</div>').join('')}</div>`;
+  }
+  function navegador() {
+    return `<form class="cine-controles" data-endereco>
+      <label>Porta do navegador<span>localhost:<input name="porta" aria-label="Porta do navegador" inputmode="numeric" maxlength="5" required pattern="[0-9]+" value="${porta}">/</span></label>
+      ${
+        cena === 'terminal'
+          ? '<button data-acao="pc">Abrir no computador</button>'
+          : telas.map((nome, i) => `<button data-acao="tela${i}">Abrir no ${nome}</button>`).join('')
+      }
+    </form>`;
   }
   function bancada() {
     switch (cena) {
       case 'abertura':
         return (
-          '<h2>Um link para a cabine</h2><p>No meu computador, localhost:3000 abre o cartaz. Veja onde o celular procura a página ao receber esse endereço.</p>' +
+          '<h2>Um link para a cabine</h2><p>Prévia da Nina · Sábado às 19h</p>' +
           b('enviar', 'Enviar localhost:3000 ao Davi')
-        );
-      case 'convite':
-        return (
-          '<div class="cine-bilhete"><small>Davi · Cabine de projeção</small><h2>“Nina, me manda o cartaz?”</h2><p>“Quero conferir a hora antes que as famílias saiam de casa.”</p></div>' +
-          proximo('Ver o que aconteceu')
-        );
-      case 'mensagem':
-        return (
-          '<h2>“Nina, não abriu!”</h2><p>O endereço está escrito igual nos dois aparelhos. Onde cada um vai procurar o cartaz?</p>' +
-          proximo('Seguir o pedido')
         );
       case 'caminho':
         return (
-          '<h2>O mesmo endereço</h2><p>' +
-          (conectado
-            ? 'O celular procurou nele mesmo. O servidor ficou no computador da Nina.'
-            : 'Na máquina da Nina, o servidor já está ligado. Veja o que acontece ao mudar de aparelho.') +
-          '</p><div class="cine-controles">' +
-          b('trocar', conectado ? 'Voltar ao computador' : 'Testar no celular', conectado) +
-          proximo('Ligar meu servidor') +
+          '<h2>localhost:3000</h2><div class="cine-controles">' +
+          b('trocar', conectado ? 'Abrir no computador da Nina' : 'Repetir no celular', comparou) +
+          (comparou ? b('montar', 'Preparar a prévia na cabine') : '') +
           '</div>'
-        );
-      case 'arquivo':
-        return (
-          '<h2>Baixe o servidor da aula</h2><p>Salve <a href="/curso/kit/servidor.mjs" download="servidor.mjs">servidor.mjs ↓</a> na pasta cinema-na-praca, ao lado de README.md. Se foi para Downloads, mova o arquivo para lá. Deixe só o cartaz dentro de public.</p>' +
-          mais(
-            'O que esse programa faz?',
-            'Abra o arquivo no VS Code. A função createServer recebe o pedido. readFile lê o cartaz e end envia a resposta. O programa escuta apenas em localhost.',
-          ) +
-          proximo('Arquivo no lugar')
         );
       case 'terminal':
         return (
-          '<h2>Abra Terminal → Novo Terminal</h2><p>No VS Code, com a pasta cinema-na-praca aberta, digite <code>node servidor.mjs</code> e pressione Enter. Compare a mensagem com o exemplo.</p>' +
-          mais(
-            'Não apareceu o endereço?',
-            'Se aparecer MODULE_NOT_FOUND, confira a pasta e o nome do arquivo. Se node não for reconhecido, reveja a instalação na aula 3 e reinicie o editor. Se a porta estiver ocupada por outra execução sua, pare a anterior com Ctrl+C.',
-          ) +
-          proximo('Apareceu o endereço')
-        );
-      case 'navegador':
-        return (
-          '<h2>Teste no seu computador</h2><p><a href="http://localhost:3000/" target="_blank" rel="noopener noreferrer">Abrir meu cartaz ↗</a></p>' +
-          mais(
-            'O cartaz não abriu?',
-            'Sem conexão? Rode node servidor.mjs e mantenha o terminal aberto. Viu 404? Confira o nome public/index.html e salve o arquivo.',
-          ) +
-          proximo('Vi meu cartaz · Testar na cabine')
+          '<h2>Terminal da cabine</h2><p>Simulação · A pasta contém <code>servidor.mjs</code> e <code>public/index.html</code>.</p>' +
+          b('energia', ligado ? 'Ctrl+C · Parar servidor' : 'Executar node servidor.mjs', true) +
+          navegador() +
+          (abriu ? b('ensaio', 'Testar a projeção') : '')
         );
       case 'cabine':
         return (
-          '<h2>localhost:3000</h2><p>Servidor da cabine · ' +
-          (ligado ? 'ligado' : 'parado') +
-          '</p><div class="cine-controles">' +
-          b('energia', ligado ? 'Parar servidor' : 'Ligar servidor', true) +
-          b('pc', 'Abrir no computador', true) +
-          b('fone', 'Abrir no celular', true) +
-          (abriu ? proximo('Iniciar ensaio') : '') +
-          '</div>'
-        );
-      case 'sessao':
-        return (
-          '<h2>O avião de papel</h2><p>Os desenhos saíram do papel e ganharam a tela da praça.</p>' +
-          proximo('Concluir aula')
+          '<h2>Qual prévia vai ao telão?</h2>' +
+          navegador() +
+          (abriu ? b('projetar', 'Projetar o cartaz das 19h') : '')
         );
       case 'fim':
-        return '<h2>Aula concluída!</h2><p role="status" data-registro></p><a data-bib-proxima class="bib-proxima" hidden>Próxima aula →</a>';
+        return '<h2>O avião de papel</h2><p role="status" data-registro></p><a data-bib-proxima class="bib-proxima" hidden>Próxima aula →</a>';
     }
+  }
+  function pratica() {
+    return `<details class="cine-pratica"><summary>Repetir no seu computador com Node.js</summary>
+      <ol><li>Baixe <a href="/curso/kit/servidor.mjs" download>servidor.mjs</a> na pasta cinema-na-praca, ao lado da pasta public. Confira se o cartaz está em public/index.html.</li>
+      <li>No VS Code, abra essa pasta e escolha Terminal → Novo terminal. Execute <code>node servidor.mjs</code>. Deixe o terminal aberto.</li>
+      <li>Na mesma máquina, <a href="http://localhost:3000/" target="_blank" rel="noopener noreferrer">abra localhost:3000</a>. Confira o horário. Pare com Ctrl+C e recarregue para comparar. Ligue de novo para a aula seguinte.</li></ol>
+      <p>Se aparecer MODULE_NOT_FOUND, confira a pasta e o nome do arquivo. Se a porta estiver ocupada, pare a execução anterior com Ctrl+C. Uma resposta 404 indica que o servidor respondeu. Confira o caminho do cartaz.</p></details>`;
   }
   function pintar() {
     const local = root.querySelector<HTMLCanvasElement>('[data-localhost]');
     if (local) {
-      const demo = cena === 'caminho',
-        fone = demo ? conectado : aparelho === 'fone';
-      const resposta = demo || ligado;
-      const atual = fone ? 1 : 0;
+      const demo = cena === 'caminho';
+      const final = cena === 'cabine';
+      const atual = demo ? Number(conectado) : Number(aparelho === 'tela1');
+      const teste = demo || !!aparelho;
+      const resposta = final ? porta === portas[atual] : demo ? !conectado : abriu;
+      const valores = final ? portas.map((p) => ':' + p) : [demo || ligado ? ':3000' : 'parado', '—'];
+      if (teste)
+        valores[atual] = resposta ? (final && atual !== indiceProjetor ? '18h' : '19h') : 'sem resposta';
       desenhar(
         local,
         {
           tipo: 'local',
-          rotulos: ['Computador', 'Celular'],
-          valores: [
-            !resposta ? 'parado' : fone ? 'ligado' : demo || abriu ? '19h' : 'ligado',
-            fone ? 'offline' : '—',
-          ],
-          ...(demo || aparelho ? { origem: atual, destino: atual, volta: !fone && resposta } : {}),
+          rotulos: final ? telas : [demo ? 'Nina' : 'Cabine', 'Celular'],
+          valores,
+          ...(teste ? { origem: atual, destino: atual, volta: resposta } : {}),
         },
         tempo,
         pausa ? 2 : tempo - inicio,
@@ -204,7 +153,7 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
     const nina = root.querySelector<HTMLCanvasElement>('.bib-fala canvas');
     if (nina) retrato(nina, pausa ? 0 : tempo - inicio);
     const arte = root.querySelector<HTMLCanvasElement>('.cine-palco canvas');
-    if (arte) praca(arte, tempo, cena === 'sessao' || cena === 'fim');
+    if (arte) praca(arte, tempo, cena === 'fim');
   }
   function animar(ms: number) {
     if (!vivo || pausa) return;
@@ -234,7 +183,7 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
       link.hidden = false;
     } catch {
       if (!vivo) return;
-      aviso.textContent = 'Não foi possível salvar. Confira se o navegador permite salvar dados.';
+      aviso.textContent = 'Não foi possível salvar. Confira sua sessão e tente novamente.';
       aviso.insertAdjacentHTML('afterend', b('salvar', 'Tentar salvar novamente'));
     } finally {
       gravando = false;
@@ -247,6 +196,7 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
       } catch {}
     }
     const indice = cenas.indexOf(cena);
+    const manualAberto = !!root.querySelector('.cine-pratica[open]');
     const abertura = cena === 'abertura';
     root.dataset.pausa = String(pausa);
     root.innerHTML = `<div class="cinema" data-passo="${cena}">
@@ -257,8 +207,10 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
  ${intro() ? '' : `<div class="cine-aparelho">${mesa()}</div>`}
  <div class="cine-instrucao">${bancada()}<div data-retorno role="status">${feedback}</div></div>
  </div>
+ ${['terminal', 'cabine', 'fim'].includes(cena) ? pratica() : ''}
  <div class="bib-rodape">${abertura || cena === 'fim' ? '<small>Cinema na Praça</small>' : b('voltar', '← Voltar', true)}
  ${b('pausa', pausa ? 'Animar cena' : 'Pausar cena', true)}<a href="?modo=texto">Caderno da aula</a></div></div>`;
+    if (manualAberto) root.querySelector('.cine-pratica')?.setAttribute('open', '');
     inicio = tempo;
     pintar();
     if (foco) {
@@ -272,12 +224,19 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
     cena = cenas[cenas.indexOf(cena) + delta];
     ligado = abriu = false;
     aparelho = '';
-    conectado = false;
+    conectado = cena === 'caminho';
+    comparou = false;
+    porta = cena === 'terminal' ? '3001' : '3000';
     feedback = '';
     render();
   }
   function clique(e: MouseEvent) {
     const alvo = (e.target as HTMLElement).closest('button');
+    const form = alvo?.closest('form');
+    if (form) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+    }
     if (!alvo) return;
     const acao = alvo.dataset.acao;
     if (acao === 'pausa') {
@@ -290,20 +249,16 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
       return;
     }
     if (acao === 'enviar') {
+      comparou = false;
       cena = 'caminho';
       conectado = true;
-      feedback = 'O celular procurou o servidor dentro dele mesmo. Compare com o computador da Nina.';
+      feedback =
+        'Sem resposta. O celular procurou o servidor dentro dele mesmo. Compare com o computador da Nina.';
       render();
       return;
     }
-    if (acao === 'voltar' && cena === 'caminho') {
-      cena = 'abertura';
-      conectado = false;
-      feedback = '';
-      render();
-      return;
-    }
-    if (acao === 'proximo') return ir(1);
+    if ((acao === 'montar' && comparou) || (acao === 'ensaio' && abriu) || (acao === 'projetar' && abriu))
+      return ir(1);
     if (acao === 'voltar') return ir(-1);
     if (acao === 'salvar') {
       alvo.remove();
@@ -316,20 +271,29 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
       abriu = false;
       aparelho = '';
       feedback = ligado
-        ? 'A porta 3000 está aberta no computador. Teste o endereço.'
+        ? 'O servidor está ligado. Use no navegador a porta mostrada no computador.'
         : 'Nenhum programa atende na porta 3000.';
     }
-    if (acao === 'pc' || acao === 'fone') {
+    if (acao === 'pc' || acao === 'tela0' || acao === 'tela1') {
       aparelho = acao;
-      abriu = ligado && aparelho === 'pc';
-      feedback = abriu
-        ? 'O navegador encontrou o servidor na mesma máquina. Sábado · 19h.'
-        : aparelho === 'fone'
-          ? 'O telefone procurou nele mesmo. Não há servidor no celular.'
-          : 'O pedido ficou no computador. Falta ligar o servidor da cabine.';
+      const i = Number(acao === 'tela1');
+      const final = cena === 'cabine';
+      const ativa = final ? portas[i] : '3000';
+      abriu = (final || ligado) && porta === ativa && (!final || i === indiceProjetor);
+      feedback =
+        !final && !ligado
+          ? 'Sem resposta. Os arquivos estão na pasta, mas o programa está parado.'
+          : porta !== ativa
+            ? 'Sem resposta na porta ' +
+              porta +
+              '. Compare o número digitado com a porta em que esse computador atende.'
+            : !abriu
+              ? 'A edição respondeu com a prévia das 18h. Veja qual computador alimenta o projetor.'
+              : 'O servidor leu public/index.html e devolveu o cartaz. Sábado às 19h.';
     }
     if (acao === 'trocar') {
       conectado = !conectado;
+      comparou = true;
       feedback = conectado
         ? 'Celular · nenhum servidor respondeu.'
         : 'Computador da Nina · o servidor entregou o cartaz das 19h.';
@@ -337,11 +301,24 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
     render(false);
     const foco =
       root.querySelector<HTMLElement>('[data-acao="' + acao + '"]') ||
-      root.querySelector<HTMLElement>('[data-acao="proximo"]');
+      root.querySelector<HTMLElement>('[data-acao="montar"]');
     foco?.focus({ preventScroll: true });
     if (feedback) get('[data-retorno]').scrollIntoView({ block: 'nearest' });
     else if (foco) foco.scrollIntoView({ block: 'nearest' });
   }
+  function editar(e: Event) {
+    const input = e.target;
+    if (!(input instanceof HTMLInputElement) || input.name !== 'porta') return;
+    porta = input.value.replace(/[^0-9]/g, '').slice(0, 5);
+    input.value = porta;
+    aparelho = '';
+    abriu = false;
+    feedback = '';
+    get('[data-retorno]').textContent = feedback;
+    root.querySelector('[data-acao="ensaio"],[data-acao="projetar"]')?.remove();
+    pintar();
+  }
+  root.addEventListener('input', editar);
   root.addEventListener('click', clique);
   render(false);
   if (!pausa) frame = requestAnimationFrame(animar);
@@ -349,6 +326,7 @@ export function montarCinema(root: HTMLElement, usuario: string, salvar: () => P
     vivo = false;
     cancelAnimationFrame(frame);
     root.removeEventListener('click', clique);
+    root.removeEventListener('input', editar);
     root.replaceChildren();
   };
 }
