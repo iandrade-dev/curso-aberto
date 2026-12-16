@@ -47,8 +47,8 @@ test('same-origin writes and authentication are required even without a database
 
 test('the course catalog releases written lessons throughout all four tracks', async (t) => {
   const config = await readConfig({ COURSE_ORIGIN: origin, DATABASE_URL: 'postgres://localhost/unused' });
-  assert.equal(config.releasedLessons.size, 53);
-  assert.equal(config.lessonIds.size, 54);
+  assert.equal(config.releasedLessons.size, 77);
+  assert.equal(config.lessonIds.size, 78);
   assert.ok(config.lessonIds.has('piloto-retencao'));
   assert.ok(!config.releasedLessons.has('piloto-retencao'));
   for (const [id, lesson] of config.releasedLessons) {

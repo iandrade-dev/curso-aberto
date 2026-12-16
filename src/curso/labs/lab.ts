@@ -1,7 +1,7 @@
 import { historia } from './historia';
 import { ligarGestos } from './gestos';
 import { retrato } from '../../scripts/nina';
-import { escuta } from './som';
+import { escuta, mixagem } from './som';
 import { bia } from '../cliques/bia';
 
 import { concluirNaConta, buscarProgresso } from '../../scripts/curso-conta';
@@ -12,7 +12,13 @@ import radio from '../cliques/radio.png';
 import type { Cena, Roteiros } from './cena';
 import './lab.css';
 
-export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], pratica: string, usuario: string) {
+export function abrir(
+  root: HTMLElement,
+  id: string,
+  roteiro: Roteiros[string],
+  pratica: string,
+  usuario: string,
+) {
   const chave = 'curso.cena.1:' + id + (usuario === 'local' ? '' : ':' + usuario);
   let solo = false,
     feito = false;
@@ -51,22 +57,30 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
  <section><small>${solo ? 'Agora é com você' : 'Experimente'} · Simulação</small><h2>${cena.pedido}</h2>
  <div class="comandos"></div><p class="pista" role="status" aria-atomic="true"></p>
  <div class="saida">${botao('data-ok hidden', '')}${botao('data-reset', 'Recomeçar')}</div></section></div>
- <footer>${solo ? botao('data-voltar', 'Rever exemplo') : ''}<a href="?modo=texto">Caderno da aula</a></footer>`;
+ <footer>${botao('data-comparar aria-pressed="false"', 'Comparar com o início')}${solo ? botao('data-voltar', 'Rever exemplo') : ''}<a href="?modo=texto">Caderno da aula</a></footer>`;
     const imagem = get('.vista');
     imagem.style.backgroundImage =
       'url(' + { bancada, horta, cinema, radio }[cena.fundo || 'bancada'].src + ')';
     const campos = get('.comandos');
     const ok = get<HTMLButtonElement>('[data-ok]');
     const status = get('.pista');
-    function atualizar() {
-      const q = cena.desenhar(...valores);
+    const comparar = get<HTMLButtonElement>('[data-comparar]');
+    comparar.onclick = () => {
+      som?.parar();
+      cancelarCorte();
+      atualizar(comparar.getAttribute('aria-pressed') !== 'true');
+    };
+    function atualizar(original = false) {
+      comparar.setAttribute('aria-pressed', String(original));
+      comparar.textContent = original ? 'Voltar à minha versão' : 'Comparar com o início';
+      const q = cena.desenhar(...(original ? cena.ferramentas.map((f) => f.inicio) : valores));
       if (imagem.dataset.ultimo !== q.imagem) {
         imagem.innerHTML = q.imagem;
         imagem.dataset.ultimo = q.imagem;
       }
       get('figcaption').textContent = q.resumo;
       get('figcaption').setAttribute('aria-live', 'polite');
-      status.textContent = q.dica;
+      status.textContent = original ? 'Cena inicial. Seus ajustes continuam guardados.' : q.dica;
       status.dataset.pronto = String(q.pronto);
       ok.hidden = !q.pronto;
       ok.textContent = solo ? 'Concluir aula' : virada + ' →';
@@ -142,7 +156,14 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
         };
       }
     });
-    if (id === 'tube-voz') som = escuta(campos, solo, () => valores[0]);
+    if (id === 'tube-voz')
+      som = escuta(campos, solo, () =>
+        comparar.getAttribute('aria-pressed') === 'true' ? cena.ferramentas[0].inicio : valores[0],
+      );
+    if (id === 'tube-mixagem')
+      som = mixagem(campos, solo, () =>
+        comparar.getAttribute('aria-pressed') === 'true' ? [-8, 0] : valores,
+      );
     if (id === 'tube-montagem') {
       const tocar = document.createElement('button');
       tocar.type = 'button';
@@ -160,6 +181,7 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
           atualizar();
           return;
         }
+        atualizar();
         const [a, b] = valores;
         if (a >= b) {
           status.textContent = 'Escolha uma saída depois da entrada para reproduzir.';

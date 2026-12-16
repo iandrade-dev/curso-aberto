@@ -1,6 +1,13 @@
 import type { Oficina } from '../curso/oficina-tipos';
 import type { Aula } from '../data/curso';
-import { comContas, pedirCurso, ErroCurso, type ContaCurso, buscarProgresso, concluirNaConta } from './curso-conta';
+import {
+  comContas,
+  pedirCurso,
+  ErroCurso,
+  type ContaCurso,
+  buscarProgresso,
+  concluirNaConta,
+} from './curso-conta';
 
 type Leitura = Pick<
   Aula,
@@ -94,7 +101,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
     pratica.append(roteiro);
     corpo.append(pratica);
 
-    if (aula.oficina || aula.formato === 'entrega' || biblioteca || relatorio) {
+    if (aula.oficina || aula.formato === 'estudio' || aula.formato === 'entrega' || biblioteca || relatorio) {
       const jogar = elemento('a', 'Voltar à prática', 'leitura-botao');
       jogar.href = location.pathname;
       corpo.append(jogar);
@@ -157,8 +164,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
           if (!progresso?.completed.includes(id)) return;
           concluida = true;
           completar.hidden = true;
-          if (!registro.textContent)
-            registro.textContent = 'Esta aula já consta como concluída.';
+          if (!registro.textContent) registro.textContent = 'Esta aula já consta como concluída.';
         })
         .catch(() => {});
     }
@@ -208,9 +214,11 @@ function montarLeitura(raiz: HTMLElement, id: string) {
         location.reload();
         return;
       }
-      const lesson = import.meta.env.PUBLIC_CURSO_CONTAS === '1'
-        ? (await pedirCurso<{ lesson: Leitura }>('/lessons/' + encodeURIComponent(id) + '?catalog=aberto')).lesson
-        : (await import('../data/curso')).aulas.find(item => item.id === id) as Leitura | undefined;
+      const lesson =
+        import.meta.env.PUBLIC_CURSO_CONTAS === '1'
+          ? (await pedirCurso<{ lesson: Leitura }>('/lessons/' + encodeURIComponent(id) + '?catalog=aberto'))
+              .lesson
+          : ((await import('../data/curso')).aulas.find((item) => item.id === id) as Leitura | undefined);
       if (lesson?.id !== id) throw new Error('Aula ausente');
       sessao.hidden = !account;
       sessao.textContent = account ? 'Conectado como ' + usuario + '.' : '';
@@ -267,14 +275,17 @@ function montarLeitura(raiz: HTMLElement, id: string) {
         biblioteca.hidden = false;
         return;
       }
-      if (lesson.oficina && !modoTexto) {
+      if ((lesson.oficina || lesson.formato === 'estudio') && !modoTexto) {
         if (jogador !== usuario) {
           const { abrir } = await import('../curso/labs/lab');
-          const roteiros = id.startsWith('ia-')
-            ? (await import('../curso/labs/ia')).ia
-            : id.startsWith('tube-')
-              ? (await import('../curso/labs/video')).video
-              : (await import('../curso/labs/producao')).producao;
+          const roteiros =
+            lesson.formato === 'estudio'
+              ? (await import('../curso/labs/estudio')).estudio
+              : id.startsWith('ia-')
+                ? (await import('../curso/labs/ia')).ia
+                : id.startsWith('tube-')
+                  ? (await import('../curso/labs/video')).video
+                  : (await import('../curso/labs/producao')).producao;
           fecharJogo = abrir(lab, id, roteiros[id], lesson.practice.prompt, usuario);
           jogador = usuario;
         }
@@ -308,6 +319,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
       if (jogoLink)
         jogoLink.hidden = !(
           jogo ||
+          lesson.formato === 'estudio' ||
           lesson.oficina ||
           lesson.formato === 'entrega' ||
           biblioteca ||

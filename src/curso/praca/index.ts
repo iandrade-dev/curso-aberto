@@ -1,3 +1,4 @@
+import { servidor } from './servidor';
 import { fundamentos } from './fundamentos';
 import { dados } from './dados';
 import { bilheteria } from './bilheteria';
@@ -7,7 +8,7 @@ import { retrato } from '../../scripts/nina';
 import type { Cena, Palco } from './tipos';
 import { chuva } from './chuva';
 import './praca.css';
-const cenas: Record<string, Cena> = { ...fundamentos, ...chuva, ...bilheteria, ...dados };
+const cenas: Record<string, Cena> = { ...servidor, ...fundamentos, ...chuva, ...bilheteria, ...dados };
 export function montarPraca(
   root: HTMLElement,
   aula: Pick<Aula, 'id' | 'practice' | 'sections'>,

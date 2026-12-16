@@ -16,6 +16,76 @@ try {
   const digitar = async (v, i = 0) => q('.operar input').nth(i).fill(String(v));
   const fim = q('[data-fim]');
   const planos = {
+    integracao: async () => {
+      await acao('Reservar pelo celular');
+      await acao('Consultar a API');
+      await acao('Sincronizar placa');
+      await acao('Reservar pelo celular');
+    },
+    transacao: async () => {
+      await acao('BEGIN e descontar');
+      await acao('ROLLBACK');
+      await acao('BEGIN e descontar');
+      await acao('COMMIT');
+    },
+    sql: async () => {
+      await acao('Alternar COUNT e SUM');
+      await acao('Alternar sessão 7');
+      await acao('Alternar só confirmadas');
+    },
+    modelo: async () => {
+      await acao('Consultar sessões');
+      await digitar('28');
+      await acao('Executar');
+      await acao('Consultar sessões');
+      await digitar('54');
+      await acao('Executar');
+    },
+    metodos: async () => {
+      await acao('GET /vagas');
+      await acao('POST /reservas');
+      await acao('GET /vagas');
+    },
+    vercel: async () => {
+      await acao('Conectar GitHub de Nina');
+      await acao('Importar cinema-na-praca');
+      await digitar('public');
+      await acao('Conferir prévia');
+    },
+    conflito: async () => {
+      await digitar('Salão 20h');
+      await acao('Executar');
+      await digitar('Jardim 18h');
+      await acao('Executar');
+    },
+    ramo: async () => {
+      await acao('Criar e abrir ensaio');
+      await acao('Registrar domingo');
+      await acao('Abrir main');
+    },
+    next: async () => {
+      await acao('Visitar /horarios');
+      await digitar('app/salas/azul/page.js');
+      await acao('Executar');
+    },
+    pacotes: async () => {
+      await acao('npm ci');
+      await acao('Restaurar trava aprovada');
+      await acao('npm ci');
+      await acao('npm run dev');
+    },
+    protocolo: async () => {
+      await acao('Executar');
+      await digitar('http://localhost:3000/sala');
+      await acao('Executar');
+      await digitar('http://localhost:4100/mapa');
+      await acao('Executar');
+    },
+    node: async () => {
+      await acao('Executar');
+      await digitar('node meia.mjs');
+      await acao('Executar');
+    },
     terminal: async () => {
       await acao('ls');
       await acao('cd fotos');

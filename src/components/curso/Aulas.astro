@@ -20,6 +20,8 @@ const grades = [...trilhas].sort((a,b) => Number(b.id === 'web') - Number(a.id =
 });
 
 const episodios:Record<string,string>={
+ 'web-protocolo':'Siga a requisição, recupere as dependências e descubra como as pastas do Next.js viram endereços.',
+ 'web-metodos':'Conecte a placa ao servidor. Modele as reservas, consulte o banco e recupere a última vaga quando a gravação falhar.',
  'web-repositorio':'Davi recebeu um convite com a hora errada. Descubra onde corrigir a página e guarde os arquivos com o GitHub e o Git.',
  'web-terminal':'Nina abriu a biblioteca para os ensaios. Localize o projeto no terminal, edite o HTML, ajuste a cor no CSS e ligue o botão com JavaScript.',
  'web-cartaz':'Faça a primeira projeção no computador. Sirva o cartaz em localhost e descubra de onde vem uma resposta 404.',
@@ -57,14 +59,10 @@ const projetos = [
       <details class="curso-trilha" id={'trilha-' + trilha.id} data-grupo-aulas open={trilha.id==='web'}>
         <summary><span>{trilha.title}</span><small>{trilha.grupo.length} aulas</small></summary>
         {trilha.id==='web' && <div class="web-capa">
-          <canvas data-cinema-capa width="360" height="144" aria-hidden="true"></canvas>
           <div>
             <small data-web-saldo>{trilha.modulos.length} módulos</small>
-            <h3>Cinema na Praça</h3>
-            <p>{trilha.text}</p>
             <a data-web-retomar class="curso-link curso-link-jogar" href="/curso/aulas/web-repositorio/">Começar a trilha →</a>
             <a data-web-depois hidden href="/curso/aulas/web-destino/">Ir direto à segunda sessão →</a>
-            <button type="button" data-pausa-capa>Pausar cena</button>
           </div>
         </div>}
         {trilha.id!=='web' && <p class="trilha-proposito">{trilha.text}</p>}
@@ -130,14 +128,8 @@ const projetos = [
   #trilha-web .web-enredo{max-width:68ch;color:var(--texto)}
   .web-capa [data-web-depois]{display:block;color:var(--ceu);padding:.75rem 0}
   .web-capa small{display:block;color:var(--ceu);margin-bottom:.4rem}
-  .web-capa div{min-width:0;overflow-wrap:anywhere}
+  .web-capa div{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-block:1rem}
 
-  .web-capa { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:1.4rem; align-items:center; margin-block:1rem; background:var(--bg); border-radius:12px; overflow:hidden }
-  .web-capa button { display:block; background:none; border:none; padding:.7rem 0; color:var(--ceu); cursor:pointer; font:inherit }
-  .web-capa canvas { width:100%; image-rendering:pixelated }
-  .web-capa h3 {font:750 clamp(1.5rem,3vw,2.25rem)/1 var(--display); margin:0}
-  .web-capa div {padding:1rem}
-  @media(max-width:720px){.web-capa{display:block}}
   .aulas-head { padding-bottom: 0; }
   .trilhas-busca { margin: .45rem 0 .65rem; }
   .trilhas-busca summary { display: list-item; width: fit-content; min-height: 44px; padding-block: .6rem; cursor: pointer; color: var(--destaque); }

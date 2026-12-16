@@ -1,3 +1,4 @@
+/// <reference types="node" />
 // Somente a instalação que definiu o destino usa a API de contas.
 const api = process.env.COURSE_API_ORIGIN;
 if (process.env.PUBLIC_CURSO_CONTAS === '1' && !api) {

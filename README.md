@@ -2,7 +2,7 @@
 
 [Experimentar sem cadastro](https://iandrade-curso-aberto.vercel.app/curso/aulas/ia-missao/) · [Sugerir uma melhoria](https://github.com/iandrade-dev/curso-aberto/issues/new) · [Contribuir](#como-contribuir)
 
-53 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. No site oficial, experimente a feira e os pilotos sem cadastro. Para continuar, [entre na conta gratuita](https://iandrade-curso-aberto.vercel.app/curso/conta/) com o mesmo usuário e senha do curso original. Você pode importar conclusões deste navegador e retomar em outro dispositivo.
+77 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. No site oficial, experimente as quatro cenas da abertura, a feira e os pilotos sem cadastro. Para continuar, [entre na conta gratuita](https://iandrade-curso-aberto.vercel.app/curso/conta/) com o mesmo usuário e senha do curso original. Você pode importar conclusões deste navegador e retomar em outro dispositivo.
 
 Ao clonar, todas as aulas funcionam com progresso local. Para hospedar sua própria plataforma com contas, siga o [guia de instalação da API e do banco](infra/curso/README.md).
 
@@ -10,9 +10,9 @@ Experimente [investigar a taxa de cliques da Bia](https://iandrade-curso-aberto.
 
 ## Cinema na Praça
 
-A [trilha Web](https://iandrade-curso-aberto.vercel.app/curso/#trilha-web) tem sete módulos. A primeira sessão vai da pasta do projeto ao site publicado. A segunda inclui acesso por teclado, programação da bilheteria, leitura de JSON, persistência local e testes. A [API de exemplo](public/curso/kit/bilheteria.mjs) roda em uma única máquina com Node.js e mantém os dados em memória até encerrar o programa.
+A [trilha Web](https://iandrade-curso-aberto.vercel.app/curso/#trilha-web) tem nove módulos e 37 aulas. A primeira sessão vai da pasta do projeto ao site publicado. A segunda inclui acesso por teclado, programação da bilheteria, leitura de JSON, persistência local, testes, consultas SQL e recuperação de uma reserva. A [API de exemplo](public/curso/kit/bilheteria.mjs) roda em uma única máquina com Node.js e mantém os dados em memória até encerrar o programa.
 
-As experiências novas estão em [src/curso/praca](src/curso/praca). Para adicionar uma, registre o roteiro no catálogo com o formato `praca`, associe seu ID em [index.ts](src/curso/praca/index.ts) e inclua a sequência de teste em [tests/praca.mjs](tests/praca.mjs).
+Consulte o [roteiro das quatro trilhas](docs/grade.md). As experiências do cinema estão em [src/curso/praca](src/curso/praca). Para adicionar uma, registre o roteiro no catálogo com o formato `praca`, associe seu ID em [index.ts](src/curso/praca/index.ts) e inclua a sequência de teste em [tests/praca.mjs](tests/praca.mjs).
 
 ## Rodar no computador
 

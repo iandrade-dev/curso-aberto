@@ -190,6 +190,37 @@
     }
   },
   {
+    "id": "tube-referencia",
+    "title": "Encontre uma referência comparável",
+    "minutes": 12,
+    "phase": "Pesquisa e autoria",
+    "objective": "Bia precisa decidir qual formato vale ensaiar. Um vídeo acumulou mais reproduções, mas ficou no ar por muito mais tempo.",
+    "sections": [
+      {
+        "title": "Uma janela igual para todos",
+        "text": "Comparar os primeiros sete dias reduz a vantagem de um vídeo antigo. Use o mesmo intervalo desde a publicação e verifique se o público e o assunto são comparáveis.",
+        "example": "800 em 30 dias e 600 em 7 dias não descrevem a mesma janela.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Dividir o total pela idade pressupõe um ritmo uniforme. Um pico na estreia pode distorcer a média. Consulte o acumulado no mesmo ponto da trajetória."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Selecione dois vídeos seus com informação da primeira semana. Registre a hipótese que testaria e uma diferença que a comparação não consegue eliminar."
+      }
+    ],
+    "practice": {
+      "prompt": "Selecione dois vídeos seus com informação da primeira semana. Registre a hipótese que testaria e uma diferença que a comparação não consegue eliminar.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "tubeclub",
+    "takeaway": "Comparar os primeiros sete dias reduz a vantagem de um vídeo antigo.",
+    "sources": [],
+    "formato": "estudio"
+  },
+  {
     "id": "tube-auditoria",
     "title": "Confira de onde vem um pico de audiência",
     "minutes": 14,
@@ -599,6 +630,37 @@
     }
   },
   {
+    "id": "tube-miniatura",
+    "title": "Ajuste a capa para uma tela pequena",
+    "minutes": 12,
+    "phase": "Roteiro e produção",
+    "objective": "A capa da ponte parece ótima no editor. Na lista do celular o peso desaparece atrás do indicador de duração.",
+    "sections": [
+      {
+        "title": "A área que continua visível",
+        "text": "Uma miniatura disputa espaço com elementos do aplicativo. Reduza a prévia e reposicione o objeto principal para preservar sua silhueta inteira, inclusive quando há uma etiqueta por cima.",
+        "example": "Na simulação, o número sobre o eixo marca o centro do objeto. A borda também ocupa espaço.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Uma capa com título legível ainda pode esconder a própria prova. Veja a versão pequena por dois segundos e tente descrever a ação."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Desenhe duas capas com o mesmo título. Cubra o canto inferior direito e verifique se outra pessoa reconhece o objeto sem ler."
+      }
+    ],
+    "practice": {
+      "prompt": "Desenhe duas capas com o mesmo título. Cubra o canto inferior direito e verifique se outra pessoa reconhece o objeto sem ler.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "tubeclub",
+    "takeaway": "Uma miniatura disputa espaço com elementos do aplicativo.",
+    "sources": [],
+    "formato": "estudio"
+  },
+  {
     "id": "tube-roteiro",
     "title": "Escreva para o que a câmera mostra",
     "minutes": 13,
@@ -970,6 +1032,37 @@
     }
   },
   {
+    "id": "tube-mixagem",
+    "title": "Dê espaço à voz na trilha sonora",
+    "minutes": 12,
+    "phase": "Roteiro e produção",
+    "objective": "A explicação perde uma palavra quando a música entra. Preserve o tema musical sem encobrir a medida.",
+    "sections": [
+      {
+        "title": "Níveis relativos",
+        "text": "Uma redução aplicada só ao trecho de fala é chamada de ducking. A simulação compara níveis em decibéis. Valores mais negativos representam níveis menores na mesma escala.",
+        "example": "Voz em −12 dB e música em −22 dB deixam uma diferença de 10 dB.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "A diferença escolhida para o exercício é um alvo editorial fictício. Timbre, frequência e o aparelho mudam a inteligibilidade. Use os ouvidos para conferir."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "No editor, marque o início e o fim da frase. Reduza a trilha apenas nesse intervalo. Ouça no celular e anote a palavra mais difícil de entender."
+      }
+    ],
+    "practice": {
+      "prompt": "No editor, marque o início e o fim da frase. Reduza a trilha apenas nesse intervalo. Ouça no celular e anote a palavra mais difícil de entender.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "tubeclub",
+    "takeaway": "Uma redução aplicada só ao trecho de fala é chamada de ducking.",
+    "sources": [],
+    "formato": "estudio"
+  },
+  {
     "id": "tube-publicacao",
     "title": "Prepare a publicação do piloto",
     "minutes": 12,
@@ -1229,6 +1322,37 @@
       },
       "fecho": "Você aprendeu a procurar no recorte dos dados uma hipótese que possa testar na cena."
     }
+  },
+  {
+    "id": "tube-retencao",
+    "title": "Localize a perda antes da demonstração",
+    "minutes": 12,
+    "phase": "Publicação e decisão",
+    "objective": "A turma clicou, mas pouca gente chegou à dobra. Procure o trecho em que o público saiu.",
+    "sections": [
+      {
+        "title": "Queda entre dois pontos",
+        "text": "Observe quantas pessoas ainda assistiam antes e depois de cada trecho. Subtrair a segunda contagem da primeira mede quantas saíram naquele intervalo no nosso modelo sem retornos.",
+        "example": "Se 90 chegaram à explicação e 64 chegaram ao teste, a perda foi de 26.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "O ponto mais baixo pode vir depois do trecho que concentra a maior perda. O gráfico indica onde investigar. Para descobrir por quê, reveja a cena."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Marque o segundo da primeira demonstração no seu episódio. Compare a retenção antes e depois e monte uma abertura alternativa."
+      }
+    ],
+    "practice": {
+      "prompt": "Marque o segundo da primeira demonstração no seu episódio. Compare a retenção antes e depois e monte uma abertura alternativa.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "tubeclub",
+    "takeaway": "Observe quantas pessoas ainda assistiam antes e depois de cada trecho.",
+    "sources": [],
+    "formato": "estudio"
   },
   {
     "id": "tube-escala",
@@ -2021,6 +2145,68 @@
     }
   },
   {
+    "id": "imperio-decupagem",
+    "title": "Planeje as tomadas antes de ligar a câmera",
+    "minutes": 12,
+    "phase": "Pauta e captação",
+    "objective": "Uma gota só cai uma vez em cada ensaio. Planeje o que precisa ser visto para conseguir montar o resultado.",
+    "sections": [
+      {
+        "title": "Decupagem",
+        "text": "Separe contexto, ação e consequência. Um plano aberto mostra a posição dos objetos. O detalhe registra uma mudança pequena. O plano final preserva o resultado tempo suficiente para leitura.",
+        "example": "Suporte inteiro → gota se soltando → marca no papel.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Filmar apenas o ponto de impacto deixa a altura de queda desconhecida. Anote o que cada tomada precisa provar antes de escolher um enquadramento."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Faça três desenhos de um teste com água. Cubra um deles e registre que informação ficou impossível de recuperar."
+      }
+    ],
+    "practice": {
+      "prompt": "Faça três desenhos de um teste com água. Cubra um deles e registre que informação ficou impossível de recuperar.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "imperio",
+    "takeaway": "Separe contexto, ação e consequência.",
+    "sources": [],
+    "formato": "estudio"
+  },
+  {
+    "id": "imperio-luz",
+    "title": "Ilumine a borda da gota",
+    "minutes": 12,
+    "phase": "Pauta e captação",
+    "objective": "O fundo azul engoliu a gota. A câmera está fixa. Encontre um ângulo de luz em que o reflexo ajude a leitura.",
+    "sections": [
+      {
+        "title": "Luz de recorte",
+        "text": "A posição da fonte muda a região onde aparece o brilho. Uma luz deslocada em relação à câmera pode destacar o contorno e separar o objeto do cenário.",
+        "example": "Compare a borda da gota com a faixa do fundo que fica imediatamente ao lado.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Aumentar toda a exposição também clareia o fundo. Neste ensaio simplificado, mantenha a câmera fixa e compare uma direção por vez."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Fotografe um copo com a luz de uma janela de frente e de lado. Compare os contornos mantendo o enquadramento."
+      }
+    ],
+    "practice": {
+      "prompt": "Fotografe um copo com a luz de uma janela de frente e de lado. Compare os contornos mantendo o enquadramento.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "imperio",
+    "takeaway": "A posição da fonte muda a região onde aparece o brilho.",
+    "sources": [],
+    "formato": "estudio"
+  },
+  {
     "id": "imperio-direcao-de-cena",
     "minutes": 13,
     "trackId": "imperio",
@@ -2148,6 +2334,37 @@
       },
       "fecho": "Ao mudar o tamanho do plano, preserve uma referência que permita seguir o mesmo gesto."
     }
+  },
+  {
+    "id": "imperio-sincronia",
+    "title": "Sincronize a palma com o áudio",
+    "minutes": 12,
+    "phase": "Pauta e captação",
+    "objective": "A equipe gravou o som em outro aparelho. A palma que marca o ensaio aparece depois do estalo.",
+    "sections": [
+      {
+        "title": "Um evento comum às duas faixas",
+        "text": "No vídeo, procure o quadro de contato das mãos. No áudio, localize o pico curto da palma. Desloque uma faixa até os dois eventos coincidirem.",
+        "example": "A 25 quadros por segundo, cinco quadros correspondem a 0,2 segundo.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Um pico de fala pode parecer uma palma. Confira o gesto e escute o corte. Se o final sair de sincronia, investigue a duração das gravações."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Grave uma palma no começo e outra no fim. Alinhe a primeira e confira a distância entre os marcadores da segunda."
+      }
+    ],
+    "practice": {
+      "prompt": "Grave uma palma no começo e outra no fim. Alinhe a primeira e confira a distância entre os marcadores da segunda.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "imperio",
+    "takeaway": "No vídeo, procure o quadro de contato das mãos.",
+    "sources": [],
+    "formato": "estudio"
   },
   {
     "id": "imperio-edicao-em-camadas",
@@ -2295,6 +2512,37 @@
       },
       "fecho": "Repetir o mesmo instante com uma faixa isolada ajuda a localizar o que pede ajuste."
     }
+  },
+  {
+    "id": "imperio-formato",
+    "title": "Reenquadre a entrega vertical",
+    "minutes": 12,
+    "phase": "Montagem e revisão",
+    "objective": "A mostra pediu uma versão para celular. Um corte central apaga a marca que indica onde a gota caiu.",
+    "sections": [
+      {
+        "title": "Janela de recorte",
+        "text": "Um recorte conserva os pixels dentro de uma janela. Posicione a janela para manter juntos o gesto e a referência de medida. No caso de movimento, acompanhe também o final da ação.",
+        "example": "Em uma janela de largura 40, um início em 20 preserva a faixa entre 20 e 60.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Esticar a imagem para preencher a tela altera as proporções. Se os pontos não couberem, reduza a escala ou remonte o plano."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Exporte cinco segundos em formato vertical e confira o primeiro e o último quadro no aparelho de destino."
+      }
+    ],
+    "practice": {
+      "prompt": "Exporte cinco segundos em formato vertical e confira o primeiro e o último quadro no aparelho de destino.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "imperio",
+    "takeaway": "Um recorte conserva os pixels dentro de uma janela.",
+    "sources": [],
+    "formato": "estudio"
   },
   {
     "id": "imperio-pronto-para-publicar",
@@ -2800,6 +3048,37 @@
     "takeaway": "A missão termina com uma ação observável que a pessoa consegue tentar antes de ouvir a solução."
   },
   {
+    "id": "ia-contexto",
+    "title": "Entregue à IA o contexto do defeito",
+    "minutes": 12,
+    "phase": "Preparar a mudança",
+    "objective": "Lia relata que o botão da feira abre um lugar errado. Reúna um exemplo que outra pessoa consiga reproduzir.",
+    "sections": [
+      {
+        "title": "Um pedido verificável",
+        "text": "Uma ação, o que ocorreu e o que deveria ocorrer dão ao assistente um caso de teste. Acrescente o trecho relevante quando ele ajuda a localizar a causa. Use dados fictícios.",
+        "example": "Ao tocar em Retirada, vejo Cadastro. Espero o mapa do ponto escolhido.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Enviar toda a conversa inclui ruído e pode expor dados de terceiros. Substitua informações pessoais antes de compartilhar."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Escreva um relato com um exemplo inventado. Peça a alguém que tente reproduzir o defeito usando só o seu relato."
+      }
+    ],
+    "practice": {
+      "prompt": "Escreva um relato com um exemplo inventado. Peça a alguém que tente reproduzir o defeito usando só o seu relato.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "ia",
+    "takeaway": "Uma ação, o que ocorreu e o que deveria ocorrer dão ao assistente um caso de teste.",
+    "sources": [],
+    "formato": "estudio"
+  },
+  {
     "id": "ia-ambiente",
     "title": "Confira qual versão chega à outra pessoa",
     "minutes": 11,
@@ -3100,6 +3379,37 @@
     }
   },
   {
+    "id": "ia-diff",
+    "title": "Revise uma mudança linha por linha",
+    "minutes": 12,
+    "phase": "Preparar a mudança",
+    "objective": "O assistente corrigiu a rota, mas também apagou a descrição de um botão. Separe a correção do efeito colateral.",
+    "sections": [
+      {
+        "title": "Leitura de um diff",
+        "text": "Uma comparação mostra linhas removidas com menos e linhas adicionadas com mais. Leia o par junto. O pedido define o que deveria mudar e o que precisa continuar igual.",
+        "example": "− href=\"/cadastro\"\n+ href=\"/mapa\"",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Um teste que apenas abre o mapa não detecta se o nome do botão sumiu. Verifique também a condição que precisa permanecer."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Compare duas versões de uma tela de estudo. Liste uma mudança desejada e uma regressão que o primeiro teste não perceberia."
+      }
+    ],
+    "practice": {
+      "prompt": "Compare duas versões de uma tela de estudo. Liste uma mudança desejada e uma regressão que o primeiro teste não perceberia.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "ia",
+    "takeaway": "Uma comparação mostra linhas removidas com menos e linhas adicionadas com mais.",
+    "sources": [],
+    "formato": "estudio"
+  },
+  {
     "id": "ia-instrumentos",
     "title": "Dê à IA um procedimento e confira a ação executada",
     "minutes": 12,
@@ -3258,6 +3568,37 @@
       },
       "fecho": "Você consegue pedir à IA a evidência de uma operação e distinguir o que foi planejado do que foi observado."
     }
+  },
+  {
+    "id": "ia-casos",
+    "title": "Descubra o limite que faltou no teste",
+    "minutes": 12,
+    "phase": "Verificar a mudança",
+    "objective": "A IA diz que a inscrição funciona com uma cesta. A regra aceita até quatro. Desenhe testes que revelem um erro no limite.",
+    "sections": [
+      {
+        "title": "Valores de fronteira",
+        "text": "Teste o último valor permitido e seu vizinho proibido. Uma comparação com menor estrito pode rejeitar o próprio limite. Uma comparação larga demais pode aceitar uma unidade a mais.",
+        "example": "Regra de 1 a 4. Compare 0, 1, 4 e 5 com as respostas esperadas.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Se a própria implementação gerar os resultados esperados, um erro pode se repetir nos dois lados do teste. Extraia a expectativa do combinado com o usuário."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Escolha um limite do seu projeto e registre os resultados esperados antes de pedir à IA que escreva o teste."
+      }
+    ],
+    "practice": {
+      "prompt": "Escolha um limite do seu projeto e registre os resultados esperados antes de pedir à IA que escreva o teste.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "ia",
+    "takeaway": "Teste o último valor permitido e seu vizinho proibido.",
+    "sources": [],
+    "formato": "estudio"
   },
   {
     "id": "ia-metricas",
@@ -3570,6 +3911,37 @@
       },
       "fecho": "Você distinguiu uma correção visual de um ganho medido e deu à IA um erro que ela consegue reproduzir."
     }
+  },
+  {
+    "id": "ia-reversao",
+    "title": "Recupere a versão que atendia a feira",
+    "minutes": 12,
+    "phase": "Verificar a mudança",
+    "objective": "A nova tela carrega rápido, mas perde inscrições. Encontre a última versão que atende às duas condições.",
+    "sections": [
+      {
+        "title": "Reversão e conferência",
+        "text": "Uma reversão recoloca uma versão anterior em serviço. Compare o comportamento com um ponto conhecido e confirme a recuperação no destino usado pelo público.",
+        "example": "Versão 7 atende aos dois testes. Versão 8 falha na gravação. Teste a 7 novamente antes de encerrar.",
+        "exampleFormat": "text"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Uma página abrir não prova que a inscrição foi gravada. Voltar o código também não desfaz mudanças em dados. Esta simulação só troca a interface."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Escreva um plano de reversão para uma cópia de teste. Inclua a condição que aciona a volta e como conferir a recuperação."
+      }
+    ],
+    "practice": {
+      "prompt": "Escreva um plano de reversão para uma cópia de teste. Inclua a condição que aciona a volta e como conferir a recuperação.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "ia",
+    "takeaway": "Uma reversão recoloca uma versão anterior em serviço.",
+    "sources": [],
+    "formato": "estudio"
   },
   {
     "id": "ia-entrega",
@@ -3977,6 +4349,43 @@
     ]
   },
   {
+    "id": "web-node",
+    "title": "Rode JavaScript fora do navegador",
+    "minutes": 12,
+    "phase": "Por dentro do cartaz",
+    "objective": "O painel precisa calcular o total de ingressos antes de existir uma página. Descubra onde o programa é executado.",
+    "sections": [
+      {
+        "title": "Node.js e o terminal",
+        "text": "O Node.js executa JavaScript no computador. No terminal, node seguido de um nome de arquivo pede ao Node que abra aquele arquivo na pasta atual. console.log imprime o resultado ali.",
+        "example": "// total.mjs\nconst preco = 8;\nconsole.log(3 * preco);\n\n// No terminal\nnode total.mjs",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Se node --version mostra um número e o arquivo não abre, a instalação já respondeu. Confira a pasta, o nome e a extensão. Um arquivo chamado total.mjs.txt tem outro nome."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Baixe a edição LTS em nodejs.org, reabra o terminal e execute node --version. Crie total.mjs com as duas primeiras linhas de código. Troque três ingressos por cinco e confira se a saída muda de 24 para 40."
+      }
+    ],
+    "practice": {
+      "prompt": "Baixe a edição LTS em nodejs.org, reabra o terminal e execute node --version. Crie total.mjs com as duas primeiras linhas de código. Troque três ingressos por cinco e confira se a saída muda de 24 para 40.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "O Node.js executa JavaScript no computador.",
+    "sources": [
+      {
+        "label": "Node.js e o terminal",
+        "url": "https://nodejs.org/en/download",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
+  },
+  {
     "id": "web-html",
     "title": "O título desapareceu da página",
     "minutes": 13,
@@ -4228,6 +4637,117 @@
     "formato": "projeto-web"
   },
   {
+    "id": "web-protocolo",
+    "title": "Reconstrua o endereço de uma sessão",
+    "minutes": 12,
+    "phase": "Endereços e protocolos",
+    "objective": "Dois convites apontam para a mesma sala, mas só um chega ao servidor do ensaio. Isole a parte que mudou.",
+    "sections": [
+      {
+        "title": "As partes de uma URL",
+        "text": "O esquema escolhe o protocolo, o nome indica o destino, a porta identifica o serviço e o caminho indica o recurso. Uma conexão precisa funcionar antes de recebermos um código HTTP.",
+        "example": "http://localhost:3000/sala\nhttp       protocolo\nlocalhost  aparelho atual\n3000       porta\n/sala      caminho",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Uma resposta 404 vem de um servidor que atendeu. Uma conexão recusada na porta de teste não chegou a essa etapa. Corrigir o caminho não liga um processo parado."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Com o servidor da aula anterior ligado, compare / e /sala. Pare o programa e repita o endereço que funcionava. Registre em qual tentativa houve uma resposta HTTP."
+      }
+    ],
+    "practice": {
+      "prompt": "Com o servidor da aula anterior ligado, compare / e /sala. Pare o programa e repita o endereço que funcionava. Registre em qual tentativa houve uma resposta HTTP.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "O esquema escolhe o protocolo, o nome indica o destino, a porta identifica o serviço e o caminho indica o recurso.",
+    "sources": [
+      {
+        "label": "As partes de uma URL",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
+  },
+  {
+    "id": "web-pacotes",
+    "title": "Recupere as dependências da bilheteria",
+    "minutes": 12,
+    "phase": "Endereços e protocolos",
+    "objective": "A cópia nova do projeto chegou sem as ferramentas que a equipe usa. Descubra o que precisa acompanhar o código.",
+    "sections": [
+      {
+        "title": "Manifesto, arquivo de trava e instalação",
+        "text": "O package.json declara dependências e scripts. O package-lock.json registra a árvore resolvida. Com os dois coerentes, npm ci instala essa árvore numa pasta de trabalho limpa e substitui node_modules.",
+        "example": "package.json → versões permitidas\npackage-lock.json → versões resolvidas\nnpm ci → instalação\nnpm run dev → script dev",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "O npm ci falha quando o manifesto exige uma versão incompatível com a trava. Apagar a trava esconde a diferença. Se a alteração foi intencional, a equipe deve revisar e registrar os dois arquivos atualizados."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Em um projeto de estudo com npm, localize um script em package.json. Compare a faixa de uma dependência com a versão registrada na trava. Use apenas projetos de confiança."
+      }
+    ],
+    "practice": {
+      "prompt": "Em um projeto de estudo com npm, localize um script em package.json. Compare a faixa de uma dependência com a versão registrada na trava. Use apenas projetos de confiança.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "O package.json declara dependências e scripts.",
+    "sources": [
+      {
+        "label": "Manifesto, arquivo de trava e instalação",
+        "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci/",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
+  },
+  {
+    "id": "web-next",
+    "title": "Crie uma rota com o App Router do Next.js",
+    "minutes": 18,
+    "phase": "Endereços e protocolos",
+    "objective": "A programação cresceu. A equipe vai testar uma página por sala em uma cópia separada do site.",
+    "sections": [
+      {
+        "title": "Como o endereço encontra o componente",
+        "text": "No App Router, pastas sob app formam os segmentos da rota. Um arquivo page.js exporta o componente que descreve a página. O layout da raiz envolve as páginas e permite manter a navegação comum.",
+        "example": "// app/salas/azul/page.js\nexport default function Sala() {\n  return <h1>Sala azul</h1>\n}",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Um arquivo em public é servido como recurso estático. Para uma página da aplicação, confira o nome page e o caminho em app. Em projetos com src, comece em src/app."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Em uma pasta separada, crie um projeto de estudo com npx create-next-app@latest cine-lab. Selecione App Router e JavaScript. Entre na pasta, rode npm run dev e teste a rota acima na origem que o terminal mostrar. Mantenha o cartaz original separado."
+      }
+    ],
+    "practice": {
+      "prompt": "Em uma pasta separada, crie um projeto de estudo com npx create-next-app@latest cine-lab. Selecione App Router e JavaScript. Entre na pasta, rode npm run dev e teste a rota acima na origem que o terminal mostrar. Mantenha o cartaz original separado.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "No App Router, pastas sob app formam os segmentos da rota.",
+    "sources": [
+      {
+        "label": "Como o endereço encontra o componente",
+        "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
+  },
+  {
     "id": "web-commit",
     "title": "Guarde a primeira versão e envie ao GitHub",
     "trackId": "web",
@@ -4352,6 +4872,117 @@
     "takeaway": "Você conseguiu ver a mudança entre dois momentos do projeto. Chegou a hora de publicar a versão mais recente.",
     "phase": "Coloque no ar",
     "formato": "projeto-web"
+  },
+  {
+    "id": "web-ramo",
+    "title": "Teste uma ideia em outra branch",
+    "minutes": 12,
+    "phase": "Coloque no ar",
+    "objective": "A programação de domingo ainda está em negociação. Prepare uma prévia sem trocar o sábado que já foi aprovado.",
+    "sections": [
+      {
+        "title": "Um nome que acompanha o commit",
+        "text": "Uma branch é uma referência móvel para um commit. Ao criar outra branch, as duas apontam para o mesmo ponto. Depois de registrar a mudança, apenas a branch ativa avança.",
+        "example": "git switch -c domingo\ngit add public/index.html\ngit commit -m \"Prepara domingo\"\ngit switch main",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Alternar de branch com edições ainda soltas pode levar essas edições junto ou impedir a troca. Observe git status antes de mudar."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Em uma cópia de treino limpa, crie uma branch. Edite o arquivo antes do git add. Compare git log --oneline --all --decorate com o conteúdo ao voltar à branch inicial."
+      }
+    ],
+    "practice": {
+      "prompt": "Em uma cópia de treino limpa, crie uma branch. Edite o arquivo antes do git add. Compare git log --oneline --all --decorate com o conteúdo ao voltar à branch inicial.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "Uma branch é uma referência móvel para um commit.",
+    "sources": [
+      {
+        "label": "Um nome que acompanha o commit",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
+  },
+  {
+    "id": "web-conflito",
+    "title": "Una duas correções na mesma linha",
+    "minutes": 12,
+    "phase": "Coloque no ar",
+    "objective": "Davi corrigiu a sala e Nina corrigiu a hora. A mesma linha mudou nas duas branches. Preserve as duas decisões.",
+    "sections": [
+      {
+        "title": "O que o Git pede num conflito",
+        "text": "Quando as versões divergem e o Git não consegue juntar um trecho, o arquivo recebe marcadores. O trecho acima do separador é a versão atual. O de baixo vem da outra alteração. Escreva o resultado desejado, retire os marcadores e teste antes de registrar.",
+        "example": "<<<<<<< HEAD\nPraça · 20h\n=======\nSalão · 19h\n>>>>>>> chuva",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Escolher um lado inteiro pode descartar a outra correção. Compare a hora com a programação e a sala com o aviso de mudança. Resolva primeiro o conteúdo."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Em um repositório de treino, compare as versões com git diff. Depois de revisar a linha resultante use git add no arquivo e git status para conferir o que falta."
+      }
+    ],
+    "practice": {
+      "prompt": "Em um repositório de treino, compare as versões com git diff. Depois de revisar a linha resultante use git add no arquivo e git status para conferir o que falta.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "Quando as versões divergem e o Git não consegue juntar um trecho, o arquivo recebe marcadores.",
+    "sources": [
+      {
+        "label": "O que o Git pede num conflito",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
+  },
+  {
+    "id": "web-vercel",
+    "title": "Conecte sua conta ao projeto da Vercel",
+    "minutes": 12,
+    "phase": "Coloque no ar",
+    "objective": "O convite está no GitHub e a equipe quer uma prévia. Confira o repositório e a pasta que deve chegar ao público.",
+    "sections": [
+      {
+        "title": "Conta, importação e pasta de saída",
+        "text": "Abra vercel.com/signup e escolha a entrada com GitHub. Conclua a autorização no serviço. No painel, abra a importação de projeto Git e selecione a conta e o repositório do cinema. Na simulação usamos um site estático com public/index.html.",
+        "example": "Repositório  nina/cinema-na-praca\nRaiz         ./\nSaída        public\nPágina       public/index.html",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Se o projeto não aparece, confira a conta e os repositórios autorizados. A raiz do projeto e a pasta de saída têm papéis diferentes. Usar public nas duas pode procurar public/public."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Abra vercel.com/new na sua conta, confira o projeto que quer importar e localize a pasta de saída nas opções de build. Para o exemplo estático, use a raiz do repositório e saída public. Na aula seguinte você publica."
+      }
+    ],
+    "practice": {
+      "prompt": "Abra vercel.com/new na sua conta, confira o projeto que quer importar e localize a pasta de saída nas opções de build. Para o exemplo estático, use a raiz do repositório e saída public. Na aula seguinte você publica.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "Abra vercel.com/signup e escolha a entrada com GitHub.",
+    "sources": [
+      {
+        "label": "Conta, importação e pasta de saída",
+        "url": "https://vercel.com/docs/getting-started-with-vercel/import",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
   },
   {
     "id": "web-publicar",
@@ -4812,5 +5443,190 @@
         "note": "Referência para experimentar no computador."
       }
     ]
+  },
+  {
+    "id": "web-metodos",
+    "title": "Separe consulta de reserva",
+    "minutes": 12,
+    "phase": "Servidor e banco de dados",
+    "objective": "A página esgotou as cadeiras só de atualizar a agenda. Descubra em que momento o pedido deve alterar o estoque.",
+    "sections": [
+      {
+        "title": "Método, recurso e efeito",
+        "text": "O método HTTP expressa a intenção do pedido. GET consulta um recurso. No contrato deste exercício, POST envia uma nova reserva para processamento e o servidor responde 201 quando a cria.",
+        "example": "GET /sessoes/7\nPOST /reservas\n{\"sessao\":7,\"quantidade\":1}",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Uma interface que repete POST ao recarregar pode gerar dois pedidos. Observe o número de reservas antes e depois de atualizar a tela."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Desenhe o contrato para consultar uma sessão, reservar e consultar novamente. Anote quais passos podem alterar os dados e como repetiria só a leitura."
+      }
+    ],
+    "practice": {
+      "prompt": "Desenhe o contrato para consultar uma sessão, reservar e consultar novamente. Anote quais passos podem alterar os dados e como repetiria só a leitura.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "O método HTTP expressa a intenção do pedido.",
+    "sources": [
+      {
+        "label": "Método, recurso e efeito",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Methods",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
+  },
+  {
+    "id": "web-modelo",
+    "title": "Relacione sessões e ingressos",
+    "minutes": 12,
+    "phase": "Servidor e banco de dados",
+    "objective": "Dois horários exibem o mesmo filme. Encontre o ingresso da noite sem depender do título.",
+    "sections": [
+      {
+        "title": "Chaves de uma tabela",
+        "text": "Uma chave primária identifica uma linha. Uma chave estrangeira liga uma linha à chave de outra tabela. A reserva guarda a identificação da sessão, mesmo se o título ou o horário forem corrigidos.",
+        "example": "sessoes(id, filme, hora)\nreservas(id, sessao_id, lugares)\nreservas.sessao_id → sessoes.id",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "O mesmo título pode aparecer várias vezes. Uma ligação por texto atribui a reserva às duas sessões. Uma referência sem destino deve ser recusada."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Monte duas sessões de um mesmo filme em papel. Relacione três reservas por ID, mude um horário e refaça a contagem."
+      }
+    ],
+    "practice": {
+      "prompt": "Monte duas sessões de um mesmo filme em papel. Relacione três reservas por ID, mude um horário e refaça a contagem.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "Uma chave primária identifica uma linha.",
+    "sources": [
+      {
+        "label": "Chaves de uma tabela",
+        "url": "https://www.postgresql.org/docs/current/tutorial-fk.html",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
+  },
+  {
+    "id": "web-sql",
+    "title": "Some os lugares confirmados em SQL",
+    "minutes": 12,
+    "phase": "Servidor e banco de dados",
+    "objective": "A recepção contou pedidos e preparou cadeiras de menos. Descubra quais linhas entram no total.",
+    "sections": [
+      {
+        "title": "Filtrar antes de somar",
+        "text": "SELECT escolhe a informação que volta. FROM indica a tabela. WHERE mantém só as linhas que atendem à condição. SUM agrega uma coluna numérica dessas linhas.",
+        "example": "SELECT SUM(lugares) FROM reservas\nWHERE sessao_id = 7\nAND estado = 'confirmada';",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "COUNT(*) conta linhas. Uma única linha pode representar três pessoas. Se nenhuma linha passar pelo filtro, SUM retorna NULL. Para exibir zero, use COALESCE(SUM(lugares), 0)."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Recrie a tabela da cena em uma base de treino. Compare a contagem de linhas e a soma dos lugares depois de cancelar uma reserva."
+      }
+    ],
+    "practice": {
+      "prompt": "Recrie a tabela da cena em uma base de treino. Compare a contagem de linhas e a soma dos lugares depois de cancelar uma reserva.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "SELECT escolhe a informação que volta.",
+    "sources": [
+      {
+        "label": "Filtrar antes de somar",
+        "url": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
+  },
+  {
+    "id": "web-transacao",
+    "title": "Recupere uma venda interrompida",
+    "minutes": 16,
+    "phase": "Servidor e banco de dados",
+    "objective": "O servidor descontou a última cadeira e caiu antes de emitir o ingresso. Restaure a coerência dos dois registros.",
+    "sections": [
+      {
+        "title": "Uma transação tem uma fronteira",
+        "text": "BEGIN inicia uma transação. As alterações continuam provisórias até COMMIT. Se a emissão falhar, ROLLBACK descarta as alterações da transação. A próxima tentativa parte do último estado confirmado.",
+        "example": "BEGIN;\nUPDATE sessoes SET vagas = vagas - 1\nWHERE id = 7 AND vagas > 0 RETURNING id;\n-- Se nada voltar, cancele.\n-- Grave a reserva e só então confirme.",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Uma transação por si só não resolve toda concorrência. Verifique se o desconto condicional atingiu uma linha antes de inserir a reserva. O exercício trata da interrupção entre as duas escritas."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Desenhe o estado antes e depois de uma emissão com erro. Marque o último instante em que ainda seria possível desfazer as duas alterações com ROLLBACK."
+      }
+    ],
+    "practice": {
+      "prompt": "Desenhe o estado antes e depois de uma emissão com erro. Marque o último instante em que ainda seria possível desfazer as duas alterações com ROLLBACK.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "BEGIN inicia uma transação.",
+    "sources": [
+      {
+        "label": "Uma transação tem uma fronteira",
+        "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
+  },
+  {
+    "id": "web-integracao",
+    "title": "Ensaie a estreia de ponta a ponta",
+    "minutes": 16,
+    "phase": "Servidor e banco de dados",
+    "objective": "A placa de lotação, o servidor e a lista da portaria precisam concordar. Faça um ensaio antes de abrir a sala.",
+    "sections": [
+      {
+        "title": "A evidência atravessa o sistema",
+        "text": "Um teste de integração acompanha o mesmo pedido em mais de uma parte do sistema. Prepare um estado conhecido, faça o pedido e consulte novamente pela rota usada pela portaria.",
+        "example": "Antes  duas vagas\nPedido  dois lugares\nDepois  zero vagas e uma reserva de dois",
+        "exampleFormat": "code"
+      },
+      {
+        "title": "O que pode enganar",
+        "text": "Uma resposta de sucesso isolada pode esconder uma tela desatualizada. O segundo pedido precisa encontrar a sala cheia e preservar o primeiro recibo."
+      },
+      {
+        "title": "Em outro projeto",
+        "text": "Use o kit da bilheteria. Rode node bilheteria.mjs --teste. Depois mude a capacidade em uma cópia, faça uma previsão e atualize as expectativas do teste para o novo contrato."
+      }
+    ],
+    "practice": {
+      "prompt": "Use o kit da bilheteria. Rode node bilheteria.mjs --teste. Depois mude a capacidade em uma cópia, faça uma previsão e atualize as expectativas do teste para o novo contrato.",
+      "template": "O que observei antes\n\nO que alterei\n\nComo conferi o resultado\n\nO que ainda preciso testar"
+    },
+    "trackId": "web",
+    "takeaway": "Um teste de integração acompanha o mesmo pedido em mais de uma parte do sistema.",
+    "sources": [
+      {
+        "label": "A evidência atravessa o sistema",
+        "url": "https://nodejs.org/api/test.html",
+        "note": ""
+      }
+    ],
+    "formato": "praca"
   }
 ]

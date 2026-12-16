@@ -1,72 +1,3 @@
-import { desenhar } from '../curso/praca/arte';
-import { praca } from './cinema-cena';
-let encerrarCapa: (() => void) | undefined;
-function capa(lista: HTMLElement) {
-  const canvas = lista.querySelector<HTMLCanvasElement>('[data-cinema-capa]');
-  if (!canvas) return;
-  const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
-  let timer = 0,
-    tempo = 0;
-  const render = () => {
-    const id = canvas.dataset.cena;
-    const lugar =
-      id === 'web-terminal'
-        ? 'biblioteca'
-        : id === 'web-destino'
-          ? 'rua'
-          : id === 'web-numeros'
-            ? 'cabine'
-            : id === 'web-agenda'
-              ? 'sala'
-              : null;
-    const w = lugar ? 288 : 360;
-    if (canvas.width !== w) {
-      canvas.width = w;
-      canvas.height = lugar ? 126 : 144;
-    }
-    if (lugar)
-      desenhar(
-        canvas,
-        {
-          lugar,
-          luz: true,
-          faixa: lugar === 'sala' ? '1 LIVRE' : lugar === 'cabine' ? 'BILHETERIA' : 'O avião de papel',
-          alvo: 144,
-          lugares: 11,
-        },
-        tempo,
-        144,
-        false,
-      );
-    else praca(canvas, tempo, true);
-    tempo += 0.1;
-  };
-  canvas.addEventListener('mudarCena', render);
-  const controle = lista.querySelector<HTMLButtonElement>('[data-pausa-capa]')!;
-  let visivel = false,
-    pausada = reduzido.matches;
-  function atualizar() {
-    clearInterval(timer);
-    controle.textContent = pausada ? 'Animar cena' : 'Pausar cena';
-    if (visivel && !pausada) timer = window.setInterval(render, 100);
-  }
-  controle.onclick = () => {
-    pausada = !pausada;
-    atualizar();
-  };
-  const observar = new IntersectionObserver(([entrada]) => {
-    visivel = entrada.isIntersecting;
-    atualizar();
-  });
-  render();
-  observar.observe(canvas);
-  encerrarCapa = () => {
-    observar.disconnect();
-    canvas.removeEventListener('mudarCena', render);
-    clearInterval(timer);
-  };
-}
-document.addEventListener('astro:before-swap', () => encerrarCapa?.());
 import { comContas, buscarProgresso, lerProgressoLocal } from './curso-conta';
 
 function load<T>(k: string, f: T): T {
@@ -87,7 +18,6 @@ function montar() {
   const lista = document.querySelector<HTMLElement>('[data-lista-curso]');
   if (lista && !lista.dataset.ready) {
     lista.dataset.ready = '1';
-    capa(lista);
     const abrirTrilha = () => {
       for (const grupo of lista.querySelectorAll<HTMLDetailsElement>('[data-grupo-aulas]'))
         if ('#' + grupo.id === location.hash) grupo.open = true;
@@ -121,7 +51,6 @@ function montar() {
     const seletor = lista.querySelector<HTMLElement>('[data-web-seletor]')!;
     const publicar = lista.querySelector<HTMLAnchorElement>('[data-web-depois]')!;
     const saldo = lista.querySelector<HTMLElement>('[data-web-saldo]')!;
-    const cena = lista.querySelector<HTMLCanvasElement>('[data-cinema-capa]')!;
     function selecionar() {
       seletor.hidden = !!filtro.value.trim();
       if (seletor.hidden) return;
@@ -129,8 +58,6 @@ function montar() {
         m.hidden = escolha.value !== 'todos' && m.dataset.moduloAulas !== escolha.value;
       anterior.disabled = escolha.selectedIndex === 0;
       proximo.disabled = escolha.selectedIndex >= modulos.length - 1;
-      cena.dataset.cena = escolha.value;
-      cena.dispatchEvent(new Event('mudarCena'));
     }
     escolha.onchange = selecionar;
     anterior.onclick = () => {
@@ -142,6 +69,18 @@ function montar() {
       selecionar();
     };
     const paint = (completed: string[], account: boolean) => {
+      for (const grupo of lista.querySelectorAll('[data-grupo-aulas]')) {
+        const botao = document.querySelector<HTMLAnchorElement>('[data-iniciar="' + grupo.id.slice(7) + '"]');
+        if (!botao) continue;
+        const itens = [...grupo.querySelectorAll<HTMLElement>('[data-aula-id]')];
+        const restantes = itens.filter((el) => !completed.includes(el.dataset.aulaId!));
+        botao.href = (restantes[0] || itens[0]).querySelector('a')!.href;
+        botao.textContent = !restantes.length
+          ? 'Rever a trilha'
+          : restantes.length === itens.length
+            ? 'Começar a trilha'
+            : 'Continuar a trilha';
+      }
       const total = links.filter((link) => completed.includes(link.dataset.aulaId!)).length;
       const continuar = lista.querySelector<HTMLAnchorElement>('[data-web-retomar]');
       const web = links.filter((el) => el.dataset.aulaId?.startsWith('web-'));

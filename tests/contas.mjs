@@ -62,14 +62,11 @@ try {
   await esperarSaldo(p, 20);
   await p.waitForSelector('[data-conta-importar]', { state: 'hidden' });
   assert.equal(await p.innerText('[data-conta-aulas]'), '3');
-  assert.equal(await p.innerText('[data-conta-trilha-texto]'), '2 de 53 aulas concluídas');
+  assert.equal(await p.innerText('[data-conta-trilha-texto]'), '2 de 77 aulas concluídas');
   const api = '/api/curso/v1';
   const carteira = await (await p.request.get(api + '/feira')).json();
   assert.equal(carteira.bonus, true);
   await p.goto('/curso/aulas/tube-prova/');
-  const salvo = p.waitForResponse(
-    (r) => r.url().endsWith('/progress/tube-prova') && r.request().method() === 'PUT',
-  );
   for (const a of [
     'abrir-pauta',
     'pauta-professora',
@@ -91,6 +88,9 @@ try {
   ]) {
     await p.tap('[data-prova-acao="' + a + '"]');
   }
+  const salvo = p.waitForResponse(
+    (r) => r.url().endsWith('/progress/tube-prova') && r.request().method() === 'PUT',
+  );
   await p.tap('[data-prova-concluir]');
   assert.equal((await (await salvo).json()).coins, 30);
   await p.goto('/curso/conta/');

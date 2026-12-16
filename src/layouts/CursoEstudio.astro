@@ -6,10 +6,11 @@ import '@fontsource-variable/source-serif-4';
 
 interface Props {
   biblioteca?: boolean;
+  catalogo?: boolean;
   titulo: string;
   descricao: string;
 }
-const { titulo, descricao, biblioteca } = Astro.props;
+const { titulo, descricao, biblioteca, catalogo } = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -22,13 +23,17 @@ const { titulo, descricao, biblioteca } = Astro.props;
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <title>{titulo} · Curso do iandrade</title>
   </head>
-  <body class:list={['aula-estudio', { biblioteca }]}>
+  <body class:list={['aula-estudio', { biblioteca, catalogo }]}>
     <a class="estudio-pular" href="#main">Pular para a aula</a>
     <header class="estudio-topo">
       <nav aria-label="Curso do iandrade">
         <Marca href="/curso/" rotulo="Curso do iandrade" aberta estudio />
+        {catalogo ? <><span class="nome-curso">Curso aberto</span>
+        <a class="navegar" href="#aulas">Aulas</a>
+        <a class="navegar" href="#jogos">Laboratórios</a>
+        <a class="minha-conta" href={import.meta.env.PUBLIC_CURSO_CONTAS === '1' ? '/curso/conta/' : '#aulas'}>{import.meta.env.PUBLIC_CURSO_CONTAS === '1' ? 'Minha conta' : 'Meu progresso'}</a></> : <>
         <a class="estudio-trilhas" href="/curso/#aulas">Todas as trilhas</a>
-        <a class="contribuir" href={`https://github.com/iandrade-dev/curso-aberto/issues/new?title=${encodeURIComponent('Sugestão · '+titulo)}&body=${encodeURIComponent(Astro.url.pathname+'\n\nO que eu tentei\n\nO que ajudaria\n')}`}>Sugerir melhoria</a>
+        <a class="contribuir" href={`https://github.com/iandrade-dev/curso-aberto/issues/new?title=${encodeURIComponent('Sugestão · '+titulo)}&body=${encodeURIComponent(Astro.url.pathname+'\n\nO que eu tentei\n\nO que ajudaria\n')}`}>Sugerir melhoria</a></>}
       </nav>
     </header>
     <main id="main"><slot /></main>
@@ -40,25 +45,18 @@ const { titulo, descricao, biblioteca } = Astro.props;
   @media(max-width:540px){.aula-estudio .estudio-topo nav{gap:.65rem}.aula-estudio .estudio-topo .estudio-trilhas{font-size:.84rem;padding-left:0}.estudio-trilhas::before{display:none}.contribuir{font-size:.82rem;text-align:right}}
 
   body.aula-estudio {
-    --bg: #121420;
-    --bg-2: #1c1d2b;
-    --linha: #3e4151;
-    --texto: #f6efdf;
-    --suave: #c3bcc0;
-    --destaque: #ffc471;
-    --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
     --sans: 'Figtree Variable', system-ui, sans-serif;
     min-width: 0;
     min-height: 100svh;
     margin: 0;
     color-scheme: dark;
     color: var(--texto);
-    background: radial-gradient(ellipse at 50% 22%, #272536, var(--bg) 70%);
+    background: var(--bg);
     font: 16px/1.48 var(--sans);
   }
   .aula-estudio *, .aula-estudio *::before, .aula-estudio *::after { box-sizing: border-box; }
   .aula-estudio a { color: inherit; }
-  .estudio-topo { border-bottom: 1px solid #333545; background: #151621; }
+  .estudio-topo { border-bottom: 1px solid var(--linha); background: var(--bg); }
   .estudio-topo nav {
     width: min(calc(100% - 32px), 936px);
     min-height: 61px;

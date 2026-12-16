@@ -1,5 +1,38 @@
 // O segundo pedido e o desfecho pertencem à mesma história.
 export const historia: Record<string, [string, string]> = {
+  'ia-reversao': [
+    'Recuperar a filial',
+    'A equipe confirmou as duas operações e separou a falha para análise.',
+  ],
+  'ia-casos': ['Testar outra lotação', 'Nina guardou o caso da última vaga como teste de regressão.'],
+  'ia-diff': ['Conferir a sala', 'O caminho de reserva foi preservado nas duas mudanças.'],
+  'ia-contexto': ['Revisar o filtro', 'Nina conseguiu repetir o defeito com uma sessão inventada.'],
+  'imperio-formato': ['Inverter o movimento', 'A mão e o copo aparecem nos dois extremos do movimento.'],
+  'imperio-sincronia': [
+    'Alinhar a segunda câmera',
+    'Os dois ângulos agora têm uma referência de tempo em comum.',
+  ],
+  'imperio-luz': ['Trocar de bancada', 'A equipe marcou a posição da luz para repetir o plano amanhã.'],
+  'imperio-decupagem': [
+    'Montar o teste do papel',
+    'A gota conecta os dois planos. Agora dá para acompanhar a transformação.',
+  ],
+  'tube-retencao': [
+    'Examinar a segunda edição',
+    'Iara separou o trecho para testar outra abertura com o mesmo público.',
+  ],
+  'tube-mixagem': [
+    'Ajustar a segunda locução',
+    'Bento marcou o começo e o fim da fala para automatizar o volume.',
+  ],
+  'tube-miniatura': [
+    'Abrir a busca',
+    'A muda ficou reconhecível nas duas prévias. Iara pode publicar a capa.',
+  ],
+  'tube-referencia': [
+    'Comparar a nova safra',
+    'A pauta do forno ganhou uma chance de teste pela primeira semana de exibição.',
+  ],
   'tube-nicho': [
     'Ver as placas da horta',
     'Iara fotografou as placas depois da chuva. A tinta escorrida virou a pergunta do próximo episódio de Bento.',

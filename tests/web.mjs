@@ -11,23 +11,8 @@ try {
   page.on('pageerror', (e) => erros.push(e.message));
   page.setDefaultTimeout(3500);
   const planos = {
-    repositorio: ['conferir', 'seguir', 'seguir', 'seguir', '@19', 'seguir', 'seguir', 'seguir', 'seguir'],
-    github: [
-      'copia0',
-      'copia1',
-      'seguir',
-      'depois',
-      'seguir',
-      'seguir',
-      'carta',
-      'seguir',
-      'privado',
-      'seguir',
-      'seguir',
-      'seguir',
-      'abrir',
-      'seguir',
-    ],
+    repositorio: ['conferir', '@19', 'seguir', 'recarregar', 'publicar', 'recarregar', 'seguir'],
+    github: ['copia0', 'copia1', 'seguir', 'depois', 'seguir', 'privado', 'seguir', 'abrir', 'seguir'],
     versoes: ['*editor', '*git', '*editor', 'resultado', 'concluir'],
     cartaz: [
       '*html=O avião de papel',
@@ -98,6 +83,7 @@ try {
         else await item.tap();
       } else if (a.startsWith('@')) await page.locator('[data-hora-edit],[data-titulo]').fill(a.slice(1));
       else if (a === 'privado') {
+        await page.fill('[data-repo]', 'cinema-na-praca');
         await page.selectOption('[data-priv]', 'Private');
         await page.check('[data-readme]');
       } else await page.locator('[data-biblioteca] [data-acao="' + a + '"]').tap();

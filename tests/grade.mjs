@@ -48,12 +48,12 @@ try {
   await p.tap('[data-web-proximo]');
   assert.equal(await seletor.inputValue(), 'web-cartaz');
   await seletor.selectOption('todos');
-  assert.equal(await web.locator('[data-aula-id]:visible').count(), 25);
+  assert.equal(await web.locator('[data-aula-id]:visible').count(), 37);
   await p.locator('.trilhas-busca summary').click();
   await p.fill('[data-busca-aulas]', 'flexbox');
   assert.equal(await web.locator('[data-aula-id]:visible').count(), 1);
   await p.fill('[data-busca-aulas]', '');
-  assert.equal(await web.locator('[data-aula-id]:visible').count(), 25);
+  assert.equal(await web.locator('[data-aula-id]:visible').count(), 37);
   assert.deepEqual(erros, []);
   console.log('Grade, busca e retomada das nove aulas anteriores conferidas');
 } finally {

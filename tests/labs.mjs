@@ -2,6 +2,39 @@ import assert from 'node:assert/strict';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const roteiros = {
+  'ia-reversao': [
+    [2, 1],
+    [1, 1],
+  ],
+  'ia-casos': [
+    [4, 1],
+    [7, 1],
+  ],
+  'ia-diff': [[1], [null, 1]],
+  'ia-contexto': [
+    [1, 1, 1],
+    [null, 1, 1, 1],
+  ],
+  'imperio-formato': [
+    [30, 90],
+    [95, 35],
+  ],
+  'imperio-sincronia': [[4], [-4]],
+  'imperio-luz': [[6], [-6]],
+  'imperio-decupagem': [
+    [1, 2, 3],
+    [2, 3, 1],
+  ],
+  'tube-retencao': [
+    [1, 33],
+    [2, 34],
+  ],
+  'tube-mixagem': [[-18], [-24]],
+  'tube-miniatura': [[48], [64]],
+  'tube-referencia': [
+    [1, 30],
+    [1, 24],
+  ],
   'tube-nicho': [
     [10, 1, 1],
     [15, 1, 2],
@@ -99,7 +132,7 @@ try {
       'rgb(10, 24, 48)',
     );
     for (const [rodada, valores] of planos.entries()) {
-      if (id === 'tube-voz') {
+      if (id === 'tube-voz' || id === 'tube-mixagem') {
         await lab.getByText('Ouvir a montagem', { exact: false }).tap();
         await lab.getByText('Parar áudio').waitFor();
       }
@@ -132,6 +165,11 @@ try {
         }
       }
       assert.ok(await ok.isVisible(), await lab.locator('.pista').innerText());
+      const comparar = lab.locator('[data-comparar]');
+      await comparar.tap();
+      assert.ok(await ok.isHidden());
+      await comparar.tap();
+      assert.ok(await ok.isVisible());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await ok.press('Enter');
       if (!rodada) await page.setViewportSize({ width: 1280, height: 850 });

@@ -128,8 +128,8 @@ export function montarProjeto(root: HTMLElement, aula: Guia, usuario: string, sa
    <p>Marque a aula quando conseguir repetir esse resultado. Você pode voltar depois sem perder este passo.</p>
    <div class="web-botoes">${anterior}${botao('concluir', 'Consegui · Concluir aula')}</div>`;
     const guia =
-      fim && !final
-        ? '<details class="passos-reais" open><summary>Faça no computador · instruções e arquivos</summary>' +
+      !final
+        ? '<details class="passos-reais"' + (fim ? ' open' : '') + '><summary>Faça no computador · instruções e arquivos</summary>' +
           sections
             .map(
               (s, j) =>

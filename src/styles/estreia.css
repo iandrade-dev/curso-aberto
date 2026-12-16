@@ -134,3 +134,6 @@
     font-size: 13px;
   }
 }
+.guia-real { margin:1rem 0;line-height:1.6 }
+.guia-real summary { cursor:pointer;color:var(--ceu);font-weight:700;padding:.6rem 0 }
+.estreia [data-repo] {min-width:0;width:100%;max-width:16rem;font:inherit;color:var(--texto);background:var(--bg);border:1px solid var(--ceu);border-radius:.4rem;padding:.55rem}
