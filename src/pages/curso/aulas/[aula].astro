@@ -36,7 +36,7 @@ const anterior = grupo[indice - 1];
 const proxima = grupo[indice + 1];
 const linkTrilha = '/curso/#trilha-' + aula.trackId;
 ---
-<CursoEstudio biblioteca titulo={aula.id === 'ia-missao' ? 'A escala da feira' : aula.title} descricao={'Aula do Curso do iandrade na trilha ' + trilha.title + '.'}>
+<CursoEstudio biblioteca titulo={aula.title} descricao={'Aula do Curso do iandrade na trilha ' + trilha.title + '.'}>
   {aula.id === 'ia-missao' ? (
     <FeiraIa>
       <ConcluirFeira slot="resultado" proxima={proxima} />

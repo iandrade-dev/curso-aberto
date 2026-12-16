@@ -8,7 +8,7 @@ const aula = aulas.find(item => item.id === 'ia-missao')!;
   <header class="feira-topo">
     <div>
       <p class="feira-trilha"><a href="/curso/#trilha-ia">Código com IA</a><span aria-hidden="true">/</span>Aula 01</p>
-      <h1 id="feira-titulo">A escala da feira</h1>
+      <h1 id="feira-titulo">{aula.title}</h1>
     </div>
     <div class="feira-carteira" aria-label="Vidas e moedas" data-carteira hidden>
       <span><i class="feira-coracao" aria-hidden="true"></i><b data-vidas></b> vidas</span>
