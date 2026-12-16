@@ -22,6 +22,12 @@ const aulasIniciais = aulas.map(({ id, title, trackId }) => ({ id, title, trackI
 
     <form class="conta-card conta-form" data-conta-form method="post" hidden>
       <h2 data-form-titulo>Entrar</h2>
+      <div data-google-entrar hidden>
+        <div data-google-botao></div>
+        <p role="status"></p>
+        <p class="conta-ajuda">Primeiro acesso com Google? Uma conta será criada. Se já usa senha, entre abaixo e vincule o Google para manter seu progresso.</p>
+        <p class="separar">ou use sua senha</p>
+      </div>
       <label>Nome de usuário
         <input name="username" autocomplete="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_\-]{3,30}" spellcheck="false" autocapitalize="none" />
       </label>
@@ -33,10 +39,19 @@ const aulasIniciais = aulas.map(({ id, title, trackId }) => ({ id, title, trackI
         <button class="conta-primario" type="submit" data-conta-enviar>Entrar</button>
         <button class="conta-secundario" type="button" data-trocar-form>Criar uma conta</button>
       </div>
+      <a class="conta-ajuda" href="/curso/privacidade/">Política de Privacidade</a>
     </form>
 
     <div class="conta-card" data-conta-sessao hidden>
       <h2 data-conta-usuario tabindex="-1"></h2>
+      <p data-google-ativo hidden>Conta Google vinculada.</p>
+      <details data-google-vincular hidden>
+        <summary>Vincular minha conta Google</summary>
+        <p>Confirme a senha do curso e escolha a conta Google que você quer usar para entrar. Seu progresso e sua senha serão mantidos.</p>
+        <label>Senha atual do curso <input type="password" maxlength="128" autocomplete="current-password" /></label>
+        <div data-google-botao></div>
+        <p role="status"></p>
+      </details>
       <section class="conta-trilha" data-conta-trilha hidden aria-labelledby="conta-trilha-titulo">
         <div class="conta-trilha-cabecalho">
           <div><h3 id="conta-trilha-titulo">Progresso no curso</h3><p data-conta-trilha-texto>–</p></div>
@@ -66,6 +81,7 @@ const aulasIniciais = aulas.map(({ id, title, trackId }) => ({ id, title, trackI
 
   import { importarEconomiaFeira } from '../../../scripts/feira-economia';
 
+  import { montarGoogle } from '../../../scripts/curso-google';
   const sessoes = new WeakMap<HTMLElement, () => Promise<void>>();
 
   function montarConta() {
@@ -106,7 +122,7 @@ const aulasIniciais = aulas.map(({ id, title, trackId }) => ({ id, title, trackI
     const returnLesson = catalogLessons.find(({ id }) => id === requestedLessonId);
     const guardarFeira = accountUrl.searchParams.get('guardar') === 'ia-missao' && !!returnLesson;
     const anonymousIntro = guardarFeira
-      ? 'Guarde sua primeira aula e siga para a próxima. A conta é grátis e usa apenas nome de usuário e senha.'
+      ? 'Guarde sua primeira aula e siga para a próxima. A conta é grátis.'
       : returnLesson
       ? 'Entre ou crie uma conta gratuita para continuar a aula: ' + returnLesson.title + '.'
       : 'Entre ou crie uma conta gratuita para acompanhar sua trilha e guardar suas conclusões.';
@@ -115,6 +131,12 @@ const aulasIniciais = aulas.map(({ id, title, trackId }) => ({ id, title, trackI
     let pending: string[] = [];
     let checking = false;
     let authAction: 'register' | 'login' | null = null;
+
+    const mostrarGoogle = montarGoogle(root, async (criada, vinculo) => {
+      form.reset();
+      if (!vinculo) authAction = criada ? 'register' : 'login';
+      await loadSession(true);
+    });
 
     function message(text: string, state = 'ready', retry = false) {
       status.textContent = text;
@@ -175,6 +197,7 @@ const aulasIniciais = aulas.map(({ id, title, trackId }) => ({ id, title, trackI
 
     function showSignedOut(text: string, state = 'ready') {
       currentAccount = null;
+      void mostrarGoogle(null);
       intro.textContent = anonymousIntro;
       username.textContent = '';
       admin.hidden = true;
@@ -185,6 +208,7 @@ const aulasIniciais = aulas.map(({ id, title, trackId }) => ({ id, title, trackI
 
     async function showAccount(account: ContaCurso, confirmation = '') {
       currentAccount = account;
+      void mostrarGoogle(account.username);
       intro.textContent = 'Acompanhe seu saldo e continue de onde parou.';
       form.hidden = true;
       accountPanel.hidden = false;

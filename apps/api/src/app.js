@@ -1,3 +1,4 @@
+import { googleRoutes } from './google.js';
 import Fastify, { LogController } from 'fastify';
 import cookie from '@fastify/cookie';
 import {
@@ -55,7 +56,7 @@ function errorReply(reply, status, error) {
   return reply.code(status).send({ error });
 }
 
-export async function buildApp({ origin, extraOrigins = [], previousLessons = new Map(), secureCookie, trustProxy = false, lessonIds, releasedLessons = new Map(), store, logger = false }) {
+export async function buildApp({ googleClientId, googleKeys, origin, extraOrigins = [], previousLessons = new Map(), secureCookie, trustProxy = false, lessonIds, releasedLessons = new Map(), store, logger = false }) {
   const origins = new Set([origin, ...extraOrigins]);
   const app = Fastify({
     logger,
@@ -83,7 +84,7 @@ export async function buildApp({ origin, extraOrigins = [], previousLessons = ne
   function authenticateRate(request, reply, operation, username) {
     const ipLimit = operation === 'register' ? 12 : 48;
     const limited = checkRate(`${operation}:ip:${request.ip}`, ipLimit)
-      || checkRate(`${operation}:username:${request.ip}:${username}`, 8);
+      || (username && checkRate(`${operation}:username:${request.ip}:${username}`, 8));
     if (limited) {
       reply.header('Retry-After', limited);
       errorReply(reply, 429, 'try_later');
@@ -118,6 +119,9 @@ export async function buildApp({ origin, extraOrigins = [], previousLessons = ne
     request.log.error({ code: error.code, route: request.routeOptions.url }, 'course request failed');
     return errorReply(reply, 500, 'server_error');
   });
+
+  googleRoutes(app, {prefix, clientId: googleClientId, keys: googleKeys, store, accountFromSession,
+    authenticateRate, setSession, sessionExpiry, cookieOptions, errorReply});
 
   app.get(`${prefix}/health`, async (_request, reply) => {
     try {

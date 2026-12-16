@@ -23,6 +23,7 @@ services:
       HOST: 0.0.0.0
       PORT: "4311"
       COURSE_ORIGIN: ${COURSE_ORIGIN:?Configure a origem HTTPS do curso}
+      COURSE_GOOGLE_CLIENT_ID: ${COURSE_GOOGLE_CLIENT_ID:-}
       COURSE_EXTRA_ORIGINS: ${COURSE_EXTRA_ORIGINS:-}
       COURSE_TRUST_PROXY: ${COURSE_TRUST_PROXY:-}
       DATABASE_URL: postgres://curso:${COURSE_DB_PASSWORD}@postgres:5432/curso

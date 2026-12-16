@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import pg from 'pg';
 
 const migrationFile = new URL('../migrations/0001-initial.sql', import.meta.url);
@@ -57,6 +57,7 @@ export async function migrate(pool) {
     await client.query('BEGIN');
     await client.query("SELECT pg_advisory_xact_lock(hashtext('iandrade:course:migrate'))");
     await client.query(sql);
+    await client.query(await readFile(new URL('../migrations/0002-google.sql', import.meta.url), 'utf8'));
     await client.query('COMMIT');
   } catch (error) {
     await client.query('ROLLBACK');
@@ -87,6 +88,42 @@ export function courseStore(pool) {
         [randomUUID(), username, passwordHash, tokenHash, expiresAt],
       );
       return rows[0] ?? null;
+    },
+
+    async hasGoogle(accountId) {
+      const result = await pool.query('SELECT 1 FROM course.google_accounts WHERE account_id=$1', [accountId]);
+      return result.rowCount > 0;
+    },
+
+    async googleSession(subject, nonce, linkId, tokenHash, expiresAt) {
+      const db = await pool.connect();
+      try {
+        await db.query('BEGIN');
+        await db.query("SELECT pg_advisory_xact_lock(hashtext('course.google'), hashtext($1))", [subject]);
+        const used = await db.query(
+          "INSERT INTO course.google_nonces VALUES ($1,now()+interval '15 minutes') ON CONFLICT DO NOTHING", [nonce]);
+        const { rows: [identity] } = await db.query(
+          'SELECT account_id FROM course.google_accounts WHERE subject=$1', [subject]);
+        if (!used.rowCount || (linkId && identity)) {
+          await db.query('ROLLBACK');
+          return null;
+        }
+        const created = !identity && !linkId;
+        const id = identity?.account_id ?? linkId ?? randomUUID();
+        if (created) {
+          // No usable password. Keep the existing non-null password column and scrypt record size.
+          await db.query('INSERT INTO course.accounts (id,username,password_hash) VALUES ($1,$2,$3)',
+            [id, 'aluno_' + randomBytes(8).toString('hex'), randomBytes(80)]);
+        }
+        if (!identity) await db.query('INSERT INTO course.google_accounts(subject,account_id) VALUES ($1,$2)', [subject,id]);
+        await db.query('INSERT INTO course.sessions(account_id,token_hash,expires_at) VALUES ($1,$2,$3)',[id,tokenHash,expiresAt]);
+        await db.query('COMMIT');
+        return {created};
+      } catch(error) {
+        await db.query('ROLLBACK');
+        if (error.code === '23505') return null;
+        throw error;
+      } finally { db.release(); }
     },
 
     async findCredentials(username) {
@@ -121,6 +158,7 @@ export function courseStore(pool) {
 
     async purgeExpiredSessions() {
       await pool.query('DELETE FROM course.sessions WHERE expires_at <= now()');
+      await pool.query('DELETE FROM course.google_nonces WHERE expires_at <= now()');
     },
 
     async progress(accountId) {

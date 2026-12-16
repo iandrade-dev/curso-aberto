@@ -2,7 +2,7 @@
 
 [Experimentar sem cadastro](https://iandrade-curso-aberto.vercel.app/curso/aulas/ia-missao/) · [Sugerir uma melhoria](https://github.com/iandrade-dev/curso-aberto/issues/new) · [Contribuir](#como-contribuir)
 
-77 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. No site oficial, as três primeiras aulas de cada trilha, a feira e os pilotos são livres. O progresso de visitante fica no navegador. Para continuar, [entre na conta gratuita](https://iandrade-curso-aberto.vercel.app/curso/conta/) com o mesmo usuário e senha do curso original. Você pode importar conclusões deste navegador e retomar em outro dispositivo.
+77 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. No site oficial, as três primeiras aulas de cada trilha, a feira e os pilotos são livres. O progresso de visitante fica no navegador. Para continuar, [entre na conta gratuita](https://iandrade-curso-aberto.vercel.app/curso/conta/) com Google ou com o mesmo usuário e senha do curso original. Quem já tem uma conta pode entrar por senha e escolher **Vincular minha conta Google** para preservar o progresso. Você pode importar conclusões deste navegador e retomar em outro dispositivo.
 
 Ao clonar, todas as aulas funcionam com progresso local. Para hospedar sua própria plataforma com contas, siga o [guia de instalação da API e do banco](infra/curso/README.md).
 

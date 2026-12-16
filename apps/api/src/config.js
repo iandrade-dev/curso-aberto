@@ -48,6 +48,7 @@ export async function readConfig(env = process.env) {
   }
   lessonIds.add('piloto-retencao');
   return {
+    googleClientId: env.COURSE_GOOGLE_CLIENT_ID?.trim() || undefined,
     databaseUrl: databaseUrl(env),
     host: env.HOST || '127.0.0.1',
     port,

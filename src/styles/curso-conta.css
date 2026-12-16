@@ -50,3 +50,10 @@
   .conta-continuar { width: 100%; }
   .conta-acoes > * { flex: 1 1 100%; }
 }
+[data-google-entrar], [data-google-botao], .conta-form { min-width:0; }
+[data-google-botao] { margin:.7rem 0; }
+[data-google-vincular] { margin:0 0 1.3rem; max-width:31rem }
+[data-google-vincular] summary {cursor:pointer;color:var(--ceu);font-weight:650}
+[data-google-vincular] input { display:block; box-sizing:border-box; width:100%; padding:.65rem; border:1px solid var(--linha); background:var(--bg); color:var(--texto); font:inherit }
+[data-google-entrar] .separar {display:flex;align-items:center;gap:.75rem;color:var(--suave);margin:.9rem 0 0;font-size:.9rem}
+.separar::before,.separar::after {content:"";height:1px;background:var(--linha);flex:1}
