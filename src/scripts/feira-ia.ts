@@ -265,7 +265,22 @@ function iniciarFeira(raiz: HTMLElement) {
         label.append(input, document.createTextNode(texto)); grupo.append(label);
       }
       acoes.append(grupo);
-      const enviar = botao('confirmar', s.treino ? 'Conferir no treino' : 'Confirmar resposta', confirmar, 'principal');
+      const registro = document.createElement('label');
+      registro.textContent = 'Qual número de mesa apareceu no teste?';
+      const mesa = document.createElement('input');
+      mesa.name = 'mesa';
+      mesa.inputMode = 'numeric';
+      mesa.maxLength = 2;
+      registro.append(mesa);
+      acoes.append(registro);
+      const enviar = botao('confirmar', s.treino ? 'Conferir no treino' : 'Confirmar resposta', () => {
+        if (mesa.value.trim() !== '2') {
+          retorno.textContent = 'Reabra a versão que mostrou o local e leia o número da mesa. Esse resultado é a evidência do teste.';
+          mesa.focus();
+          return;
+        }
+        confirmar();
+      }, 'principal');
       enviar.disabled = !s.escolha || s.ultimaFalha === s.escolha;
     }
     if (s.treino) botao('valendo','Voltar ao desafio que vale progresso', () => iniciarDesafio(false), 'secundaria');

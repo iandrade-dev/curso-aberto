@@ -66,7 +66,7 @@ try {
   const api = '/api/curso/v1';
   const carteira = await (await p.request.get(api + '/feira')).json();
   assert.equal(carteira.bonus, true);
-  await p.goto('/curso/aulas/tube-prova/');
+  await p.goto('/curso/aulas/tube-prova/?modo=oficina');
   for (const a of [
     'abrir-pauta',
     'pauta-professora',
@@ -114,7 +114,7 @@ try {
     await outra.goto('/curso/aulas/' + id + '/');
     await outra
       .locator(
-        '[data-feira],[data-lab]:visible,[data-biblioteca]:visible,[data-prova-jogo]:visible,[data-relatorio-cliques]:visible,[data-entrega]:visible',
+        '[data-roteiro]:visible,[data-feira],[data-lab]:visible,[data-biblioteca]:visible,[data-prova-jogo]:visible,[data-relatorio-cliques]:visible,[data-entrega]:visible',
       )
       .first()
       .waitFor();

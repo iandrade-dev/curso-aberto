@@ -124,7 +124,7 @@ try {
     if (process.argv[2] && !id.startsWith(process.argv[2])) continue;
     console.log(id);
     await page.setViewportSize({ width: 320, height: 820 });
-    await page.goto('/curso/aulas/' + id + '/');
+    await page.goto('/curso/aulas/' + id + '/?modo=oficina');
     const lab = page.locator('[data-lab]');
     await lab.locator('section').waitFor();
     assert.equal(

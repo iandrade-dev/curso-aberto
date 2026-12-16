@@ -55,7 +55,7 @@ try {
   };
   for (const [id, plano] of Object.entries(planos)) {
     console.log(id);
-    await page.goto('/curso/aulas/web-' + id + '/');
+    await page.goto('/curso/aulas/web-' + id + '/?modo=oficina');
     await page.locator('[data-biblioteca]:visible').waitFor();
     if (process.env.CAPTURAS)
       await page.screenshot({ path: process.env.CAPTURAS + '/web-' + id + '.png', fullPage: true });

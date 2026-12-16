@@ -202,7 +202,7 @@ try {
   for (const { id } of ids) {
     console.log(id);
     await pagina.setViewportSize({ width: +process.env.LARGURA || 320, height: 850 });
-    await pagina.goto('/curso/aulas/' + id + '/');
+    await pagina.goto('/curso/aulas/' + id + '/?modo=oficina');
     await q('h2').waitFor();
     const largura = () => pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     assert.ok(await largura());

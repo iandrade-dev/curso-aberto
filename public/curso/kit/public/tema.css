@@ -1,0 +1,23 @@
+body {
+  background: #0a1830;
+  color: #eaf1fb;
+  font: 20px/1.5 system-ui;
+  margin: 10vh auto;
+  padding: 1rem;
+  max-width: 36rem;
+}
+h1 {
+  color: #6cb8ff;
+}
+button {
+  font: inherit;
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: #6cb8ff;
+  color: #0a1830;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid #ffc675;
+  outline-offset: 4px;
+}

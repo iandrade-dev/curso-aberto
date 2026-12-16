@@ -21,7 +21,7 @@ try {
     if (r.status() >= 400) erros.push(r.url());
   });
   for (const id of ['inicio', ...aulas.map((a) => a.id), 'ponte']) {
-    const url = id === 'inicio' ? '/' : id === 'ponte' ? '/curso/ponte/' : '/curso/aulas/' + id + '/';
+    const url = id === 'inicio' ? '/' : id === 'ponte' ? '/curso/ponte/' : '/curso/aulas/' + id + '/?modo=oficina';
     try {
       await page.goto(url);
       await page
@@ -52,6 +52,7 @@ try {
           await page.tap('[data-acao="' + a + '"]');
         }
         await page.check('[name=entrega][value=b]');
+        await page.fill("[name=mesa]", "2");
         await page.tap('[data-acao=confirmar]');
         await page.waitForFunction(() =>
           JSON.parse(localStorage.getItem('chaminha-v3-done') || '[]').includes('ia-missao'),

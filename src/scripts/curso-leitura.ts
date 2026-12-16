@@ -13,7 +13,7 @@ import {
 type Leitura = Pick<
   Aula,
   'title' | 'formato' | 'id' | 'objective' | 'sections' | 'challenge' | 'practice' | 'takeaway' | 'sources'
-> & { oficina?: Oficina };
+> & { oficina?: Oficina; roteirizada?: boolean; extra?: Partial<Aula> };
 
 function elemento<K extends keyof HTMLElementTagNameMap>(tag: K, texto?: string, classe?: string) {
   const no = document.createElement(tag);
@@ -29,6 +29,8 @@ function adicionarParagrafos(pai: HTMLElement, texto: string, classe?: string) {
 }
 
 function montarLeitura(raiz: HTMLElement, id: string) {
+  const principal = raiz.querySelector<HTMLElement>('[data-roteiro]')!;
+  const extra = new URLSearchParams(location.search).get('modo') === 'oficina';
   const entrega = raiz.querySelector<HTMLElement>('[data-entrega]');
   const lab = raiz.querySelector<HTMLElement>('[data-lab]')!;
   const entrada = raiz.querySelector<HTMLElement>('[data-leitura-entrada]')!;
@@ -52,6 +54,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
   let carregando = false;
 
   function ocultarJogo() {
+    principal.hidden = true;
     lab.hidden = true;
     if (entrega) entrega.hidden = true;
     if (jogo) jogo.hidden = true;
@@ -70,7 +73,8 @@ function montarLeitura(raiz: HTMLElement, id: string) {
       const secao = elemento('section');
       secao.append(elemento('h2', title));
       adicionarParagrafos(secao, text);
-      if (ilustracao && secaoIlustrada === indice) secao.append(ilustracao.content.cloneNode(true));
+      if (!aula.roteirizada && ilustracao && secaoIlustrada === indice)
+        secao.append(ilustracao.content.cloneNode(true));
       if (example) {
         const exemplo = elemento('div', undefined, 'leitura-exemplo');
         if (exampleFormat === 'code') exemplo.append(elemento('pre', example, 'leitura-codigo'));
@@ -102,7 +106,14 @@ function montarLeitura(raiz: HTMLElement, id: string) {
     pratica.append(roteiro);
     corpo.append(pratica);
 
-    if (aula.oficina || aula.formato === 'estudio' || aula.formato === 'entrega' || biblioteca || relatorio) {
+    if (
+      aula.roteirizada ||
+      aula.oficina ||
+      aula.formato === 'estudio' ||
+      aula.formato === 'entrega' ||
+      biblioteca ||
+      relatorio
+    ) {
       const jogar = elemento('a', 'Voltar à prática', 'leitura-botao');
       jogar.href = location.pathname;
       corpo.append(jogar);
@@ -219,18 +230,30 @@ function montarLeitura(raiz: HTMLElement, id: string) {
         location.reload();
         return;
       }
-      const lesson = livre
+      const principalAula = livre
         ? (JSON.parse(livre) as Leitura)
         : import.meta.env.PUBLIC_CURSO_CONTAS === '1'
           ? (await pedirCurso<{ lesson: Leitura }>('/lessons/' + encodeURIComponent(id) + '?catalog=aberto'))
               .lesson
           : ((await import('../data/curso')).aulas.find((item) => item.id === id) as Leitura | undefined);
+      const lesson =
+        extra && principalAula?.extra ? { ...principalAula, ...principalAula.extra } : principalAula;
       if (lesson?.id !== id) throw new Error('Aula ausente');
       sessao.hidden = !comContas;
       sessao.textContent = account
         ? 'Conectado como ' + usuario + '.'
         : 'Aula livre · Seu progresso fica neste navegador.';
       conta.hidden = false;
+      if (lesson.roteirizada && !extra && !modoTexto) {
+        if (jogador !== usuario) {
+          fecharJogo?.();
+          fecharJogo = (await import('../curso/roteiros/index')).montar(principal, lesson, usuario);
+          jogador = usuario;
+        }
+        corpo.hidden = entrada.hidden = true;
+        principal.hidden = false;
+        return;
+      }
       if (entrega && !modoTexto) {
         if (!jogador) {
           const { montarEntrega } = await import('../curso/entrega');
@@ -318,7 +341,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
           ocultarJogo();
         }
       }
-      if (relatorio && modoTexto) {
+      if (relatorio && modoTexto && !lesson.roteirizada) {
         const { caderno } = await import('../curso/cliques/caderno');
         exibir({ ...lesson, ...caderno, challenge: undefined }, usuario);
       } else exibir(lesson, usuario);

@@ -1,0 +1,10 @@
+Cinema na Praça
+Abra a pasta extraída no editor. Na pasta que contém este texto, use Node.js 24 ou superior.
+node servidor.mjs
+Abra http://localhost:3000/ e use Ctrl+C para parar.
+
+node --test reserva.test.mjs
+node bilheteria.mjs --teste
+node bilheteria.mjs
+Abra http://127.0.0.1:3030/ em duas abas e tente reservar nas duas.
+São dois programas de estudo independentes. A bilheteria reinicia com uma vaga a cada execução.

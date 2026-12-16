@@ -26,17 +26,18 @@ try {
       }
       await page
         .locator(
-          '[data-terminal]:visible,[data-lab]:visible section,[data-biblioteca]:visible button,[data-prova-jogo]:visible',
+          '[data-roteiro]:visible,[data-terminal]:visible,[data-lab]:visible section,[data-biblioteca]:visible button,[data-prova-jogo]:visible',
         )
         .first()
         .waitFor();
       assert.ok(await page.locator('[data-leitura-entrar]').isHidden());
       if (id === 'web-repositorio') {
-        const click = (a) => page.tap('[data-acao="' + a + '"]');
-        await click('conferir');
-        await page.fill('[data-hora-edit]', '19');
-        for (const a of ['seguir', 'publicar', 'recarregar', 'seguir']) await click(a);
-        await page.locator('[data-bib-proxima]').waitFor();
+        for (const projeto of ['nina/cine-praca', 'bia/cine-jardim']) {
+          await page.getByRole('button', { name: 'GitHub', exact: true }).tap();
+          await page.locator('.roteiro input').fill('github.com/' + projeto);
+          await page.locator('.avancar').tap();
+        }
+        await page.locator('.fecho').waitFor();
         assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('chaminha-v3-done'))), [
           id,
         ]);

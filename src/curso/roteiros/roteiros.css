@@ -1,0 +1,294 @@
+.curso-leitura:has(.roteiro) {
+  width: min(calc(100% - 2rem), 68rem);
+  padding-top: 1.5rem;
+}
+.curso-leitura:has(.roteiro) .leitura-cabecalho h1 {
+  font: 760 clamp(1.85rem, 4vw, 3.3rem)/1.06 var(--display);
+  letter-spacing: -0.03em;
+}
+.roteiro {
+  margin: 1.4rem 0 2rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+  font-family: var(--corpo);
+  font-size: 1.07rem;
+}
+.roteiro * {
+  min-width: 0;
+}
+.roteiro p {
+  margin: 0.45rem 0;
+}
+.roteiro .abertura-caso {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  max-width: 80ch;
+}
+.roteiro .abertura-caso canvas {
+  width: 3.25rem;
+  image-rendering: pixelated;
+  flex: none;
+}
+.roteiro .abertura-caso strong,
+.roteiro a,
+.roteiro summary,
+.roteiro output {
+  color: var(--ceu);
+  font-weight: 700;
+}
+.roteiro .tarefa {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  align-items: start;
+  margin: 1.3rem 0;
+}
+.roteiro .resultado {
+  position: sticky;
+  top: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  background: var(--bg-2);
+}
+.roteiro .resultado canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.roteiro small {
+  font-size: 0.94rem;
+  display: block;
+  color: var(--suave);
+}
+.roteiro .resultado small {
+  padding: 1rem 1rem 0;
+}
+.roteiro pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 500 0.97rem/1.5 var(--mono);
+  background: #081326;
+  padding: 0.9rem;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+  color: #c4e6ff;
+}
+.roteiro .resultado pre {
+  margin: 0.8rem;
+}
+.roteiro .arte {
+  margin: 0.9rem;
+}
+.roteiro .arte svg,
+.roteiro meter {
+  width: 100%;
+  display: block;
+}
+.roteiro .arte strong {
+  font: 800 1.6rem var(--display);
+}
+.roteiro .trabalho h2 {
+  font: 720 clamp(1.28rem, 2vw, 1.65rem)/1.18 var(--display);
+  margin: 0.25rem 0 1rem;
+}
+.roteiro .controle {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+.roteiro label {
+  font-size: 1rem;
+  font-weight: 650;
+  display: block;
+}
+.roteiro input[type='text'] {
+  font: 1rem var(--mono);
+  display: block;
+  width: 100%;
+  margin-top: 0.32rem;
+  border-radius: 7px;
+  padding: 0.8rem;
+  background: #07152b;
+  color: var(--texto);
+  border: 1px solid #6284af;
+}
+.roteiro input[type='range'] {
+  display: block;
+  width: 100%;
+  height: 2.2rem;
+  accent-color: var(--ceu);
+  margin: 0;
+}
+.roteiro output {
+  float: right;
+}
+.roteiro label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.roteiro input[type='checkbox'] {
+  width: 1.3rem;
+  height: 1.3rem;
+  accent-color: var(--ceu);
+}
+.roteiro .escolhas,
+.roteiro .rodape-caso,
+.roteiro .apoio,
+.roteiro .fecho {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.roteiro button {
+  font: 650 1rem var(--corpo);
+  background: var(--marinho-2);
+  border: 1px solid #43628c;
+  border-radius: 7px;
+  padding: 0.64rem 0.8rem;
+  color: var(--texto);
+  min-height: 44px;
+  cursor: pointer;
+  white-space: normal;
+}
+.roteiro button[aria-pressed='true'],
+.roteiro .avancar,
+.roteiro .fecho a:first-of-type {
+  background: var(--ceu);
+  color: var(--bg);
+  border-color: var(--ceu);
+  border-radius: 7px;
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+}
+.roteiro button:disabled {
+  opacity: 0.55;
+}
+.roteiro .feedback {
+  border-left: 3px solid var(--ceu);
+  padding: 0.28rem 0.85rem;
+  margin: 1.1rem 0;
+}
+.roteiro .resultado[data-ok='true'] small,
+.roteiro .feedback[data-ok='true'] {
+  color: #89e9c0;
+  border-color: currentColor;
+}
+.roteiro .rodape-caso button {
+  background: none;
+  border: none;
+  color: var(--suave);
+  padding: 0.5rem 0;
+  margin-right: 0.6rem;
+}
+.roteiro .guia {
+  border-top: 1px solid var(--linha);
+  padding: 0.45rem 0;
+}
+.roteiro .ajuda {
+  background: var(--bg-2);
+  padding: 0.4rem 1rem;
+  border-radius: 9px;
+  max-width: 78ch;
+}
+.roteiro .ajuda p {
+  padding-bottom: 0.35rem;
+}
+.roteiro .guia p,
+.roteiro .ajuda p {
+  white-space: pre-line;
+}
+.roteiro summary,
+.roteiro a {
+  cursor: pointer;
+  padding: 0.55rem 0;
+  min-height: 44px;
+}
+.roteiro .guia a {
+  display: block;
+}
+.roteiro .apoio {
+  justify-content: space-between;
+  border-top: 1px solid var(--linha);
+}
+.roteiro .cadeiras {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.roteiro .cadeiras i {
+  height: 24px;
+  background: #274572;
+  border-radius: 4px;
+  border-bottom: 5px solid #5274a3;
+}
+.roteiro .cadeiras .ocupada {
+  background: #ffb775;
+  border-color: #c87453;
+}
+.roteiro .linhas,
+.roteiro .leitor {
+  display: flex;
+  overflow: hidden;
+  border: 1px dashed var(--suave);
+}
+.roteiro .linhas b,
+.roteiro .leitor b {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 0.4rem 0;
+  color: var(--bg);
+  background: var(--ceu);
+}
+.roteiro :focus-visible {
+  outline: 3px solid #ffcf86;
+  outline-offset: 3px;
+}
+@media (max-width: 730px) {
+  .roteiro .tarefa {
+    grid-template-columns: 1fr;
+  }
+  .roteiro .resultado {
+    position: static;
+  }
+  .roteiro .resultado canvas {
+    display: none;
+  }
+  .roteiro pre {
+    font-size: 0.86rem;
+  }
+  .roteiro .abertura-caso {
+    gap: 0.7rem;
+  }
+  .roteiro .abertura-caso canvas {
+    width: 2.4rem;
+  }
+  .roteiro .abertura-caso p {
+    font-size: 1rem;
+  }
+  .roteiro .resultado pre {
+    margin: 0.55rem;
+  }
+  .roteiro .trabalho h2 {
+    font-size: 1.3rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roteiro .resultado[data-ok='true'] {
+    animation: resolvido 0.4s ease-out;
+  }
+  @keyframes resolvido {
+    from {
+      transform: translateY(3px);
+    }
+    to {
+      transform: none;
+    }
+  }
+}

@@ -14,7 +14,7 @@ try {
   const ok = page.locator('[data-lab] [data-ok]');
   const input = page.locator('[data-lab] input');
   async function abrir(id) {
-    await page.goto('/curso/aulas/' + id + '/');
+    await page.goto('/curso/aulas/' + id + '/?modo=oficina');
     await alvo.waitFor();
     await alvo.scrollIntoViewIfNeeded();
     return alvo.boundingBox();
