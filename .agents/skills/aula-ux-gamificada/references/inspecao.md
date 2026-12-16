@@ -4,6 +4,8 @@ Adapte ao projeto. Capture a abertura, uma tentativa mal sucedida, a recuperaç�
 
 | Ensaio | O que observar |
 |---|---|
+| Texto sobre a arte | Leia o nome e a hora em 320 px, 390 px, desktop e zoom de 200%. Confira se o texto é nativo e permanece nítido quando a arte cresce. |
+| Ação integrada | Toque no objeto desenhado, observe a alteração dentro da cena, volte e repita com teclado. Verifique se a primeira ação ensina sem pedir preenchimento. |
 | Primeira visita sem contexto | É possível situar o problema e encontrar a primeira ação sem abrir ajuda? O que a tela permite descobrir antes de pedir uma resposta? |
 | 320 e 390 px, toque, fonte ampliada | A decisão e seu resultado continuam próximos? Verifique recorte, controles pequenos, teclado virtual, sobreposição, rolagem lateral e textos longos. |
 | Desktop, só teclado | Percorra Tab, Shift+Tab, Enter, Espaço e Escape conforme os controles. Confira foco visível, saída do diálogo e retorno ao ponto de decisão. |

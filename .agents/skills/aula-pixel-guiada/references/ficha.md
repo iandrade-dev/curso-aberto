@@ -14,6 +14,10 @@ Dado ___, o aluno consegue ___ e confere o resultado por ___.
 - Fontes públicas, dados simulados e limites da demonstração. Guarde a proveniência privada separadamente.
 - Para cada teste, registre ambiente, ação, resultado esperado e observado, evidência e lacunas. Separe previsão, teste automatizado e observação de aluno.
 
+## Revisão da primeira visita
+
+Abra a aula sem progresso salvo. Registre o objeto que a pessoa vê, o que já sabe antes do primeiro toque e o efeito desse toque. Recuse uma abertura que exija digitar, acertar ou conhecer um termo sem demonstração. Para cada ação avaliada no fim, indique a demonstração e a prática correspondentes. Confirme que é possível voltar à explicação.
+
 ## Passagem para a direção de arte
 
 Entregue o texto de abertura, o objeto manipulável, o que pode variar, o que permanece constante, o sinal de cada resultado, o erro plausível, a recuperação e o critério de conclusão. Inclua o que precisa continuar visível sem animação. Deixe enquadramento, estilo e controles para a produção.

@@ -592,3 +592,140 @@
     }
   }
 }
+
+.cabine .demonstracao,
+.cabine .mesa-pixel,
+.cabine .quadro-cartaz {
+  position: relative;
+  container-type: inline-size;
+}
+.cabine .demonstracao canvas {
+  image-rendering: pixelated;
+}
+.cabine .letreiro {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  position: absolute;
+  top: 34%;
+  left: 29%;
+  width: 42%;
+  height: 48%;
+  background: var(--bg);
+  border-top: max(2px, 0.5cqw) solid #ff987d;
+  font: 800 5cqw/1.05 var(--display);
+  color: var(--texto);
+  pointer-events: none;
+}
+.cabine .letreiro strong {
+  font: 700 clamp(0.86rem, 3.4cqw, 1.5rem)/1.12 var(--corpo);
+  color: #ffe3a2;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+.cabine .mesa-pixel .letreiro {
+  top: 19%;
+  height: 27%;
+}
+.cabine .quadro-cartaz {
+  width: 49%;
+  flex: none;
+}
+.cabine .quadro-cartaz .letreiro {
+  top: 14%;
+  height: 72%;
+  left: 15%;
+  width: 70%;
+  font-size: clamp(0.94rem, 8cqw, 1.5rem);
+}
+.cabine .quadro-cartaz .letreiro strong {
+  font-size: clamp(0.8rem, 5.8cqw, 1.12rem);
+}
+.cabine .quadro-cartaz .cartaz-pixel {
+  width: 100%;
+}
+.cabine .bancada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem clamp(0.7rem, 3vw, 1.5rem) 1.4rem;
+  background: linear-gradient(#ffce8a 0 4px, #a4515c 4px 10px, #542d49 10px, #321f40 100%);
+}
+.cabine .bancada > strong {
+  color: #ffe3a2;
+  width: 100%;
+  text-align: center;
+  font: 650 1rem var(--corpo);
+}
+.cabine .bancada button {
+  border-radius: 0;
+  padding: 0.68rem 0.8rem;
+  box-shadow: 0 4px #060e21;
+}
+.cabine .bancada button:only-of-type,
+.cabine .bancada .sugerido {
+  background: var(--ceu);
+  color: var(--bg);
+  border-color: var(--texto);
+}
+.cabine .bancada button[aria-pressed='true'] {
+  color: var(--texto);
+  background: var(--bg);
+  border-color: #72edce;
+}
+.cabine .bancada button[aria-pressed='true']::before {
+  content: '✓ ';
+  color: #72edce;
+}
+.cabine .endereco-exemplo {
+  width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.7rem 0.15rem;
+  background: #09152a;
+  font: 500 clamp(0.9rem, 3.5vw, 1.2rem) var(--mono);
+  text-align: center;
+}
+.cabine .endereco-exemplo mark {
+  color: #72edce;
+  background: none;
+  font-weight: 700;
+}
+.cabine .pc-pixel .formas .controle:last-child .escolhas {
+  grid-template-columns: 1fr;
+}
+.cabine .pc-pixel .formas .controle:last-child button::before {
+  display: none;
+}
+@media (max-width: 540px) {
+  .cabine .quadro-cartaz {
+    width: 100%;
+  }
+  .cabine .bancada button {
+    width: 100%;
+  }
+  .cabine .pc-pixel .formas .escolhas {
+    grid-template-columns: 1fr;
+  }
+  .cabine .demonstracao {
+    overflow: hidden;
+  }
+  .cabine .demonstracao canvas {
+    width: 140%;
+    max-width: none;
+    margin-left: -20%;
+  }
+  .cabine .demonstracao .letreiro {
+    width: 55%;
+    left: 22.5%;
+    font-size: 1.52rem;
+  }
+  .cabine .demonstracao .letreiro strong {
+    font-size: 1rem;
+  }
+}
+.cabine .mesa-pixel button.sugerido {
+  box-shadow: inset 0 -4px var(--ceu);
+  color: #ffe3a2;
+}

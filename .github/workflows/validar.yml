@@ -30,6 +30,17 @@ jobs:
         env:
           COURSE_TEST_DATABASE_URL: postgres://postgres:teste@127.0.0.1:5432/postgres
       - run: npm run build
+      - name: Conferir a primeira aula com toque e teclado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/curso-qa" --no-audit --no-fund playwright@1.65.2
+          "$RUNNER_TEMP/curso-qa/node_modules/.bin/playwright" install --only-shell chromium
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/curso-qa/node_modules/playwright/index.mjs"
+          export ORIGIN=http://127.0.0.1:4395
+          python3 -m http.server 4395 -b 127.0.0.1 -d dist &
+          servidor=$!
+          trap 'kill "$servidor"' EXIT
+          curl -fsS --retry 5 --retry-connrefused "$ORIGIN/curso/" -o /dev/null
+          node tests/roteiros.mjs web-repositorio
       - run: npm run build
         env:
           PUBLIC_CURSO_CONTAS: '1'

@@ -1,3 +1,4 @@
+import { conferirCabine } from './cabine.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -92,10 +93,6 @@ const planos = {
   'ia-entrega': [
     [2, true, '2'],
     [1, true, '7'],
-  ],
-  'web-repositorio': [
-    [1, 1, 'github.com/nina/cine-praca'],
-    [1, 0, 'github.com/bia/cine-jardim'],
   ],
   'web-github': [
     ['cine-praca', 1, true],
@@ -202,54 +199,44 @@ try {
     await q('.trabalho').waitFor();
     assert.ok(sources.length >= 1);
     assert.equal(await q('.guia').last().locator('a').count(), sources.length);
-    assert.ok(planos[id], id);
-    for (const [r, plano] of planos[id].entries()) {
-      const avancar = q('.avancar');
-      assert.ok(await avancar.isHidden(), id);
-      if (process.env.CAPTURAS)
-        await p.screenshot({ path: process.env.CAPTURAS + '/' + id + '-' + r + '.png', fullPage: true });
-      if (id === 'web-repositorio') {
-        const projetor = q('.mesa-pixel canvas');
-        const rect = await projetor.boundingBox();
-        assert.ok(rect && rect.height > 120);
-        const imagem = () => projetor.evaluate((c) => c.toDataURL());
-        const inicio = await imagem();
-        await p.touchscreen.tap(rect.x + rect.width / 6, rect.y + rect.height * 0.64);
-        assert.match(await q('.resultado').innerText(), /cartaz.jpg/);
-        assert.notEqual(await imagem(), inicio);
-        await q('.mesa-pixel button').nth(2).press('Enter');
-        assert.match(await q('.resultado').innerText(), /copia.zip/);
-        await q('.mesa-pixel button').nth(1).press('Enter');
-        await q('.formas button').nth(r).press('Enter');
-        assert.match(await q('.resultado').innerText(), r ? /20h/ : /18h/);
-        await q('.formas input').fill(plano[2]);
-        assert.ok(await avancar.isHidden());
-        assert.ok(await q('.mesa-pixel').isHidden());
-        await q('.pc-topo button').press('Enter');
-        assert.ok(await projetor.isVisible());
-      }
-      const antes = await q('.resultado').innerText();
-      for (const [i, v] of plano.entries()) {
-        if (v === null) continue;
-        const item = q('.controle').nth(i);
-        if (await item.locator('button').count()) {
-          for (const ix of Array.isArray(v) ? v : [v]) {
-            const b = item.locator('button').nth(ix);
-            if (!r) await b.tap();
-            else await b.press('Enter');
+    if (id === 'web-repositorio') {
+      await conferirCabine(p);
+      await p.setViewportSize({ width: 1280, height: 860 });
+      await p.reload();
+      await conferirCabine(p, true);
+    } else {
+      assert.ok(planos[id], id);
+      for (const [r, plano] of planos[id].entries()) {
+        const avancar = q('.avancar');
+        assert.ok(await avancar.isHidden(), id);
+        if (process.env.CAPTURAS)
+          await p.screenshot({ path: process.env.CAPTURAS + '/' + id + '-' + r + '.png', fullPage: true });
+        const antes = await q('.resultado').innerText();
+        for (const [i, v] of plano.entries()) {
+          if (v === null) continue;
+          const item = q('.controle').nth(i);
+          if (await item.locator('button').count()) {
+            for (const ix of Array.isArray(v) ? v : [v]) {
+              const b = item.locator('button').nth(ix);
+              if (!r) await b.tap();
+              else await b.press('Enter');
+            }
+          } else if (v === true) await item.locator('input').check();
+          else await item.locator('input').fill(String(v));
+        }
+        assert.ok(await avancar.isVisible(), id + ' ' + (await q('.feedback').innerText()));
+        assert.notEqual(await q('.resultado').innerText(), antes);
+        assert.ok(
+          await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          id + ' largura',
+        );
+        await avancar.press('Enter');
+        if (!r) {
+          await p.setViewportSize({ width: 1280, height: 860 });
+          if (id === 'web-commit') {
+            await p.reload();
+            await q('.trabalho').waitFor();
           }
-        } else if (v === true) await item.locator('input').check();
-        else await item.locator('input').fill(String(v));
-      }
-      assert.ok(await avancar.isVisible(), id + ' ' + (await q('.feedback').innerText()));
-      assert.notEqual(await q('.resultado').innerText(), antes);
-      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id + ' largura');
-      await avancar.press('Enter');
-      if (!r) {
-        await p.setViewportSize({ width: 1280, height: 860 });
-        if (id === 'web-commit') {
-          await p.reload();
-          await q('.trabalho').waitFor();
         }
       }
     }

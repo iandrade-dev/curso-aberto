@@ -1,4 +1,4 @@
-import { projetar } from './cabine';
+import { projetar, praticar, letreiro, horario, versaoOriginal } from './cabine';
 import { web } from './web';
 import { oficinas } from './oficinas';
 import { desenhar } from '../praca/arte';
@@ -33,7 +33,7 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
   const cinema = id.startsWith('web-'),
     ia = id.startsWith('ia-');
   const cena = cinema ? web[id.slice(4)] : oficinas[id];
-  const chave = 'oficina.v1.' + usuario + '.' + id;
+  const chave = (cabine ? 'oficina.v2.' : 'oficina.v1.') + usuario + '.' + id;
   let solo = false,
     ativo = true,
     busy = false,
@@ -91,7 +91,13 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
     fala.append(
       no(
         'strong',
-        (cinema || ia ? 'Nina' : 'Bia') + '  /  ' + (solo ? '2 de 2 · Desafio' : '1 de 2 · Ensaio guiado'),
+        cabine
+          ? solo
+            ? 'Nina · Desafio final'
+            : 'Nina · Como guardar versões'
+          : (cinema || ia ? 'Nina' : 'Bia') +
+              '  /  ' +
+              (solo ? '2 de 2 · Desafio' : '1 de 2 · Ensaio guiado'),
       ),
     );
     if (!cabine && !solo) fala.append(no('p', objective));
@@ -200,6 +206,8 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
     const mesa = no('div', '', 'mesa-pixel');
     const terminal = no('div', '', 'pc-pixel');
     const visor = no('canvas', '', 'cartaz-pixel');
+    const placaMesa = letreiro('Cine Jardim'),
+      placaPc = letreiro('Cine Jardim');
     const sair = botao('← Cabine', () => {
       vals[0] = '';
       for (const b of mesa.querySelectorAll('button')) b.setAttribute('aria-pressed', 'false');
@@ -218,11 +226,13 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
       feedback.dataset.ok = String(ok);
       confirmar.hidden = !ok;
       if (cabine) {
-        projetar(palco, solo, vals[0], vals[1], ok);
+        projetar(palco, vals[0]);
+        placaMesa.hora.textContent = vals[0] ? '17h' : 'Sessão';
+        placaPc.hora.textContent = horario(vals[1]);
         const historico = formas.children[0] as HTMLElement,
           endereco = formas.children[1] as HTMLElement;
         historico.hidden = vals[0] !== 'GitHub';
-        endereco.hidden = historico.hidden || !vals[1];
+        endereco.hidden = historico.hidden || !versaoOriginal(vals[1]);
         const entrar = terminal.hidden && !historico.hidden;
         terminal.hidden = historico.hidden;
         mesa.hidden = !historico.hidden;
@@ -230,7 +240,6 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
         estado.hidden = !estado.textContent;
         if (!terminal.hidden) {
           visor.getContext('2d')!.drawImage(palco, 66, 26, 156, 50, 0, 0, 156, 50);
-          visor.setAttribute('aria-label', q.tela.split('\n').pop()!);
         }
         feedback.textContent = vals[0] ? q.dica : pedido;
         if (entrar) {
@@ -348,7 +357,24 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
     if (cabine) {
       quadro.classList.add('cabine');
       ajuda.open = false;
-      mesa.append(palco, formas.children[0], estado);
+      if (!solo) {
+        fala.append(feedback);
+        trabalho.append(header);
+        praticar(trabalho, feedback, confirmar);
+        reset.textContent = 'Rever desde o início';
+        trabalho.append(base);
+        prova.replaceChildren(trabalho);
+        painel.append(prova);
+        quadro.replaceChildren(painel, ajuda, guia, refs, menu);
+        if (foco) {
+          header.tabIndex = -1;
+          header.focus();
+        }
+        return;
+      }
+      voltar.textContent = 'Rever a explicação';
+      reset.textContent = 'Recomeçar desafio';
+      mesa.append(palco, placaMesa.placa, formas.children[0], estado);
       const topo = no('div', '', 'pc-topo');
       topo.append(sair, no('strong', 'GitHub · histórico'));
       const projeto = no('div', '', 'pc-projeto');
@@ -359,11 +385,13 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
       );
       visor.width = 156;
       visor.height = 50;
-      visor.setAttribute('role', 'img');
-      projeto.append(pasta, visor);
+      visor.setAttribute('aria-hidden', 'true');
+      const quadroCartaz = no('div', '', 'quadro-cartaz');
+      quadroCartaz.append(visor, placaPc.placa);
+      projeto.append(pasta, quadroCartaz);
       terminal.append(topo, projeto, formas, confirmar);
       terminal.hidden = true;
-      confirmar.textContent = solo ? 'Enviar para Bia e concluir →' : 'Enviar para Davi →';
+      confirmar.textContent = 'Enviar para Bia e concluir →';
       tela.className = 'transcricao';
       tela.tabIndex = -1;
       tela.setAttribute('aria-live', 'polite');

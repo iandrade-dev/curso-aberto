@@ -1,11 +1,21 @@
 ---
 name: aula-ux-gamificada
-description: Projete, implemente ou revise direção de arte, pixel art, animações, controles e UX gamificada de uma aula interativa. Use para transformar roteiro em cena jogável, corrigir atrito no celular ou dar sentido visual à prática. Para planejar currículo ou escrever uma aula sem interface, use aula-pixel-guiada.
+description: Use sempre que criar, revisar, corrigir ou testar uma aula do curso, inclusive ajustes de roteiro. Integra controles, texto legível e evidências na cena pixel. Aplique junto com aula-pixel-guiada.
 ---
 
 # Desenhar uma experiência jogável
 
-Extraia do roteiro ou da tela atual o objetivo, a primeira ação, o objeto que muda, a evidência de sucesso e um erro recuperável. Se faltarem, derive do contexto e declare a hipótese relevante. Para uma aula completa, combine com aula-pixel-guiada quando disponível. Para um ajuste visual preserve a didática aprovada. Se pediram implementação, entregue o fluxo funcionando.
+Extraia do roteiro ou da tela atual o objetivo, a primeira ação, o objeto que muda, a evidência de sucesso e um erro recuperável. Se faltarem, derive do contexto e declare a hipótese relevante. Aplique também aula-pixel-guiada, inclusive em revisões pequenas. Para um ajuste visual preserve a didática aprovada. Se pediram implementação, entregue o fluxo funcionando.
+
+## A cena é o lugar da ação
+
+Coloque comandos, orientação e consequência no objeto ou painel que o aluno opera. Um celular abre sua cópia, o monitor mostra o histórico e mudar a versão altera o cartaz visível. Verifique se a aula deixa de funcionar ao retirar a cena. Se restar um formulário independente, refaça a interação. Preserve a experiência no celular, com toque, teclado e movimento reduzido.
+
+Reserve o bitmap para a arte. Renderize títulos, nomes, horários, endereços e pistas em HTML responsivo sobre a cena, com contraste, acentos e texto acessível. Não amplie letras rasterizadas junto com pixel art. Confira a nitidez em capturas do quadro inteiro e do detalhe, inclusive com zoom. A primeira tela apresenta um objeto compreensível e uma ação que demonstra o efeito sem exigir resposta.
+
+## Aprender com as revisões
+
+Antes de alterar a aula, recupere as decisões e os feedbacks anteriores pertinentes. Ao receber uma correção duradoura, registre o princípio reutilizável nesta skill ou na complementar e um caso de verificação na ficha ou na inspeção. Remova orientações incompatíveis, preserve exceções específicas e teste a regressão na aula afetada. Generalize o aprendizado sem publicar conversas ou dados privados.
 
 ## Dirija o olhar
 

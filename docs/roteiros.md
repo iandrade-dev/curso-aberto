@@ -11,6 +11,8 @@ As 53 aulas revisadas mantêm os identificadores da grade. O campo `roteirizada`
 
 ## Evidências
 
+Em Web, a primeira aula começa com o cartaz das 18h. A demonstração ensina a editar, registrar e rever uma mudança. A prática liga o perfil ao projeto. Só depois o aluno recebe o caso de Bia. A verificação automática em `tests/cabine.mjs` percorre a primeira visita, o erro, a recuperação e a conclusão sem digitar. Os nomes e horários aparecem como texto HTML sobre o desenho.
+
 A primeira rodada deixa o aluno experimentar e desfazer. A segunda troca o pedido e os dados. A conclusão depende do estado produzido. O primeiro jogo de IA tem percurso próprio.
 
 | Tarefa | Evidência observável |

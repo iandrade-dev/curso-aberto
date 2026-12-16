@@ -1,11 +1,21 @@
 ---
 name: aula-pixel-guiada
-description: Crie ou revise a didática de aulas interativas, roteiros, práticas e progressão de um curso. Use quando a aula começa do nada, cobra algo cedo, repete a anterior ou deixa dúvidas sobre o que se aprendeu. Para ajustes exclusivamente visuais, use aula-ux-gamificada.
+description: Use sempre que criar, revisar, corrigir ou testar uma aula do curso, inclusive ajustes visuais. Ensina do zero, organiza a prática guiada e reserva a avaliação para o final. Aplique junto com aula-ux-gamificada.
 ---
 
 # Criar uma aula que ensina pela ação
 
 Escreva no idioma e registro do público. Para adultos iniciantes, simplifique o vocabulário e preserve a complexidade da decisão. Leia os objetivos do curso, a aula anterior, a próxima e uma amostra da experiência atual quando disponíveis. Respeite a abrangência do pedido. Se pedirem a aula pronta, implemente e teste também.
+
+## Ensinar antes de cobrar
+
+Comece com uma situação familiar, um objeto visível e uma explicação do que vai mudar. Ofereça uma primeira ação demonstrativa sem avaliação, resposta livre, digitação ou escolha às cegas. Mostre o efeito e só então nomeie o conceito. Dê ao aluno uma prática reversível com orientação no ponto de uso. Reserve a decisão independente para o fim.
+
+Para cada exigência do desafio final, localize o momento em que a pessoa viu um exemplo resolvido e pôde praticar. Se faltar um pré-requisito, ensine-o na cena antes de cobrá-lo. O caderno é complementar. Um título como “ensaio guiado” sobre um formulário ou um botão que só avança texto não ensina a ação.
+
+## Aprender com as revisões
+
+Antes de alterar a aula, recupere as decisões e os feedbacks anteriores pertinentes. Ao receber uma correção duradoura, registre o princípio reutilizável nesta skill ou na complementar e um caso de verificação na ficha ou na inspeção. Remova orientações incompatíveis, preserve exceções específicas e teste a regressão na aula afetada. Generalize o aprendizado sem publicar conversas ou dados privados.
 
 ## Comece pelo fim
 
@@ -26,6 +36,6 @@ Consulte materiais autorizados e fontes primárias para conferir o mecanismo e o
 
 Percorra a aula usando só informações disponíveis até cada instante. Marque o primeiro termo sem referente, clique sem efeito e salto de contexto. Se bastar clicar em avançar, transforme a passagem em observação ou decisão. Se a mesma estratégia resolver a aula vizinha, descubra que raciocínio novo falta. Repetição intencional vale quando retira ajuda ou amplia a dificuldade.
 
-Use a [ficha com exemplo](references/ficha.md) para transmitir o roteiro à produção. Para uma análise quantitativa, consulte o [exemplo de retenção](references/piloto-retencao.md). Para produção visual, aplique aula-ux-gamificada se disponível. Reaproveite o roteiro sem pedir que o usuário o redigite. Uma revisão pontual pode entregar só o trecho corrigido.
+Use a [ficha com exemplo](references/ficha.md) para transmitir o roteiro à produção. Para uma análise quantitativa, consulte o [exemplo de retenção](references/piloto-retencao.md). Aplique aula-ux-gamificada também nas revisões pontuais. Reaproveite o roteiro sem pedir que o usuário o redigite. Uma revisão pontual pode entregar só o trecho corrigido.
 
 Para avaliar a aula, observe alguém tentando começar e resolver o caso novo. Pergunte “O que te fez decidir isso?” sem sugerir a resposta. Registre hesitações, evidências usadas e ajudas necessárias. Diferencie hipótese didática, teste de software e observação humana.

@@ -1,3 +1,4 @@
+import { conferirCabine } from './cabine.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -32,13 +33,7 @@ try {
         .waitFor();
       assert.ok(await page.locator('[data-leitura-entrar]').isHidden());
       if (id === 'web-repositorio') {
-        for (const projeto of ['nina/cine-praca', 'bia/cine-jardim']) {
-          await page.getByRole('button', { name: 'GitHub', exact: true }).tap();
-          await page.getByRole('button', { name: projeto.startsWith('nina') ? /16h40/ : /16h10/ }).tap();
-          await page.locator('.roteiro input').fill('github.com/' + projeto);
-          await page.locator('.avancar').tap();
-        }
-        await page.locator('.fecho').waitFor();
+        await conferirCabine(page);
         assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('chaminha-v3-done'))), [
           id,
         ]);

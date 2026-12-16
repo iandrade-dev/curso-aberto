@@ -1,4 +1,4 @@
 interface:
   display_name: "Aula · Criação e didática"
   short_description: "Roteiro, prática e evidências de aprendizagem"
-  default_prompt: "Use $aula-pixel-guiada para criar uma aula do zero com uma demonstração e um caso novo."
+  default_prompt: "Use $aula-pixel-guiada e $aula-ux-gamificada para ensinar pela demonstração, integrar a prática à cena e avaliar no final."
