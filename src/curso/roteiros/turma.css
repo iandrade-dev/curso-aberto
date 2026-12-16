@@ -1,0 +1,213 @@
+.curso-leitura:has(.turma) .leitura-cabecalho,
+.roteiro.turma {
+  max-width: 47rem;
+  margin-inline: auto;
+}
+.curso-leitura:has(.turma) .leitura-cabecalho h1 {
+  font-size: clamp(1.7rem, 3.6vw, 2.75rem);
+}
+.roteiro.turma {
+  margin-top: 1rem;
+  line-height: 1.38;
+}
+.turma .trabalho {
+  background: var(--marinho-2);
+  border: 3px solid #35537b;
+  box-shadow: 0 5px #060e1f;
+  margin-bottom: 1.5rem;
+}
+.guia-nina,
+.pe-turma {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  align-items: center;
+}
+.guia-nina {
+  background: var(--bg-2);
+  border-bottom: 3px solid var(--linha);
+  scroll-margin-top: 1rem;
+}
+.guia-nina:focus {
+  outline: none;
+}
+.guia-nina strong {
+  color: var(--ceu);
+}
+.turma .guia-nina p,
+.turma .recado p {
+  margin: 0.25rem 0 0;
+}
+.guia-nina canvas {
+  width: 3.7rem;
+  flex: none;
+  background: #29496f;
+  border: 2px solid var(--ceu);
+  box-shadow: 3px 3px #07152b;
+}
+.turma canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+.sala-turma {
+  position: relative;
+  border-bottom: 3px solid #99605e;
+}
+.sala-turma canvas {
+  width: 100%;
+}
+.sala-turma .lugares {
+  position: absolute;
+  inset: 18% 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.sala-turma .lugares > * {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  color: var(--texto);
+  font-weight: 700;
+  padding: 0 0 4%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline-offset: -4px;
+  font-size: clamp(0.95rem, 3vw, 1.25rem);
+}
+.sala-turma .lugares button:hover,
+.sala-turma .lugares button[aria-pressed='true'] {
+  background: linear-gradient(transparent 65%, #529fff29);
+  box-shadow: inset 0 -4px var(--ceu);
+  color: #ffe7ab;
+}
+.sala-turma .lugares button::after {
+  content: '↗';
+  margin-left: 0.3rem;
+  color: var(--ceu);
+}
+.turma .mensagens {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.72rem;
+  padding: 1.15rem;
+  background: var(--bg);
+}
+.turma .recado {
+  align-self: flex-start;
+  max-width: 90%;
+  background: #1c375f;
+  padding: 0.65rem 1rem;
+  border-left: 4px solid var(--ceu);
+  box-shadow: 3px 3px #061123;
+}
+.turma .recado strong {
+  font-size: 0.95rem;
+  color: var(--ceu);
+}
+.turma .meu {
+  align-self: flex-end;
+  background: #123947;
+  border-left: none;
+  border-right: 4px solid #76dcc6;
+}
+.turma .meu strong {
+  color: #97f4e0;
+}
+.turma .pista {
+  font-size: 1rem;
+  color: #c0d1ea;
+  margin: 0;
+}
+.turma .mensagens :empty:not(button) {
+  display: none;
+}
+.turma .trabalho button:not(.lugares button) {
+  border-radius: 2px;
+  box-shadow: 0 3px #142641;
+}
+.turma .mensagens button:hover {
+  border-color: var(--ceu);
+  background: #244366;
+}
+.turma .mensagens .principal {
+  color: var(--bg);
+  background: var(--ceu);
+  border: 2px solid #98d1ff;
+  box-shadow: 0 4px #2a609c;
+}
+.turma .mensagens .principal:hover {
+  background: #95caff;
+}
+.turma .pe-turma {
+  justify-content: space-between;
+  padding: 0.6rem 1.1rem;
+}
+.turma .pe-turma small {
+  font-size: 0.9rem;
+  color: #bccfe9;
+}
+.turma .fecho a {
+  text-align: center;
+}
+@media (max-width: 580px) {
+  .roteiro.turma {
+    font-size: 1rem;
+  }
+  .turma .guia-nina,
+  .turma .mensagens,
+  .turma .pe-turma {
+    padding: 0.8rem;
+    gap: 0.7rem;
+  }
+  .turma .guia-nina {
+    align-items: start;
+  }
+  .turma .guia-nina canvas {
+    width: 2.5rem;
+  }
+  .turma .recado {
+    padding: 0.55rem 0.7rem;
+    max-width: 96%;
+  }
+  .sala-turma .lugares > * {
+    padding-bottom: 1%;
+  }
+  .sala-turma {
+    padding-bottom: 0.5rem;
+    background: #402a48;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .turma .recado:last-of-type {
+    animation: recado-entra 0.18s steps(4);
+  }
+  @keyframes recado-entra {
+    from {
+      transform: translateY(5px);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+.pe-turma button {
+  flex: none;
+  white-space: nowrap;
+}
+.turma .trabalho .lugares button {
+  outline-offset: -4px;
+  border-radius: 0;
+}
+.turma .fecho textarea {
+  display: block;
+  margin-top: 0.5rem;
+  width: 100%;
+  font: 1rem/1.5 var(--corpo);
+  color: var(--texto);
+  background: var(--bg-2);
+  padding: 0.6rem;
+  border: 1px solid var(--ceu);
+  resize: vertical;
+}

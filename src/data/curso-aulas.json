@@ -4258,49 +4258,47 @@
   },
   {
     "id": "web-repositorio",
-    "title": "Onde ficou a versão certa do projeto?",
+    "title": "Boas-vindas! Conheça a turma",
     "phase": "Comece do zero",
     "trackId": "web",
-    "minutes": 6,
-    "objective": "Davi recebeu três arquivos com o nome “final”. Antes de aprender código, ajude Nina a entregar algo mais útil que uma quarta cópia.",
+    "minutes": 4,
+    "objective": "Sua primeira conversa com alguém que também está aprendendo a criar sites. Você pode começar sem conhecer nenhuma palavra de programação.",
     "sections": [
       {
-        "title": "O que existe dentro de um repositório?",
-        "text": "Um repositório reúne arquivos e a história das mudanças registradas. O Git guarda essa história em sua máquina. O GitHub pode hospedar outra cópia e permitir que a equipe discuta cada mudança. No site, o endereço combina o perfil de quem mantém o projeto e o nome do projeto.",
-        "example": "github.com/dona/projeto"
+        "title": "O que eu posso dizer se nunca programei?",
+        "text": "Conte o que trouxe você até aqui. Um site é um conjunto de páginas que você abre na internet. Pense numa página que seria útil para você ou para alguém que conhece. Esse desejo já rende uma apresentação.",
+        "example": "Oi! Nunca fiz um site. Quero criar uma página com as receitas que aprendi com a minha avó."
       },
       {
-        "title": "Abra um histórico verdadeiro",
-        "text": "No navegador, abra github.com/iandrade-dev/curso-aberto. Na aba Code, procure o link de commits perto da lista de arquivos. Abra um registro e procure o nome de um arquivo que mudou. Clique no nome do dono para voltar ao perfil.\nEscreva uma mensagem a Davi com o endereço do projeto e o que aquela mudança resolveu. Não precisa enviar.",
-        "url": "https://docs.github.com/pt/repositories/creating-and-managing-repositories/about-repositories",
-        "acao": "GitHub · arquivos e histórico"
+        "title": "Como puxar conversa",
+        "text": "Leia uma apresentação e procure algo concreto que vocês compartilham. Pode ser um interesse, uma dificuldade ou o horário de estudo. Retome esse detalhe na resposta. Uma pergunta curta dá à pessoa um jeito de continuar.",
+        "example": "Se a pessoa contou que quer guardar as receitas da família, você pode dizer “Eu também quero reunir receitas! Qual prato vai abrir sua página?”"
       },
       {
-        "title": "Como conferir",
-        "text": "O perfil reúne trabalhos diferentes. A página do repositório tem uma lista de arquivos e seu próprio histórico. Se cair no perfil, abra o projeto de novo e procure o identificador curto do commit."
+        "title": "Do treino para uma conversa real",
+        "text": "No mural desta aula os colegas são personagens. Se você participa de um grupo de estudos, leia as regras e procure o espaço de apresentações. Adapte seu rascunho ao que você deseja contar. Deixe de fora telefone, endereço e outros dados pessoais. Você decide se quer compartilhar."
+      },
+      {
+        "title": "Como saber se a resposta ficou pessoal?",
+        "text": "Cubra a mensagem original e releia sua resposta. Dá para saber qual detalhe chamou sua atenção? Se a frase servir para qualquer pessoa, tente citar algo que ela realmente disse."
       }
     ],
     "sources": [
       {
-        "label": "GitHub · arquivos e histórico",
-        "url": "https://docs.github.com/pt/repositories/creating-and-managing-repositories/about-repositories",
-        "note": "Sobre repositórios"
+        "label": "Mozilla · participação em comunidades",
+        "url": "https://www.mozilla.org/pt-BR/about/governance/policies/participation/",
+        "note": "Leia as orientações sobre acolhimento, respeito e diferentes experiências."
       },
       {
-        "label": "GitHub · como funciona o Git",
-        "url": "https://docs.github.com/pt/get-started/using-git/about-git",
-        "note": "Sobre o Git"
-      },
-      {
-        "label": "Explorar o projeto deste curso",
-        "url": "https://github.com/iandrade-dev/curso-aberto",
-        "note": "GitHub - iandrade-dev/curso-aberto: Aulas interativas em pixel art para aprender Vídeo, Produção, "
+        "label": "Open Source Guides · conversar em projetos colaborativos",
+        "url": "https://opensource.guide/pt/how-to-contribute/",
+        "note": "Na seção sobre comunicação, veja como dar contexto ao escrever para outras pessoas."
       }
     ],
-    "takeaway": "Um repositório reúne arquivos e a história das mudanças registradas.",
+    "takeaway": "Uma conversa pode começar com uma coisa que você quer aprender e um detalhe que percebeu na história de alguém.",
     "practice": {
-      "prompt": "No navegador, abra github.com/iandrade-dev/curso-aberto. Na aba Code, procure o link de commits perto da lista de arquivos. Abra um registro e procure o nome de um arquivo que mudou. Clique no nome do dono para voltar ao perfil.\nEscreva uma mensagem a Davi com o endereço do projeto e o que aquela mudança resolveu. Não precisa enviar.",
-      "template": "O perfil reúne trabalhos diferentes. A página do repositório tem uma lista de arquivos e seu próprio histórico. Se cair no perfil, abra o projeto de novo e procure o identificador curto do commit."
+      "prompt": "Escreva uma apresentação curta sobre algo que gostaria de aprender. Encontre um interesse em comum com outra pessoa e responda com uma pergunta sobre ele.",
+      "template": "Oi! Estou começando e quero aprender a…\nTambém me interesso por… Como você…?"
     },
     "formato": "projeto-web",
     "extra": {

@@ -4,7 +4,7 @@ A abertura apresenta uma ação reversível de cada projeto. A prévia fica disp
 
 ## Web · Cinema na Praça · 37 aulas
 
-Nina recebeu um convite desatualizado. Na abertura do projeto, o aluno altera o horário no HTML e compara o que vê com o celular de Davi antes e depois de publicar na simulação. Em seguida encontra cópias conflitantes, lê o histórico e cria um repositório de treino. O guia do GitHub fica disponível durante a tarefa.
+Nina se apresenta no mural e a turma pratica uma conversa a partir de interesses em comum. Em seguida, a segunda aula abre o trabalho com o GitHub. O laboratório opcional do cinema mantém a simulação do convite.
 
 | Nova aula | Evidência que orienta a ação |
 | --- | --- |

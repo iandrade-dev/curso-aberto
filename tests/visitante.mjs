@@ -1,4 +1,4 @@
-import { conferirCabine } from './cabine.mjs';
+import { conferirTurma } from './turma.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -33,7 +33,7 @@ try {
         .waitFor();
       assert.ok(await page.locator('[data-leitura-entrar]').isHidden());
       if (id === 'web-repositorio') {
-        await conferirCabine(page);
+        await conferirTurma(page);
         assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('chaminha-v3-done'))), [
           id,
         ]);

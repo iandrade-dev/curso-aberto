@@ -1,5 +1,7 @@
 # Ficha de uma aula
 
+Origem conferida ___ · posição ___ · ação ensinada ___ · evidência de conclusão ___ · limites da adaptação ___. Mantenha referências privadas fora da entrega pública.
+
 Dado ___, o aluno consegue ___ e confere o resultado por ___.
 
 | Momento | O que já foi ensinado | Ação do aluno | Mudança que ele percebe |

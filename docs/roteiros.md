@@ -11,13 +11,13 @@ As 53 aulas revisadas mantêm os identificadores da grade. O campo `roteirizada`
 
 ## Evidências
 
-Em Web, a primeira aula começa com o cartaz das 18h. A demonstração ensina a editar, registrar e rever uma mudança. A prática liga o perfil ao projeto. Só depois o aluno recebe o caso de Bia. A verificação automática em `tests/cabine.mjs` percorre a primeira visita, o erro, a recuperação e a conclusão sem digitar. Os nomes e horários aparecem como texto HTML sobre o desenho.
+A primeira aula de Web trabalha a participação em comunidade. A apresentação de Nina recebe uma resposta de Lia. O aluno observa como um detalhe pessoal aproxima as duas, monta uma apresentação, lê o mural e responde a um colega fictício. O texto pode ser adaptado e copiado ao final. A participação em uma comunidade real é opcional e ocorre fora do simulador. A URL histórica foi mantida para preservar os links e o progresso. O teste em `tests/turma.mjs` cobre demonstração, prática, recuperação e conclusão. A ação seguinte, na segunda aula, é preparar um projeto no GitHub.
 
 A primeira rodada deixa o aluno experimentar e desfazer. A segunda troca o pedido e os dados. A conclusão depende do estado produzido. O primeiro jogo de IA tem percurso próprio.
 
 | Tarefa | Evidência observável |
 | --- | --- |
-| Recuperar o cartaz | Dois registros de mudança e endereço que inclui perfil e projeto |
+| Iniciar uma conversa | Um interesse em comum, uma pergunta ligada à apresentação e a resposta do colega |
 | Preparar o commit | Hora correta no remoto e notas fora do histórico |
 | Sincronizar voz | Fim da primeira fala e entrada da segunda no mesmo instante |
 | Medir alcance | Taxa por origem e total calculado a partir das impressões |

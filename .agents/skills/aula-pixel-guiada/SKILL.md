@@ -7,6 +7,10 @@ description: Use sempre que criar, revisar, corrigir ou testar uma aula do curso
 
 Escreva no idioma e registro do público. Para adultos iniciantes, simplifique o vocabulário e preserve a complexidade da decisão. Leia os objetivos do curso, a aula anterior, a próxima e uma amostra da experiência atual quando disponíveis. Respeite a abrangência do pedido. Se pedirem a aula pronta, implemente e teste também.
 
+## Refazer uma aula mapeada
+
+Antes de roteirizar, localize na fonte a aula pelo número e título, leia o conteúdo integral disponível e identifique a ação do aluno e a evidência de conclusão. Consulte a ficha e o material de origem. Um identificador técnico herdado ou o assunto da trilha pode induzir ao tema errado. Preserve a finalidade de cada aula na sequência. Se a fonte estiver incompleta, explicite o limite. Se uma prática social virar simulação, identifique os personagens fictícios e mostre como levar o aprendizado a uma conversa real.
+
 ## Ensinar antes de cobrar
 
 Comece com uma situação familiar, um objeto visível e uma explicação do que vai mudar. Ofereça uma primeira ação demonstrativa sem avaliação, resposta livre, digitação ou escolha às cegas. Mostre o efeito e só então nomeie o conceito. Dê ao aluno uma prática reversível com orientação no ponto de uso. Reserve a decisão independente para o fim.

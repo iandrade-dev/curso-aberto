@@ -1,4 +1,4 @@
-import { conferirCabine } from './cabine.mjs';
+import { conferirTurma } from './turma.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -200,10 +200,10 @@ try {
     assert.ok(sources.length >= 1);
     assert.equal(await q('.guia').last().locator('a').count(), sources.length);
     if (id === 'web-repositorio') {
-      await conferirCabine(p);
+      await conferirTurma(p);
       await p.setViewportSize({ width: 1280, height: 860 });
       await p.reload();
-      await conferirCabine(p, true);
+      await conferirTurma(p, true);
     } else {
       assert.ok(planos[id], id);
       for (const [r, plano] of planos[id].entries()) {

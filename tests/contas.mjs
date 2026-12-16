@@ -1,3 +1,4 @@
+import { conferirTurma } from './turma.mjs';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -110,6 +111,11 @@ try {
     data: { username: aluno },
   });
   assert.equal(trocou.status(), 409);
+  for (const saldo of [10, 10]) {
+    await p.goto('/curso/aulas/web-repositorio/');
+    await conferirTurma(p, false, 2);
+    assert.equal((await (await p.request.get(api + '/progress')).json()).coins, saldo);
+  }
   for (const { id } of aulas) {
     await outra.goto('/curso/aulas/' + id + '/');
     await outra

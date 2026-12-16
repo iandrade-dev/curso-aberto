@@ -1,4 +1,3 @@
-import { repositorio } from './cabine';
 import {
   type Cenas,
   caso,
@@ -14,7 +13,6 @@ import {
   medidor,
 } from './cena';
 export const web: Cenas = {
-  repositorio,
   github: (solo) =>
     caso(
       solo
