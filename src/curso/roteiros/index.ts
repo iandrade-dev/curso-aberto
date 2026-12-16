@@ -1,3 +1,4 @@
+import { projetar } from './cabine';
 import { web } from './web';
 import { oficinas } from './oficinas';
 import { desenhar } from '../praca/arte';
@@ -28,6 +29,7 @@ function link(txt: string, url: string) {
 type Material = Pick<Aula, 'id' | 'objective' | 'sections' | 'practice' | 'sources' | 'title'>;
 export function montar(root: HTMLElement, aula: Material, usuario: string) {
   const { id, objective, sections, practice, sources } = aula;
+  const cabine = id === 'web-repositorio';
   const cinema = id.startsWith('web-'),
     ia = id.startsWith('ia-');
   const cena = cinema ? web[id.slice(4)] : oficinas[id];
@@ -92,7 +94,8 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
         (cinema || ia ? 'Nina' : 'Bia') + '  /  ' + (solo ? '2 de 2 · Desafio' : '1 de 2 · Ensaio guiado'),
       ),
     );
-    if (!solo) fala.append(no('p', objective));
+    if (cabine) fala.append(no('p', pedido));
+    else if (!solo) fala.append(no('p', objective));
     header.append(rosto, fala);
     const painel = no('div', '', 'tarefa'),
       prova = no('section', '', 'resultado'),
@@ -103,7 +106,7 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
       feedback = no('p', '', 'feedback'),
       estado = no('small');
     palco.width = 288;
-    palco.height = 126;
+    palco.height = cabine ? 156 : 126;
     palco.setAttribute('aria-hidden', 'true');
     arte.setAttribute('aria-hidden', 'true');
     tela.tabIndex = 0;
@@ -128,6 +131,7 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
       busy = true;
       confirmar.disabled = true;
       formas.inert = true;
+      if (cabine) prova.inert = true;
       voltar.disabled = reset.disabled = true;
       try {
         const anterior = await buscarProgresso(usuario);
@@ -169,6 +173,7 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
           botao('Refazer a aula', () => mostrar(true)),
         );
         trabalho.replaceChildren(feedback, fim);
+        if (cabine) prova.querySelectorAll('button').forEach((b) => (b.disabled = true));
         tit.focus();
       } catch {
         feedback.textContent =
@@ -176,6 +181,7 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
       } finally {
         busy = false;
         formas.inert = false;
+        prova.inert = false;
         confirmar.disabled = reset.disabled = voltar.disabled = false;
       }
     });
@@ -200,13 +206,20 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
       feedback.textContent = solo && !mudou ? 'Observe o monitor e faça sua primeira tentativa.' : q.dica;
       feedback.dataset.ok = String(ok);
       confirmar.hidden = !ok;
-      if (cinema) {
+      if (cabine) {
+        projetar(palco, solo, vals[0], vals[1], ok);
+        const historico = formas.children[0] as HTMLElement,
+          endereco = formas.children[1] as HTMLElement;
+        historico.hidden = vals[0] !== 'GitHub';
+        endereco.hidden = historico.hidden || !vals[1];
+        estado.textContent = ok ? '✓ Projeto localizado' : vals[0] || 'Abra um objeto da cabine';
+      } else if (cinema) {
         const lugares = Number(q.arte?.match(/ocupada/g)?.length || 0);
         const lugar = lugares
           ? 'sala'
           : id === 'web-publicar' || id === 'web-cartaz' || id === 'web-css'
             ? 'rua'
-            : id === 'web-repositorio' || id === 'web-github'
+            : id === 'web-github'
               ? 'cabine'
               : 'biblioteca';
         desenhar(
@@ -215,13 +228,9 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
             lugar,
             faixa: ok
               ? 'CONFIRMADO'
-              : id === 'web-repositorio'
-                ? ['ANEXO', 'HISTORICO', 'PENDRIVE'][
-                    ['Anexo do celular', 'GitHub', 'Pendrive'].indexOf(vals[0])
-                  ]
-                : id === 'web-github'
-                  ? vals[1].toUpperCase()
-                  : id.slice(4).toUpperCase(),
+              : id === 'web-github'
+                ? vals[1].toUpperCase()
+                : id.slice(4).toUpperCase(),
             luz: ok,
             lugares,
             alvo: ok ? 216 : 82,
@@ -312,9 +321,19 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
       fechar = () => som.fechar();
       formas.addEventListener('input', som.parar);
     }
+    if (cabine) {
+      quadro.classList.add('cabine');
+      const mesa = no('div', '', 'mesa-pixel');
+      mesa.append(palco, formas.children[0]);
+      prova.prepend(mesa);
+      titulo.textContent = solo ? 'Recupere o horário original' : 'Encontre a correção';
+      ajuda.open = false;
+      tela.setAttribute('aria-live', 'polite');
+    }
     trabalho.append(titulo, formas, feedback, confirmar, base);
     painel.append(prova, trabalho);
-    quadro.replaceChildren(header, ajuda, painel, guia, refs, menu);
+    if (cabine) quadro.replaceChildren(header, painel, ajuda, guia, refs, menu);
+    else quadro.replaceChildren(header, ajuda, painel, guia, refs, menu);
     atualizar();
     if (foco) {
       header.tabIndex = -1;

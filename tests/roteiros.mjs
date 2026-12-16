@@ -94,8 +94,8 @@ const planos = {
     [1, true, '7'],
   ],
   'web-repositorio': [
-    [1, 'github.com/nina/cine-praca'],
-    [1, 'github.com/bia/cine-jardim'],
+    [1, 1, 'github.com/nina/cine-praca'],
+    [1, 0, 'github.com/bia/cine-jardim'],
   ],
   'web-github': [
     ['cine-praca', 1, true],
@@ -208,6 +208,23 @@ try {
       assert.ok(await avancar.isHidden(), id);
       if (process.env.CAPTURAS)
         await p.screenshot({ path: process.env.CAPTURAS + '/' + id + '-' + r + '.png', fullPage: true });
+      if (id === 'web-repositorio') {
+        const projetor = q('.mesa-pixel canvas');
+        const rect = await projetor.boundingBox();
+        assert.ok(rect && rect.height > 120);
+        const imagem = () => projetor.evaluate((c) => c.toDataURL());
+        const inicio = await imagem();
+        await p.touchscreen.tap(rect.x + rect.width / 6, rect.y + rect.height * 0.64);
+        assert.match(await q('.resultado').innerText(), /cartaz.jpg/);
+        assert.notEqual(await imagem(), inicio);
+        await q('.mesa-pixel button').nth(2).press('Enter');
+        assert.match(await q('.resultado').innerText(), /copia.zip/);
+        await q('.mesa-pixel button').nth(1).press('Enter');
+        await q('.formas button').nth(r).press('Enter');
+        assert.match(await q('.resultado').innerText(), r ? /20h/ : /18h/);
+        await q('.formas input').fill(plano[2]);
+        assert.ok(await avancar.isHidden());
+      }
       const antes = await q('.resultado').innerText();
       for (const [i, v] of plano.entries()) {
         if (v === null) continue;

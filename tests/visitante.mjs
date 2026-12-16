@@ -34,6 +34,7 @@ try {
       if (id === 'web-repositorio') {
         for (const projeto of ['nina/cine-praca', 'bia/cine-jardim']) {
           await page.getByRole('button', { name: 'GitHub', exact: true }).tap();
+          await page.getByRole('button', { name: projeto.startsWith('nina') ? /16h40/ : /16h10/ }).tap();
           await page.locator('.roteiro input').fill('github.com/' + projeto);
           await page.locator('.avancar').tap();
         }

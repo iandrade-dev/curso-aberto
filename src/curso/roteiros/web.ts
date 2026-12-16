@@ -1,3 +1,4 @@
+import { repositorio } from './cabine';
 import {
   type Cenas,
   caso,
@@ -13,46 +14,7 @@ import {
   medidor,
 } from './cena';
 export const web: Cenas = {
-  repositorio: (solo) => {
-    const dono = solo ? 'bia' : 'nina',
-      nome = solo ? 'cine-jardim' : 'cine-praca';
-    return caso(
-      solo
-        ? 'Bia vai assumir outra sessão. Recupere o projeto e entregue o endereço do repositório dela.'
-        : 'Nina perdeu a pasta do cartaz. Procure a cópia que ainda tem as duas versões e complete o endereço para Davi.',
-      [
-        escolha('Abrir uma cópia', 'Anexo do celular', 'GitHub', 'Pendrive'),
-        campo('Endereço do projeto no GitHub', solo ? '' : 'github.com/'),
-      ],
-      (lugar, url) => {
-        const rem = lugar === 'GitHub',
-          dest = dono + '/' + nome;
-        const link = normal(url)
-          .replace(/^https?:\/\//, '')
-          .replace(/\/$/, '');
-        return tela(
-          (rem
-            ? 'Perfil · ' +
-              dono +
-              '\nProjeto · ' +
-              nome +
-              '\n● 16h40  Corrige a sessão\n└ 16h10  Cria o cartaz'
-            : lugar === 'Pendrive'
-              ? 'copia.zip\nindex.html · sem histórico'
-              : 'Mensagem recebida\ncartaz.jpg · imagem única') +
-            '\n\nPara Davi → ' +
-            (url || '…'),
-          rem && link === 'github.com/' + dest,
-          !rem
-            ? 'Uma foto mostra o resultado. Procure a cópia com os dois registros de mudança.'
-            : link === 'github.com/' + dono
-              ? 'Esse é o perfil. Davi ainda precisa saber qual projeto abrir.'
-              : 'Depois de github.com/ vêm o dono e o projeto, separados por uma barra.',
-          'Davi abriu o histórico. O Git registra versões e o GitHub hospeda a cópia que vocês conseguem compartilhar.',
-        );
-      },
-    );
-  },
+  repositorio,
   github: (solo) =>
     caso(
       solo

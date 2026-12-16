@@ -257,9 +257,7 @@
   .roteiro .resultado {
     position: static;
   }
-  .roteiro .resultado canvas {
-    display: none;
-  }
+
   .roteiro pre {
     font-size: 0.86rem;
   }
@@ -290,5 +288,66 @@
     to {
       transform: none;
     }
+  }
+}
+
+.roteiro .mesa-pixel {
+  position: relative;
+  background: var(--bg);
+}
+.roteiro .mesa-pixel canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+.roteiro .mesa-pixel .controle {
+  position: absolute;
+  inset: 49% 0 0;
+  margin: 0;
+}
+.roteiro .mesa-pixel label {
+  display: none;
+}
+.roteiro .mesa-pixel .escolhas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.roteiro .mesa-pixel button {
+  height: 100%;
+  background: transparent;
+  color: var(--texto);
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 4%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  font-size: clamp(0.86rem, 2.8vw, 1.08rem);
+  outline-offset: -3px;
+}
+.roteiro .mesa-pixel button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  background: linear-gradient(transparent 50%, #6cb8ff36);
+  box-shadow: inset 0 -3px var(--ceu);
+  color: #fff;
+}
+.roteiro.cabine .controle[hidden] {
+  display: none;
+}
+.roteiro.cabine .resultado pre {
+  padding: 0.6rem;
+  margin: 0.6rem;
+}
+.roteiro.cabine .resultado small {
+  padding: 0.6rem 0.7rem 0;
+}
+.roteiro.cabine .feedback {
+  margin-top: 0.6rem;
+}
+@media (max-width: 730px) {
+  .roteiro.cabine .trabalho h2 {
+    display: none;
+  }
+  .roteiro.cabine .tarefa {
+    gap: 0.3rem;
   }
 }
