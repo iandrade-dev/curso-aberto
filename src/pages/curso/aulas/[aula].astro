@@ -42,7 +42,7 @@ const linkTrilha = '/curso/#trilha-' + aula.trackId;
       <ConcluirFeira slot="resultado" proxima={proxima} />
     </FeiraIa>
   ) : (
-  <article class="wrap curso-leitura" data-curso-leitura={aula.id}>
+  <article class="wrap curso-leitura" data-curso-leitura={aula.id} data-aula-livre={indice < 3 && import.meta.env.PUBLIC_CURSO_CONTAS === "1" ? JSON.stringify(grupo[indice]) : undefined}>
     <header class="leitura-cabecalho">
       <div class="leitura-topo">
         <a href={linkTrilha}>{trilha.title}</a>

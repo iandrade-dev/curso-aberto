@@ -226,7 +226,7 @@ export function montarProva(raiz, aula, usuario) {
     }
   }, { signal });
 
-  void buscarProgresso().then(progresso => {
+  void buscarProgresso(usuario).then(progresso => {
     if (!ativo || gravando || concluida || !progresso?.completed.includes(aula.id)) return;
     concluida = true;
     avisoFinal = 'Esta aula já consta como concluída.';

@@ -57,8 +57,10 @@ export function saldoLocal() {
   return Math.max(0, lerProgressoLocal().length * 10 - (bonus ? 10 : 0));
 }
 
-export async function buscarProgresso(): Promise<ProgressoCurso | null> {
-  if (!comContas) return { completed: lerProgressoLocal(), coins: saldoLocal() };
+// O marcador usa um caractere proibido em nomes de conta.
+export const visitante = '@visitante';
+export async function buscarProgresso(usuario?: string): Promise<ProgressoCurso | null> {
+  if (!comContas || usuario === visitante) return { completed: lerProgressoLocal(), coins: saldoLocal() };
   try {
     return await pedirCurso<ProgressoCurso>('/progress');
   } catch (error) {
@@ -68,7 +70,7 @@ export async function buscarProgresso(): Promise<ProgressoCurso | null> {
 }
 
 export async function concluirNaConta(id: string, username: string): Promise<ProgressoCurso> {
-  if (!comContas) {
+  if (!comContas || username === visitante) {
     if (!guardarConclusaoLocal(id)) throw new ErroCurso(507);
     return { completed: lerProgressoLocal(), coins: saldoLocal() };
   }

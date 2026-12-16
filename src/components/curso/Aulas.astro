@@ -85,7 +85,7 @@ const projetos = [
                 <li data-aula-id={aula.id} data-filtro={aula.title+' '+modulo.titulo+' '+aula.objective+' '+aula.sections.map(s=>s.title).join(' ')}>
                   <a href={'/curso/aulas/' + aula.id + '/'}>
                     <span>{aula.title}</span>
-                    {(modulo.inicio === 1 && indice === 0) && <span class="trilha-comeco">Começar</span>}
+                    {(modulo.inicio + indice <= 3 && import.meta.env.PUBLIC_CURSO_CONTAS === "1") && <span class="trilha-comeco">Livre</span>}
                     <small data-aula-minutos={aula.minutes}>{aula.minutes} min</small>
                   </a>
                 </li>

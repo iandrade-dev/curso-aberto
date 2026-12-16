@@ -234,7 +234,7 @@ export function abrir(
       try {
         cancelarCorte();
         atualizar();
-        const antes = (await buscarProgresso())?.completed.includes(id);
+        const antes = (await buscarProgresso(usuario))?.completed.includes(id);
         const saldo = await concluirNaConta(id, usuario);
         feito = true;
         som?.fechar();

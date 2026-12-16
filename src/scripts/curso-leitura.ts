@@ -2,6 +2,7 @@ import type { Oficina } from '../curso/oficina-tipos';
 import type { Aula } from '../data/curso';
 import {
   comContas,
+  visitante,
   pedirCurso,
   ErroCurso,
   type ContaCurso,
@@ -159,7 +160,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
 
       questao.append(opcoes, feedback, completar, registro);
       corpo.append(questao);
-      void buscarProgresso()
+      void buscarProgresso(usuario)
         .then((progresso) => {
           if (!progresso?.completed.includes(id)) return;
           concluida = true;
@@ -205,23 +206,30 @@ function montarLeitura(raiz: HTMLElement, id: string) {
     status.textContent = 'Carregando a aula…';
     entrar.hidden = tentar.hidden = true;
     try {
+      const livre = raiz.dataset.aulaLivre;
       const { account } = comContas
-        ? await pedirCurso<{ account: ContaCurso | null }>('/session')
+        ? await pedirCurso<{ account: ContaCurso | null }>('/session').catch((erro) => {
+            if (!livre || (jogador && jogador !== visitante)) throw erro;
+            return { account: null };
+          })
         : { account: null };
-      if (comContas && !account) throw new ErroCurso(401);
-      const usuario = account?.username ?? 'local';
+      if (comContas && !account && !livre) throw new ErroCurso(401);
+      const usuario = account?.username ?? (comContas ? visitante : 'local');
       if (jogador && jogador !== usuario) {
         location.reload();
         return;
       }
-      const lesson =
-        import.meta.env.PUBLIC_CURSO_CONTAS === '1'
+      const lesson = livre
+        ? (JSON.parse(livre) as Leitura)
+        : import.meta.env.PUBLIC_CURSO_CONTAS === '1'
           ? (await pedirCurso<{ lesson: Leitura }>('/lessons/' + encodeURIComponent(id) + '?catalog=aberto'))
               .lesson
           : ((await import('../data/curso')).aulas.find((item) => item.id === id) as Leitura | undefined);
       if (lesson?.id !== id) throw new Error('Aula ausente');
-      sessao.hidden = !account;
-      sessao.textContent = account ? 'Conectado como ' + usuario + '.' : '';
+      sessao.hidden = !comContas;
+      sessao.textContent = account
+        ? 'Conectado como ' + usuario + '.'
+        : 'Aula livre · Seu progresso fica neste navegador.';
       conta.hidden = false;
       if (entrega && !modoTexto) {
         if (!jogador) {
@@ -331,7 +339,8 @@ function montarLeitura(raiz: HTMLElement, id: string) {
       entrada.hidden = false;
       if (erro instanceof ErroCurso && erro.status === 401) {
         sessao.hidden = conta.hidden = true;
-        status.textContent = 'Entre com uma conta gratuita para abrir esta aula e guardar seu progresso.';
+        status.textContent =
+          'As três primeiras aulas de cada trilha são livres. A partir da quarta, entre com uma conta gratuita para continuar.';
         entrar.hidden = false;
         return;
       }

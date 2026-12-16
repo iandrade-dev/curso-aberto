@@ -6,7 +6,7 @@ const convite = '/curso/conta/?guardar=ia-missao&aula=' + encodeURIComponent(pro
 <section class="feira-conclusao" id="feira-conclusao" hidden aria-label="Conclusão da aula">
   <p data-feira-registro role="status" aria-live="polite"></p>
   <div class="feira-convite" data-feira-convite hidden>
-    <p>Crie uma conta grátis para acompanhar seu progresso e fazer a próxima aula. Basta escolher um nome de usuário e uma senha.</p>
+    <p>As próximas duas aulas também são livres. Você pode criar uma conta para guardar seu progresso em outros aparelhos.</p>
     <div class="feira-continuar">
       <a class="feira-acao" href={convite + '&cadastro=1'}>Criar conta e continuar</a>
       <a href={convite}>Já tenho conta</a>
@@ -37,7 +37,7 @@ const convite = '/curso/conta/?guardar=ia-missao&aula=' + encodeURIComponent(pro
       if (dono !== donoDoResultado()) return;
       status.textContent = mensagem;
       convite.hidden = acao !== 'convite';
-      proxima.hidden = acao !== 'proxima';
+      proxima.hidden = acao !== 'proxima' && acao !== 'convite';
       repetir.hidden = acao !== 'tentar';
       painel.hidden = false;
     }
