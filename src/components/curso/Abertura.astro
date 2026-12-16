@@ -41,8 +41,6 @@ const apresentacoes = [
     <section class="abertura-oficina" data-curso-abertura aria-label="Explore as trilhas">
       <div class="abertura-visor" data-abertura-palco>
         <img src="/curso/abertura/estudio.png" alt="" width="960" height="540" fetchpriority="high" data-abertura-poster />
-        <canvas width="480" height="270" data-abertura-canvas aria-hidden="true" hidden></canvas>
-        <canvas width="480" height="270" data-abertura-reserva aria-hidden="true" hidden></canvas>
         {estacoesAbertura.map(estacao => (
           <span
             class="abertura-alvo"
@@ -98,40 +96,16 @@ const apresentacoes = [
 </header>
 
 <script>
-  import { quadroAbertura } from '../../curso/abertura-cena.mjs';
-  import { criarPalco } from '../../curso/prova-palco.mjs';
-
-  let aberta: HTMLElement | null = null;
-  let fecharPalco: (() => void) | undefined;
-
   function iniciarAbertura() {
     const raiz = document.querySelector<HTMLElement>('[data-curso-abertura]');
-    if (!raiz || raiz === aberta) return;
-    aberta = raiz;
+    if (!raiz || raiz.dataset.ready) return;
+    raiz.dataset.ready = '1';
 
     const quadro = raiz.querySelector<HTMLElement>('[data-abertura-palco]')!;
     const poster = raiz.querySelector<HTMLImageElement>('[data-abertura-poster]')!;
     const guia = raiz.querySelector<HTMLElement>('[data-abertura-guia]')!;
     const escolhas = raiz.querySelectorAll<HTMLButtonElement>('[data-abertura-escolha]');
     const projetos = raiz.querySelectorAll<HTMLElement>('[data-abertura-projeto]');
-    let palco: ReturnType<typeof criarPalco> | undefined;
-
-    try {
-      palco = criarPalco(quadro, null, {
-        canvas: quadro.querySelector<HTMLCanvasElement>('[data-abertura-canvas]')!,
-        reserva: quadro.querySelector<HTMLCanvasElement>('[data-abertura-reserva]')!,
-        desenho(destino, trilha) {
-          const { commands, lights } = quadroAbertura(trilha);
-          for (const [metodo, ...parametros] of commands) destino[metodo](...parametros);
-          for (const luz of lights) destino.light(...luz);
-        },
-      });
-      fecharPalco = palco.fechar;
-      poster.hidden = true;
-    } catch {
-      // O pôster e as escolhas continuam disponíveis em navegadores sem canvas.
-    }
-
     function escolher(trilha: string) {
       if (quadro.dataset.aberturaTrilha === trilha) return;
       quadro.dataset.aberturaTrilha = trilha;
@@ -140,7 +114,8 @@ const apresentacoes = [
         botao.setAttribute('aria-pressed', String(botao.dataset.aberturaEscolha === trilha));
       }
       for (const projeto of projetos) projeto.hidden = projeto.dataset.aberturaProjeto !== trilha;
-      palco?.desenhar(trilha);
+      // Os quadros vêm de scripts/gerar-abertura.mjs. O catálogo não precisa iniciar WebGL.
+      poster.src = '/curso/abertura/' + trilha + '.png';
     }
 
     for (const atalho of raiz.querySelectorAll<HTMLAnchorElement>('[data-abertura-atalho]')) atalho.hidden = true;
@@ -155,11 +130,6 @@ const apresentacoes = [
   }
 
   document.addEventListener('astro:page-load', iniciarAbertura);
-  document.addEventListener('astro:before-swap', () => {
-    fecharPalco?.();
-    fecharPalco = undefined;
-    aberta = null;
-  });
   iniciarAbertura();
 </script>
 
@@ -205,7 +175,7 @@ const apresentacoes = [
     aspect-ratio: 16 / 9;
     background: #16232a;
   }
-  .abertura-visor img, .abertura-visor canvas {
+  .abertura-visor img {
     position: absolute;
     inset: 0;
     width: 100%;
