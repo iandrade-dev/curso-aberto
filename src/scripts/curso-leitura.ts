@@ -208,7 +208,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
         location.reload();
         return;
       }
-      const lesson = comContas
+      const lesson = import.meta.env.PUBLIC_CURSO_CONTAS === '1'
         ? (await pedirCurso<{ lesson: Leitura }>('/lessons/' + encodeURIComponent(id) + '?catalog=aberto')).lesson
         : (await import('../data/curso')).aulas.find(item => item.id === id) as Leitura | undefined;
       if (lesson?.id !== id) throw new Error('Aula ausente');
