@@ -224,6 +224,9 @@ try {
         assert.match(await q('.resultado').innerText(), r ? /20h/ : /18h/);
         await q('.formas input').fill(plano[2]);
         assert.ok(await avancar.isHidden());
+        assert.ok(await q('.mesa-pixel').isHidden());
+        await q('.pc-topo button').press('Enter');
+        assert.ok(await projetor.isVisible());
       }
       const antes = await q('.resultado').innerText();
       for (const [i, v] of plano.entries()) {

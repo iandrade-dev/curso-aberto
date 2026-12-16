@@ -94,8 +94,7 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
         (cinema || ia ? 'Nina' : 'Bia') + '  /  ' + (solo ? '2 de 2 · Desafio' : '1 de 2 · Ensaio guiado'),
       ),
     );
-    if (cabine) fala.append(no('p', pedido));
-    else if (!solo) fala.append(no('p', objective));
+    if (!cabine && !solo) fala.append(no('p', objective));
     header.append(rosto, fala);
     const painel = no('div', '', 'tarefa'),
       prova = no('section', '', 'resultado'),
@@ -131,7 +130,10 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
       busy = true;
       confirmar.disabled = true;
       formas.inert = true;
-      if (cabine) prova.inert = true;
+      if (cabine) {
+        mesa.inert = true;
+        sair.disabled = true;
+      }
       voltar.disabled = reset.disabled = true;
       try {
         const anterior = await buscarProgresso(usuario);
@@ -173,7 +175,6 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
           botao('Refazer a aula', () => mostrar(true)),
         );
         trabalho.replaceChildren(feedback, fim);
-        if (cabine) prova.querySelectorAll('button').forEach((b) => (b.disabled = true));
         tit.focus();
       } catch {
         feedback.textContent =
@@ -181,7 +182,8 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
       } finally {
         busy = false;
         formas.inert = false;
-        prova.inert = false;
+        mesa.inert = false;
+        sair.disabled = false;
         confirmar.disabled = reset.disabled = voltar.disabled = false;
       }
     });
@@ -195,6 +197,15 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
     base.append(reset);
     if (solo) base.append(voltar);
     let mudou = false;
+    const mesa = no('div', '', 'mesa-pixel');
+    const terminal = no('div', '', 'pc-pixel');
+    const visor = no('canvas', '', 'cartaz-pixel');
+    const sair = botao('← Cabine', () => {
+      vals[0] = '';
+      for (const b of mesa.querySelectorAll('button')) b.setAttribute('aria-pressed', 'false');
+      atualizar();
+      mesa.querySelectorAll('button')[1].focus({ preventScroll: true });
+    });
     function atualizar() {
       const q = testar(...vals);
       const ok = q.passou && mudou;
@@ -212,7 +223,20 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
           endereco = formas.children[1] as HTMLElement;
         historico.hidden = vals[0] !== 'GitHub';
         endereco.hidden = historico.hidden || !vals[1];
-        estado.textContent = ok ? '✓ Projeto localizado' : vals[0] || 'Abra um objeto da cabine';
+        const entrar = terminal.hidden && !historico.hidden;
+        terminal.hidden = historico.hidden;
+        mesa.hidden = !historico.hidden;
+        estado.textContent = vals[0] && historico.hidden ? q.tela.split('\n')[0] : '';
+        estado.hidden = !estado.textContent;
+        if (!terminal.hidden) {
+          visor.getContext('2d')!.drawImage(palco, 66, 26, 156, 50, 0, 0, 156, 50);
+          visor.setAttribute('aria-label', q.tela.split('\n').pop()!);
+        }
+        feedback.textContent = vals[0] ? q.dica : pedido;
+        if (entrar) {
+          historico.querySelector('button')?.focus({ preventScroll: true });
+          if (header.getBoundingClientRect().top < 0) header.scrollIntoView({ block: 'start' });
+        }
       } else if (cinema) {
         const lugares = Number(q.arte?.match(/ocupada/g)?.length || 0);
         const lugar = lugares
@@ -323,21 +347,41 @@ export function montar(root: HTMLElement, aula: Material, usuario: string) {
     }
     if (cabine) {
       quadro.classList.add('cabine');
-      const mesa = no('div', '', 'mesa-pixel');
-      mesa.append(palco, formas.children[0]);
-      prova.prepend(mesa);
-      titulo.textContent = solo ? 'Recupere o horário original' : 'Encontre a correção';
       ajuda.open = false;
+      mesa.append(palco, formas.children[0], estado);
+      const topo = no('div', '', 'pc-topo');
+      topo.append(sair, no('strong', 'GitHub · histórico'));
+      const projeto = no('div', '', 'pc-projeto');
+      const pasta = no('div', '', 'pc-pasta');
+      pasta.append(
+        no('span', 'Perfil / Projeto'),
+        no('strong', solo ? 'bia / cine-jardim' : 'nina / cine-praca'),
+      );
+      visor.width = 156;
+      visor.height = 50;
+      visor.setAttribute('role', 'img');
+      projeto.append(pasta, visor);
+      terminal.append(topo, projeto, formas, confirmar);
+      terminal.hidden = true;
+      confirmar.textContent = solo ? 'Enviar para Bia e concluir →' : 'Enviar para Davi →';
+      tela.className = 'transcricao';
+      tela.tabIndex = -1;
       tela.setAttribute('aria-live', 'polite');
+      fala.append(feedback);
+      trabalho.append(header, mesa, terminal, base);
+      prova.replaceChildren(trabalho, tela);
+      painel.append(prova);
+      quadro.replaceChildren(painel, ajuda, guia, refs, menu);
+    } else {
+      trabalho.append(titulo, formas, feedback, confirmar, base);
+      painel.append(prova, trabalho);
+      quadro.replaceChildren(header, ajuda, painel, guia, refs, menu);
     }
-    trabalho.append(titulo, formas, feedback, confirmar, base);
-    painel.append(prova, trabalho);
-    if (cabine) quadro.replaceChildren(header, painel, ajuda, guia, refs, menu);
-    else quadro.replaceChildren(header, ajuda, painel, guia, refs, menu);
     atualizar();
     if (foco) {
       header.tabIndex = -1;
       header.focus();
+      if (cabine) header.scrollIntoView({ block: 'start' });
     }
   }
   mostrar();

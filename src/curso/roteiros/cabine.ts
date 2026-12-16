@@ -16,20 +16,17 @@ export function repositorio(solo: boolean) {
   return caso(
     solo
       ? 'Bia quer saber o que dizia o cartaz antes da correção. Encontre a primeira versão e envie o endereço do projeto dela.'
-      : 'A sessão mudou das 18h para as 19h. Toque nos objetos da cabine para achar o histórico e projetar o cartaz corrigido.',
+      : 'A sessão mudou das 18h para as 19h. Abra os objetos da bancada e encontre a versão corrigida para o Davi.',
     [
       { ...escolha('Escolha uma fonte', celular, pc, usb), valor: '' },
       { ...escolha('Histórico · abra uma versão', primeiro, segundo), valor: '' },
-      campo('Endereço do projeto no GitHub', solo ? '' : 'github.com/'),
+      campo(
+        solo ? 'Mensagem para Bia · link do projeto' : 'Mensagem para Davi · link do projeto',
+        solo ? '' : 'github.com/',
+      ),
     ],
     (fonte, versao, url) => {
-      if (!fonte)
-        return tela(
-          'Cabine de projeção · simulação',
-          false,
-          'Cada objeto guarda uma cópia. Abra um deles para descobrir o que ficou salvo.',
-          '',
-        );
+      if (!fonte) return tela('Cabine de projeção · simulação', false, 'Abra uma das cópias na bancada.', '');
       if (fonte !== pc)
         return tela(
           (fonte === usb ? 'copia.zip · index.html e cartaz.jpg' : 'Mensagem · cartaz.jpg') +
@@ -53,14 +50,14 @@ export function repositorio(solo: boolean) {
           (versao ? '\nEm projeção · ' + horario(solo, versao) : '\n2 versões salvas'),
         certo && link === 'github.com/' + dono + '/' + projeto,
         !versao
-          ? 'O repositório guarda arquivos e histórico. Cada registro é um commit. Abra um para ver o cartaz daquele momento.'
+          ? 'O repositório guarda os arquivos e o histórico. Abra um dos registros, chamados commits, para projetar o cartaz.'
           : !certo
             ? solo
               ? 'Esse é o novo horário. Volte ao registro anterior à correção.'
               : 'Este foi o primeiro horário. Abra a correção e veja o que muda na tela.'
             : link === 'github.com/' + dono
               ? 'Esse é só o perfil. Acrescente uma barra e o nome do projeto.'
-              : 'Você encontrou o horário. Escreva github.com/ seguido do perfil, uma barra e o nome do projeto.',
+              : 'Monte o link com github.com/ seguido do perfil, uma barra e o nome do projeto.',
         (solo ? 'Bia recuperou o horário original' : 'Davi viu o horário corrigido') +
           ' de ' +
           horario(solo, versao) +
@@ -95,8 +92,16 @@ export function projetar(
     ctx.font = 'bold ' + tamanho + 'px monospace';
     ctx.fillText(s, 144, y);
   };
+  ctx.clearRect(0, 0, 288, 156);
   desenhar(canvas, { lugar: 'cabine', faixa: '', luz: false, lugares: 0, alvo: 0 }, 0, 0, false);
   b(63, 23, 162, 64, noite);
+  for (const lado of [0, 1]) {
+    for (let i = 0; i < 7; i++) {
+      const x = lado ? 284 - i * 8 : i * 8;
+      b(x, 21, 4, 64, i % 2 ? '#f46e72' : '#912e54');
+      b(x, 53, 4, 4, '#ffa568');
+    }
+  }
   for (let i = 0; i < 10; i++)
     b(
       66,
