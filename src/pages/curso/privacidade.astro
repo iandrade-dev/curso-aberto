@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/CursoEstudio.astro';
+import '../../styles/global.css';
+import '../../styles/biblioteca.css';
+---
+<Base biblioteca titulo="Política de Privacidade · Curso Aberto" descricao="Entenda como o Curso Aberto usa seus dados de acesso e de estudo.">
+  <article class="wrap privacidade">
+    <a href="/curso/">← Curso Aberto</a>
+    <h1>Política de Privacidade</h1>
+    <p>O Curso Aberto é mantido por Igor Andrade. Esta política descreve a instalação pública do curso em iandrade-curso-aberto.vercel.app.</p>
+    <h2>Estudo sem conta</h2>
+    <p>As três primeiras aulas de cada trilha ficam abertas. O navegador guarda conclusões, rascunhos e preferências neste aparelho. Você pode apagar esses registros nos dados do site. Para levar conclusões à sua conta, escolha “Guardar conclusões deste navegador”.</p>
+    <h2>Conta e login com Google</h2>
+    <p>Você pode usar um nome de usuário e senha ou continuar com o Google. A senha do curso é armazenada em forma de hash. Se usar o Google, o navegador se comunica com o Google para exibir o botão e autenticar você. O servidor valida a credencial e guarda o identificador único do Google para reconhecer sua conta. O curso não armazena a foto, o nome ou o e-mail do perfil Google. Você não precisa fornecer a senha do Google ao curso.</p>
+    <p>O botão usa o Google Identity Services, sujeito à <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>. Você pode gerenciar as permissões em <a href="https://myaccount.google.com/connections">Conexões da Conta Google</a>. Revogar o acesso no Google não apaga seu progresso no curso.</p>
+    <h2>Progresso e funcionamento</h2>
+    <p>O curso usa cookies de autenticação e registra usuário, conclusões, moedas, compras com moedas virtuais e tentativas da feira para retomar atividades. A sessão dura até sete dias ou até você sair. Os serviços de hospedagem e a API processam dados técnicos como o endereço IP para entregar o site e limitar tentativas de acesso.</p>
+    <h2>Contato e exclusão</h2>
+    <p>Para consultar, corrigir ou excluir dados da conta, escreva para <a href="mailto:iandradedevbr@gmail.com">iandradedevbr@gmail.com</a>. Informe seu usuário do curso. Nunca envie senhas, códigos ou credenciais.</p>
+  </article>
+</Base>
+<style>
+.privacidade{max-width:44rem;margin:3rem auto;padding:0 1.2rem;line-height:1.65;overflow-wrap:anywhere}
+.privacidade h1,.privacidade h2{line-height:1.15;margin-top:1.4em}
+.privacidade a{color:var(--ceu)}
+</style>
