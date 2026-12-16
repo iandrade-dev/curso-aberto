@@ -1,7 +1,7 @@
 import { buscarProgresso, concluirNaConta, visitante } from '../../scripts/curso-conta';
 import { retrato } from '../../scripts/nina';
 import type { Aula } from '../../data/curso';
-import { desenharSala } from './sala';
+import { desenharSala, type Cena } from './sala';
 import './turma.css';
 
 const interesses = [
@@ -11,32 +11,27 @@ const interesses = [
     nome: 'Lia',
     fala: 'Desenho no caderno. Quero reunir minhas ilustrações num lugar que meus amigos possam visitar.',
     gancho: 'Também quero mostrar meus desenhos.',
-    pergunta: 'Qual desenho você colocaria primeiro?',
+    pergunta: 'Qual ilustração você mostraria primeiro?',
     volta: 'Um retrato do meu cachorro! E você, o que gosta de desenhar?',
   },
   {
     tema: 'Receitas',
     meta: 'guardar receitas da família',
     nome: 'Rui',
-    fala: 'Minha avó me ensinou a fazer pão. Quero guardar o passo a passo dos pratos dela para meus irmãos.',
+    fala: 'Aprendi a fazer pão com minha avó. Quero guardar o passo a passo dos pratos dela.',
     gancho: 'Também quero reunir receitas da família.',
-    pergunta: 'Qual prato da sua família vai abrir a página?',
-    volta: 'O pão de domingo. Você também aprendeu a cozinhar com alguém da família?',
+    pergunta: 'Como se faz o pão da sua avó?',
+    volta: 'Ela começa misturando farinha, água e fermento. Quer a receita toda?',
   },
   {
     tema: 'Música',
     meta: 'divulgar shows',
     nome: 'Jo',
-    fala: 'Toco numa banda. Queria uma página onde as pessoas pudessem ver as datas das nossas apresentações.',
+    fala: 'Toco numa banda. Quero publicar as datas das nossas apresentações.',
     gancho: 'Também quero divulgar shows.',
-    pergunta: 'Quando vai ser a próxima apresentação?',
+    pergunta: 'Qual é a data do próximo show?',
     volta: 'Sábado, na praça! Você também toca ou ajuda a organizar?',
   },
-];
-const começos = [
-  'Estou começando do zero.',
-  'Já tentei aprender por conta própria.',
-  'Tenho curiosidade sobre como os sites funcionam.',
 ];
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, texto = '', classe = '') {
   const n = document.createElement(tag);
@@ -64,15 +59,34 @@ export function montarTurma(root: HTMLElement, aula: Pick<Aula, 'id' | 'sources'
   fala.append(titulo, frase);
   guia.append(retratoNina, fala);
   guia.tabIndex = -1;
-  const cena = el('div', '', 'sala-turma'),
+  const cena = el('div', '', 'palco-turma'),
     arte = el('canvas'),
-    lugares = el('div', '', 'lugares'),
+    alvos = el('div', '', 'objetos'),
     quadro = el('div', '', 'mensagens'),
     rodape = el('div', '', 'pe-turma');
+  arte.width = 240;
+  arte.height = 160;
   arte.setAttribute('aria-hidden', 'true');
-  cena.append(arte, lugares);
-  quadro.setAttribute('aria-live', 'polite');
-  sala.append(guia, cena, quadro, rodape);
+  const balao = el('div', '', 'balao'),
+    cidade = el('div', '', 'bairro');
+  balao.setAttribute('role', 'status');
+  cidade.append(arte, alvos);
+  cena.append(balao, cidade);
+  const coluna = el('div', '', 'coluna');
+  coluna.append(guia, quadro);
+  sala.append(coluna, cena);
+  const voltar = botao('← Voltar', () => {
+    const ultimo = historico.pop();
+    if (ultimo) {
+      estado = ultimo;
+      render();
+    }
+  });
+  const pausa = botao('', () => {
+    movimento = !movimento;
+    animar();
+  });
+  rodape.append(voltar, pausa);
   const fontes = el('details', '', 'guia');
   fontes.append(el('summary', 'Leituras sobre participar de uma comunidade'));
   for (const s of aula.sources) {
@@ -84,190 +98,243 @@ export function montarTurma(root: HTMLElement, aula: Pick<Aula, 'id' | 'sources'
   }
   const caderno = el('a', 'Caderno da aula');
   caderno.href = '?modo=texto';
-  mural.append(sala, fontes, caderno);
+  rodape.append(caderno);
+  mural.append(sala, rodape, el('small', 'Turma fictícia · Suas mensagens ficam neste navegador.'), fontes);
   root.replaceChildren(mural);
-  let etapa = 0,
-    inicio = 0,
-    tema = 0,
-    pessoa = -1,
+  let estado = { etapa: 0, tema: -1, pessoa: -1 },
     ativa = true,
     salvando = false;
-  const nome = interesses.map((a) => a.nome);
-  const apresentacao = () =>
-    'Oi, turma! ' + começos[inicio] + ' Quero criar um site para ' + interesses[tema].meta + '.';
-  const resposta = () =>
-    'Oi, ' + interesses[tema].nome + '! ' + interesses[tema].gancho + ' ' + interesses[tema].pergunta;
+  const historico: (typeof estado)[] = [];
+  let fundo: Cena = 'camera',
+    destaque = -1,
+    movimento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let relogio = 0,
+    passo = 0;
+  function pintar() {
+    desenharSala(arte, fundo, destaque, passo);
+  }
+  function animar() {
+    clearInterval(relogio);
+    mural.classList.toggle('em-movimento', movimento);
+    pausa.textContent = movimento ? 'Pausar cena' : 'Animar cena';
+    if (movimento)
+      relogio = window.setInterval(() => {
+        if (!document.hidden && ativa && root.offsetWidth) {
+          passo++;
+          pintar();
+        }
+      }, 170);
+  }
+  function ir(etapa: number, alteracoes: Partial<typeof estado> = {}) {
+    historico.push(estado);
+    estado = { ...estado, etapa, ...alteracoes };
+    render();
+  }
+  function objeto(nome: string, classe: string, acionar: () => void) {
+    const b = botao('', acionar, 'objeto ' + classe);
+    b.append(el('span', nome));
+    alvos.append(b);
+    return b;
+  }
   function mensagem(autor: string, conteudo: string, eu = false) {
     const linha = el('div', '', eu ? 'recado meu' : 'recado');
     linha.append(el('strong', autor), el('p', conteudo));
     quadro.append(linha);
   }
-  function acao(texto: string, destino: number) {
-    quadro.append(botao(texto, () => abrir(destino), 'principal'));
+  function papel(texto: string, classe = '') {
+    const folio = el('div', texto, 'papel ' + classe);
+    alvos.append(folio);
+    return folio;
   }
-  function montarLugares() {
-    lugares.replaceChildren();
-    const grupo = etapa < 6 ? ['Lia', 'Nina', 'Jo'] : nome;
-    grupo.forEach((nome, i) => {
-      if (etapa === 1 && i === 0) {
-        const b = botao('Lia', () => abrir(2));
-        b.setAttribute('aria-label', 'Ver como a Nina responde à Lia');
-        lugares.append(b);
-      } else if (etapa === 6) {
-        const b = botao(nome, () => {
-          pessoa = i;
-          abrir(6);
-        });
-        b.setAttribute('aria-pressed', String(i === pessoa));
-        b.setAttribute('aria-label', 'Ler apresentação de ' + nome);
-        lugares.append(b);
-      } else lugares.append(el('span', nome));
-    });
-    desenharSala(arte, etapa === 1 || etapa === 2 ? 0 : etapa < 6 ? 1 : pessoa, etapa < 6);
-  }
-  function abrir(n: number) {
-    etapa = n;
-    quadro.replaceChildren();
-    rodape.replaceChildren(el('small', 'Treino com personagens fictícios · Nada é publicado.'));
-    montarLugares();
-    titulo.textContent =
-      n < 3
-        ? 'Nina · Boas-vindas'
-        : n < 6
-          ? 'Nina · Sua apresentação'
-          : n < 9
-            ? 'Nina · Desafio final'
-            : 'Nina · Conversa iniciada';
-    if (n > 0 && n < 9)
-      rodape.append(
-        botao('Voltar', () => {
-          if (n === 6) pessoa = -1;
-          abrir(n - 1);
-        }),
-      );
+  const apresentacao = () => 'Oi! Meu primeiro site vai servir para ' + interesses[estado.tema].meta + '.';
+  const trechos = ['minhas ilustrações', 'passo a passo dos pratos dela', 'datas das nossas apresentações'];
+  function render(focar = true) {
+    const { etapa: n, tema, pessoa } = estado;
     const alvo = interesses[tema];
+    voltar.hidden = n === 0 || n === 9;
+    quadro.className = 'mensagens';
+    quadro.replaceChildren();
+    alvos.replaceChildren();
+    balao.hidden = ![5, 9, 10].includes(n);
+    balao.className = 'balao fala' + pessoa;
+    balao.textContent =
+      n === 5 ? (pessoa < 0 ? 'Quem tem uma ideia parecida com a sua?' : interesses[pessoa].fala) : '';
+    mural.dataset.etapa = String(n);
+    const guiaTexto = (nome: string, orientacao: string) => {
+      titulo.textContent = nome;
+      frase.textContent = orientacao;
+    };
+    destaque = -1;
     if (n === 0) {
-      frase.textContent =
-        'Boas-vindas! Aqui você vai aprender a criar sites, como as páginas que abre no celular. Pode chegar sem saber programar. Vamos nos apresentar?';
-      mensagem('Nina', 'Oi, turma! Sou a Nina.');
-      quadro.append(
-        el(
-          'p',
-          'Vou contar o que quero fazer. Assim, alguém pode descobrir que tem o mesmo interesse.',
-          'pista',
-        ),
+      fundo = 'camera';
+      guiaTexto(
+        'Boas-vindas à turma!',
+        'Sou a Nina. Vamos aprender a criar sites do zero. Para conhecer a turma, vou contar o que gosto de fazer e o que quero criar.',
       );
-      acao('Ver o que a Nina quer criar', 1);
+      mensagem('Nina', 'Oi, turma! Adoro fotografar meu bairro.');
+      quadro.append(el('p', 'Toque na câmera para incluir a foto do cinema no meu recado.', 'pista'));
+      alvos.append(el('span', 'CINE PRAÇA', 'letreiro'));
+      objeto('Fotografar', 'camera', () => ir(1));
     } else if (n === 1) {
-      frase.textContent =
-        'Acrescentei uma ideia à minha apresentação. A Lia percebeu que temos algo em comum. Veja se você encontra esse detalhe na conversa.';
-      mensagem('Nina', 'Oi, turma! Sou a Nina. Quero criar um site com fotos das ruas do meu bairro.');
-      mensagem('Lia', 'Eu também fotografo a cidade! Gosto das fachadas antigas.');
-      quadro.append(el('p', 'Toque na Lia na sala para ver como eu respondo.', 'pista'));
-    } else if (n === 2) {
-      frase.textContent =
-        'Primeiro eu mostro que li a mensagem da Lia. Depois faço uma pergunta sobre o que ela contou. Assim ela tem por onde continuar.';
-      mensagem('Lia', 'Eu também fotografo a cidade! Gosto das fachadas antigas.');
+      fundo = 'foto';
+      guiaTexto('Um detalhe aproxima', 'A Lia viu minha foto do cinema e descobriu que temos algo em comum.');
       mensagem(
         'Nina',
-        'Lia, eu também adoro as fachadas antigas! Qual prédio você mais gosta de fotografar?',
-        true,
+        'Oi, turma! Adoro fotografar meu bairro. Quero criar um site com fotos das ruas daqui.',
       );
-      mensagem('Lia', 'O cinema da praça. Ainda tem as letras de quando minha mãe era criança.');
-      acao('Montar minha apresentação', 3);
+      quadro.append(el('p', 'Chegou um recado da Lia. Abra o envelope.', 'pista'));
+      const foto = el('canvas', '', 'foto-revelada');
+      foto.width = 172;
+      foto.height = 94;
+      desenharSala(arte, 'foto', -1, passo);
+      foto.getContext('2d')!.drawImage(arte, 34, 8, 172, 94, 0, 0, 172, 94);
+      foto.setAttribute('role', 'img');
+      foto.setAttribute('aria-label', 'Foto do cinema da praça à noite');
+      alvos.append(foto, el('span', 'CINE PRAÇA', 'nome-foto'));
+      objeto('Ler recado', 'envelope', () => ir(2));
+    } else if (n === 2) {
+      fundo = 'carta';
+      guiaTexto(
+        'O que nos aproxima?',
+        'A Lia também fotografa a cidade. Vou usar um detalhe que ela contou para puxar conversa.',
+      );
+      quadro.append(
+        el('p', 'Toque em “fachadas antigas” no recado. Veja como a frase vira uma pergunta.', 'pista'),
+      );
+      const recado = papel('', 'carta');
+      recado.append(
+        el('strong', 'Lia escreveu'),
+        'Também fotografo o bairro! Gosto das ',
+        botao('fachadas antigas', () => ir(3), 'trecho'),
+        '.',
+      );
     } else if (n === 3) {
-      frase.textContent =
-        'Vamos montar uma mensagem curta. Escolha uma frase que combine com seu momento ou experimente um exemplo. Você pode trocar depois.';
-      mensagem('Seu rascunho', 'Oi, turma!', true);
-      começos.forEach((s, i) =>
-        quadro.append(
-          botao(s, () => {
-            inicio = i;
-            abrir(4);
-          }),
-        ),
+      fundo = 'cinema';
+      guiaTexto(
+        'Agora temos uma conversa',
+        'Eu mostrei que li o recado e perguntei sobre algo que interessa à Lia.',
       );
+      mensagem('Nina', 'Também adoro fachadas antigas! Qual prédio você mais gosta de fotografar?', true);
+      mensagem('Lia', 'O cinema da praça! Minha mãe ia lá quando era criança.');
+      quadro.append(el('p', 'Abra o caderno para montar sua apresentação.', 'pista'));
+      alvos.append(el('span', 'CINE PRAÇA', 'letreiro'));
+      objeto('Meu caderno', 'livro', () => ir(4));
     } else if (n === 4) {
-      frase.textContent =
-        'Agora acrescente algo que você gostaria de fazer com um site. Escolha um dos exemplos para ver como fica a frase inteira.';
-      mensagem('Seu rascunho', 'Oi, turma! ' + começos[inicio], true);
-      [2, 0, 1].forEach((i) =>
-        quadro.append(
-          botao('Quero ' + interesses[i].meta, () => {
-            tema = i;
-            abrir(5);
-          }),
-        ),
+      fundo = 'mesa';
+      destaque = tema;
+      guiaTexto(
+        'Seu primeiro recado',
+        'Escolha um objeto da bancada. Ele vai completar a frase com uma ideia para o seu site. Você pode trocar antes de enviar.',
       );
+      const texto = papel(alvo ? apresentacao() : 'Oi! Meu primeiro site vai servir para…', 'rascunho');
+      texto.setAttribute('aria-live', 'polite');
+      ['Desenho', 'Receita', 'Música'].forEach((rotulo, i) => {
+        const b = objeto(rotulo, 'item pos' + i, () => {
+          estado = { ...estado, tema: i };
+          render(false);
+          alvos.querySelector<HTMLButtonElement>('.pos' + i)?.focus({ preventScroll: true });
+        });
+        b.setAttribute('aria-pressed', String(i === tema));
+      });
+      if (alvo) {
+        quadro.append(el('p', 'Toque no selo para mandar o recado à turma.', 'pista'));
+        objeto('Enviar', 'selo', () => ir(5, { pessoa: -1 }));
+      }
     } else if (n === 5) {
-      frase.textContent =
-        'Você contou de onde está partindo e o que quer criar. Agora procure alguém com um interesse parecido. A pessoa pode usar palavras diferentes das suas.';
-      mensagem('Sua apresentação', apresentacao(), true);
-      quadro.append(botao('Trocar meu exemplo', () => abrir(3)));
-      acao('Abrir o mural da turma', 6);
-    } else if (n === 6) {
-      frase.textContent =
-        'Você escreveu “Quero criar um site para ' +
-        alvo.meta +
-        '”. Encontre alguém com um interesse em comum.';
-      if (pessoa < 0)
-        quadro.append(el('p', 'Escolha uma pessoa na sala para abrir a mensagem dela.', 'pista'));
-      else {
+      fundo = 'janelas';
+      destaque = pessoa;
+      guiaTexto(
+        'Encontre alguém da turma',
+        'Toque nas janelas e procure quem quer fazer um site sobre o mesmo assunto.',
+      );
+      mensagem('Seu projeto', 'Uma página para ' + alvo.meta + '.', true);
+      interesses.forEach((a, i) => {
+        const b = objeto(a.nome, 'janela pos' + i, () => {
+          estado = { ...estado, pessoa: i };
+          render(false);
+          alvos.querySelector<HTMLButtonElement>('.pos' + i)?.focus({ preventScroll: true });
+        });
+        b.setAttribute('aria-label', 'Ler apresentação de ' + a.nome);
+        b.setAttribute('aria-pressed', String(i === pessoa));
+      });
+      if (pessoa >= 0) {
         const colega = interesses[pessoa];
-        mensagem(colega.nome, colega.fala);
+
         const pista = el('p', '', 'pista');
         pista.setAttribute('role', 'status');
-        quadro.append(
-          botao(
-            'Responder a ' + colega.nome,
-            () => {
-              if (pessoa !== tema) {
-                pista.textContent =
-                  colega.nome +
-                  ' fala de ' +
-                  colega.tema.toLowerCase() +
-                  '. Seu tema é ' +
-                  alvo.tema.toLowerCase() +
-                  '. Leia outra apresentação na sala.';
-                return;
-              }
-              abrir(7);
-            },
-            'principal',
-          ),
-          pista,
-        );
-      }
-    } else if (n === 7) {
-      frase.textContent =
-        'Sua resposta já conta o que vocês têm em comum. Qual pergunta dá espaço para ' +
-        alvo.nome +
-        ' falar mais sobre a própria ideia?';
-      mensagem(alvo.nome, alvo.fala);
-      mensagem('Seu rascunho', 'Oi, ' + alvo.nome + '! ' + alvo.gancho, true);
-      const pista = el('p', '', 'pista');
-      pista.setAttribute('role', 'status');
-      [1, 2, 0].forEach((i) =>
-        quadro.append(
-          botao(interesses[i].pergunta, () => {
-            if (i === tema) abrir(8);
-            else
-              pista.textContent =
-                'Essa pergunta muda o assunto para ' +
-                interesses[i].tema.toLowerCase() +
-                '. Volte à mensagem de ' +
-                alvo.nome +
-                ' e procure o que essa pessoa quer mostrar.';
-          }),
-        ),
+        quadro.append(pista);
+        objeto('Responder a ' + colega.nome, 'destino', () => {
+          if (pessoa !== tema) {
+            pista.textContent =
+              'Aqui o assunto é ' +
+              colega.tema.toLowerCase() +
+              '. Seu recado fala de ' +
+              alvo.tema.toLowerCase() +
+              '. Abra outra janela.';
+            return;
+          }
+          ir(6);
+        });
+      } else alvos.append(el('span', 'Toque em uma janela', 'legenda'));
+    } else if (n === 6) {
+      fundo = 'carta';
+      guiaTexto(
+        'Que detalhe merece uma pergunta?',
+        'Toque na parte do recado que mostra o que ' +
+          alvo.nome +
+          ' quer compartilhar. Ela vai entrar na sua resposta.',
       );
-      quadro.append(pista);
-    } else if (n === 8) {
-      frase.textContent =
-        'Veja como ficou a conversa. Sua resposta retoma o que a outra pessoa escreveu e abre espaço para ela contar mais.';
+      mensagem('Você', 'Oi, ' + alvo.nome + '! ' + alvo.gancho, true);
+      const recado = papel('', 'carta');
+      const [antes, depois] = alvo.fala.split(trechos[tema]);
+      const dica = el('p', '', 'pista');
+      dica.setAttribute('role', 'status');
+      quadro.append(dica);
+      const ponto = antes.indexOf('.') + 1;
+      recado.append(
+        el('strong', alvo.nome + ' escreveu'),
+        botao(
+          antes.slice(0, ponto),
+          () => {
+            dica.textContent =
+              'Isso conta um pouco da história de ' + alvo.nome + '. Que conteúdo vai aparecer na página?';
+          },
+          'trecho',
+        ),
+        antes.slice(ponto),
+        botao(trechos[tema], () => ir(7), 'trecho'),
+        depois,
+      );
+    } else if (n === 7) {
+      fundo = 'carta';
+      guiaTexto(
+        'Confira a sua resposta',
+        'Você retomou o interesse em comum e fez uma pergunta sobre a ideia de ' +
+          alvo.nome +
+          '. Toque no avião de papel para enviar.',
+      );
       mensagem(alvo.nome, alvo.fala);
-      mensagem('Você', resposta(), true);
-      mensagem(alvo.nome, alvo.volta);
+      papel('Oi, ' + alvo.nome + '! ' + alvo.gancho + ' ' + alvo.pergunta, 'escrita');
+      objeto('Enviar resposta', 'aviao', () => ir(8));
+    } else if (n === 8) {
+      fundo = 'janelas';
+      destaque = pessoa;
+      guiaTexto('Chegou uma resposta!', 'Abra a janela iluminada para ler o que ' + alvo.nome + ' escreveu.');
+      mensagem('Você', 'Oi, ' + alvo.nome + '! ' + alvo.gancho + ' ' + alvo.pergunta, true);
+      const abrir = objeto(alvo.nome, 'janela pos' + pessoa, () => ir(10));
+      abrir.setAttribute('aria-label', 'Abrir resposta de ' + alvo.nome);
+      alvos.append(el('span', '', 'voo pos' + pessoa));
+      alvos.append(el('span', 'Uma nova mensagem', 'legenda'));
+    } else if (n === 10) {
+      fundo = 'janelas';
+      destaque = tema;
+      balao.textContent = alvo.volta;
+      alvos.append(el('span', alvo.nome + ' respondeu', 'legenda'));
+      guiaTexto(
+        'A conversa começou',
+        'Da próxima vez que entrar em um grupo, você já sabe como começar. Conte uma ideia sua e pergunte sobre um detalhe da outra pessoa.',
+      );
+      mensagem('Você', alvo.pergunta, true);
       const erro = el('p');
       erro.setAttribute('role', 'alert');
       quadro.append(
@@ -276,13 +343,14 @@ export function montarTurma(root: HTMLElement, aula: Pick<Aula, 'id' | 'sources'
           async () => {
             if (salvando) return;
             salvando = true;
-            sala.inert = true;
+            mural.inert = true;
             try {
               const antes = await buscarProgresso(usuario);
               if (!ativa) return;
               const saldo = await concluirNaConta(aula.id, usuario);
               if (!ativa) return;
-              abrir(9);
+              estado = { ...estado, etapa: 9 };
+              render();
               frase.textContent = antes?.completed.includes(aula.id)
                 ? 'Você já tinha concluído esta aula. Sua revisão foi registrada.'
                 : 'Você concluiu sua primeira conversa e ganhou 10 moedas.';
@@ -299,7 +367,7 @@ export function montarTurma(root: HTMLElement, aula: Pick<Aula, 'id' | 'sources'
               erro.textContent = 'Não foi possível salvar. Confira sua conexão e tente novamente.';
             } finally {
               salvando = false;
-              sala.inert = false;
+              mural.inert = false;
               if (ativa) guia.focus();
             }
           },
@@ -308,6 +376,11 @@ export function montarTurma(root: HTMLElement, aula: Pick<Aula, 'id' | 'sources'
         erro,
       );
     } else {
+      fundo = 'janelas';
+      destaque = tema;
+      balao.textContent = alvo.volta;
+      alvos.append(el('span', alvo.nome + ' respondeu', 'legenda'));
+      titulo.textContent = 'Aula concluída';
       quadro.classList.add('fecho');
       const label = el('label', 'Sua apresentação · edite se quiser');
       const texto = el('textarea');
@@ -345,23 +418,24 @@ export function montarTurma(root: HTMLElement, aula: Pick<Aula, 'id' | 'sources'
         link,
         botao('Praticar de novo', () => {
           quadro.classList.remove('fecho');
-          pessoa = -1;
-          abrir(0);
+          historico.length = 0;
+          estado = { etapa: 0, pessoa: -1, tema: -1 };
+          render();
         }),
       );
     }
-    if (n === 0 && !root.offsetWidth) return;
-    if (n !== 6 || pessoa === -1) {
-      guia.focus({ preventScroll: true });
-      if (guia.getBoundingClientRect().top < 0) guia.scrollIntoView({ block: 'start' });
-    } else {
-      const b = lugares.querySelectorAll('button')[pessoa];
-      b.focus({ preventScroll: true });
+    pintar();
+    if (focar) {
+      (n === 10 ? quadro.querySelector('button')! : guia).focus({ preventScroll: true });
+      if (sala.getBoundingClientRect().top < 0 || cena.getBoundingClientRect().bottom > innerHeight)
+        sala.scrollIntoView({ block: 'start' });
     }
   }
-  abrir(0);
+  render(false);
+  animar();
   return () => {
     ativa = false;
+    clearInterval(relogio);
     root.replaceChildren();
   };
 }

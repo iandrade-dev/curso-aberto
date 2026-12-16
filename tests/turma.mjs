@@ -5,6 +5,8 @@ export async function conferirTurma(p, teclado = false, tema = teclado ? 1 : 0) 
   await p.evaluate(() => document.fonts.ready);
   const usar = async (nome) => {
     const b = turma.getByRole('button', { name: nome, exact: typeof nome === 'string' });
+    if (!/Animar|Concluir|Pausar/.test(String(nome)))
+      assert.ok(await b.evaluate((e) => !!e.closest('.palco-turma')), String(nome));
     if (teclado) await b.press('Enter');
     else await b.tap();
   };
@@ -19,41 +21,56 @@ export async function conferirTurma(p, teclado = false, tema = teclado ? 1 : 0) 
   const conversa = () => turma.locator('.mensagens').innerText();
   const colega = ['Lia', 'Rui', 'Jo'][tema],
     outro = ['Jo', 'Lia', 'Rui'][tema];
-  const pergunta = [/Qual desenho/, /Qual prato/, /Quando vai ser/];
-  const metas = [/Quero mostrar/, /Quero guardar/, /Quero divulgar/];
+  const pergunta = [/Qual ilustração/, /Como se faz/, /Qual é a data/];
+  const cena = turma.locator('.palco-turma');
   assert.equal(await turma.locator('input,textarea').count(), 0);
-  assert.equal(await turma.getByRole('button').count(), 1);
+  assert.equal(await cena.getByRole('button').count(), 1);
   assert.doesNotMatch(await turma.innerText(), /desafio|commit|GitHub|repositório/i);
-  assert.match(await conversa(), /Sou a Nina/);
-  assert.ok(
-    await turma
-      .locator('.lugares span')
-      .first()
-      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize) >= 15 && el.scrollWidth <= el.clientWidth),
-  );
+  assert.match(await turma.innerText(), /Sou a Nina/);
   await captura('inicio');
-  await usar(/Ver o que a Nina/);
+  await usar(/Animar cena|Pausar cena/);
+  await usar(/Animar cena|Pausar cena/);
+  if (teclado) await usar('Fotografar');
+  else {
+    await cena.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = await cena.boundingBox();
+    await p.touchscreen.tap(x + width * 0.5, y + height * 0.74);
+  }
+  await cena.locator('.foto-revelada').waitFor();
   assert.match(await conversa(), /fotos das ruas/);
-  await usar(/Ver como/);
+  await captura('foto');
+  await usar('Ler recado');
+  await usar('fachadas antigas');
   assert.match(await conversa(), /Qual prédio/);
-  await captura('exemplo');
-  await usar(/Montar minha/);
-  await usar(/começando do zero/);
-  await usar(metas[tema]);
-  assert.match(await conversa(), /criar um site/);
+  await usar('Meu caderno');
+  await usar(['Desenho', 'Receita', 'Música'][(tema + 1) % 3]);
+  await usar(['Desenho', 'Receita', 'Música'][tema]);
   await captura('rascunho');
-  await usar('Abrir o mural da turma');
+  await usar('Enviar');
   await usar('Ler apresentação de ' + outro);
   await usar('Responder a ' + outro);
-  assert.match(await conversa(), /Leia outra/);
+  assert.match(await conversa(), /outra janela/);
   await usar('Ler apresentação de ' + colega);
+  assert.ok(
+    await cena
+      .locator('.janela[aria-pressed=true]')
+      .evaluate(
+        (b) =>
+          getComputedStyle(b).backgroundColor === 'rgba(0, 0, 0, 0)' &&
+          parseFloat(getComputedStyle(b.firstChild).fontSize) >= 15,
+      ),
+  );
+  assert.match(await cena.locator('.balao').innerText(), [/ilustrações/, /pratos/, /datas/][tema]);
   await captura('mural');
   await usar('Responder a ' + colega);
-  await usar(pergunta[(tema + 1) % 3]);
-  assert.match(await conversa(), /muda o assunto/);
-  await usar(pergunta[tema]);
+  await captura('trecho');
+  await usar(/Desenho no|Aprendi a|Toco numa/);
+  assert.match(await conversa(), /conteúdo/);
+  await usar(/minhas ilustrações|passo a passo|datas das nossas/);
+  assert.match(await cena.innerText(), pergunta[tema]);
   await captura('resposta');
-  assert.match(await conversa(), new RegExp('Oi, ' + colega + '!'));
+  await usar('Enviar resposta');
+  await usar('Abrir resposta de ' + colega);
   await usar(/Concluir aula/);
   await turma.locator('.fecho').waitFor();
   await captura('fim');

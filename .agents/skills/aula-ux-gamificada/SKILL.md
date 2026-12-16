@@ -9,7 +9,7 @@ Extraia do roteiro ou da tela atual o objetivo, a primeira ação, o objeto que 
 
 ## A cena é o lugar da ação
 
-Coloque comandos, orientação e consequência no objeto ou painel que o aluno opera. Um celular abre sua cópia, o monitor mostra o histórico e mudar a versão altera o cartaz visível. Verifique se a aula deixa de funcionar ao retirar a cena. Se restar um formulário independente, refaça a interação. Preserve a experiência no celular, com toque, teclado e movimento reduzido.
+Coloque comandos, orientação e consequência no objeto ou painel que o aluno opera. Use a investigação da Bia na aula original de análise de cliques como referência. Percorra a experiência, observe onde a pessoa toca e como o caminho da informação aparece no próprio cenário. Faça o objeto desenhado receber o toque e revelar o efeito. Uma imagem com uma lista de botões embaixo reprova a aula. Navegação, pausa e salvamento podem ficar fora da cena. Verifique se a aula deixa de funcionar ao retirar a cena. Se restar um formulário independente, refaça a interação. Preserve a experiência no celular, com toque, teclado e movimento reduzido.
 
 Reserve o bitmap para a arte. Renderize títulos, nomes, horários, endereços e pistas em HTML responsivo sobre a cena, com contraste, acentos e texto acessível. Não amplie letras rasterizadas junto com pixel art. Confira a nitidez em capturas do quadro inteiro e do detalhe, inclusive com zoom. A primeira tela apresenta um objeto compreensível e uma ação que demonstra o efeito sem exigir resposta.
 

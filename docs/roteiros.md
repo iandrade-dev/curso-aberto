@@ -11,7 +11,7 @@ As 53 aulas revisadas mantêm os identificadores da grade. O campo `roteirizada`
 
 ## Evidências
 
-A primeira aula de Web trabalha a participação em comunidade. A apresentação de Nina recebe uma resposta de Lia. O aluno observa como um detalhe pessoal aproxima as duas, monta uma apresentação, lê o mural e responde a um colega fictício. O texto pode ser adaptado e copiado ao final. A participação em uma comunidade real é opcional e ocorre fora do simulador. A URL histórica foi mantida para preservar os links e o progresso. O teste em `tests/turma.mjs` cobre demonstração, prática, recuperação e conclusão. A ação seguinte, na segunda aula, é preparar um projeto no GitHub.
+A primeira aula de Web trabalha a participação em comunidade. A apresentação de Nina recebe uma resposta de Lia. O aluno observa como um detalhe pessoal aproxima as duas, fotografa o cinema e lê o recado. Depois escolhe um objeto para completar a própria apresentação e toca nas janelas para ouvir os colegas fictícios. A fala aparece na janela escolhida. O aluno identifica um trecho ligado ao seu projeto, envia a pergunta pelo avião de papel e abre a resposta. O texto pode ser adaptado e copiado ao final. A participação em uma comunidade real é opcional e ocorre fora do simulador. A URL histórica foi mantida para preservar os links e o progresso. O teste em `tests/turma.mjs` cobre demonstração, prática, recuperação e conclusão. A ação seguinte, na segunda aula, é preparar um projeto no GitHub.
 
 A primeira rodada deixa o aluno experimentar e desfazer. A segunda troca o pedido e os dados. A conclusão depende do estado produzido. O primeiro jogo de IA tem percurso próprio.
 

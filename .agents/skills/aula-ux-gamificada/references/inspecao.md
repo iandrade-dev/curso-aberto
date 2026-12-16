@@ -13,6 +13,7 @@ Adapte ao projeto. Capture a abertura, uma tentativa mal sucedida, a recuperaç�
 | Leitura assistida | Verifique nomes, ordem, indicações de estado e alternativa a canvas e arraste. Diferencie inspeção da árvore acessível de teste com leitor de tela. |
 | Toques repetidos, pausa e retorno | Interrompa no meio, recarregue e volte. Procure eventos antigos alterando a cena, recompensa duplicada, perda de progresso ou revelação precoce da resposta. |
 | Paleta | Compare estilos calculados de fundo, texto, botão, foco e estados desabilitados na rota com os tokens. Confira contraste sobre o quadro mais claro da animação. |
+| Investigação da Bia | Em 320 px e desktop, toque no objeto desenhado sem mirar na legenda. Verifique a consequência no cenário. Troque o alvo, confira se o destaque preserva o desenho e conclua a tarefa pelo teclado. Reprove se a tarefa depender de uma lista de botões abaixo da arte. |
 | Caso novo | Tente vencer repetindo gestos sem observar a cena. Se funcionar, altere uma condição importante e teste de novo. |
 
 Relate o ambiente, a ação, o esperado, o observado e o que ficou sem teste. Se houver observação com iniciante, registre a primeira tentativa sem orientar, onde hesitou e qual evidência usou. Separe isso de revisão de código e automação.
