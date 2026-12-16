@@ -180,11 +180,40 @@ function rememberLocalCompletion() {
   }
 }
 
-function showAccountProgress(){
- clearAccountProgress();
- rememberLocalCompletion();
- accountBox.hidden=accountLink.hidden=false;
+const config = fetch('/curso/config.json').then(r => r.json()).catch(() => ({ contas: false }));
+async function showAccountProgress() {
+  clearAccountProgress();
+  accountBox.hidden = accountLink.hidden = false;
+  if (!(await config).contas) {
+    rememberLocalCompletion();
+    return;
+  }
+  accountLink.href = '/curso/conta/';
+  accountLink.textContent = 'Meu progresso';
+  try {
+    const api = '/api/curso/v1';
+    const response = await fetch(api + '/session', { cache: 'no-store' });
+    if (!response.ok) throw new Error();
+    const { account } = await response.json();
+    if (!account) {
+      rememberLocalCompletion();
+      accountLink.textContent = 'Entrar para guardar a conclusão';
+      return;
+    }
+    const saved = await fetch(api + '/progress/' + lessonId, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: account.username }),
+    });
+    if (!saved.ok) throw new Error();
+    accountMessage.textContent = 'Aula guardada na sua conta. Saldo de ' + (await saved.json()).coins + ' moedas.';
+  } catch {
+    accountMessage.textContent = 'Não foi possível salvar na conta. Confira sua sessão.';
+    saveButton.hidden = false;
+  }
 }
+saveButton.addEventListener('click', showAccountProgress);
+
 function play(index) {
   const button = monitors[index];
   if (clips[index]) return;

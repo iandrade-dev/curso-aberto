@@ -64,7 +64,7 @@ function situacao(s) {
   return '';
 }
 
-export function montarProva(raiz, aula) {
+export function montarProva(raiz, aula, usuario) {
   const obter = atributo => raiz.querySelector('[' + atributo + ']');
   const palco = obter('data-prova-palco');
   const atos = obter('data-prova-controles');
@@ -201,10 +201,10 @@ export function montarProva(raiz, aula) {
     if (s.stage !== 'fim' || gravando || concluida) return;
     gravando = true;
     concluir.disabled = true;
-    registro.textContent = 'Salvando neste navegador…';
+    registro.textContent = 'Salvando progresso…';
     reentrar.hidden = true;
     try {
-      const dados = await concluirNaConta(aula.id);
+      const dados = await concluirNaConta(aula.id, usuario);
       if (!ativo) return;
       concluida = dados.completed.includes(aula.id);
       avisoFinal = concluida ? 'Aula concluída. Seu saldo agora é de ' + dados.coins + ' moedas.' : 'Tente salvar novamente.';
@@ -229,7 +229,7 @@ export function montarProva(raiz, aula) {
   void buscarProgresso().then(progresso => {
     if (!ativo || gravando || concluida || !progresso?.completed.includes(aula.id)) return;
     concluida = true;
-    avisoFinal = 'Esta aula já consta como concluída neste navegador.';
+    avisoFinal = 'Esta aula já consta como concluída.';
     concluir.hidden = true;
     registro.textContent = avisoFinal;
     if (s.stage === 'fim') titulo.textContent = roteiro(s).heading;

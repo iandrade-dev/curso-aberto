@@ -1,24 +1,120 @@
 ---
 interface Props { proxima: { id: string; title: string } }
 const { proxima } = Astro.props;
+const convite = '/curso/conta/?guardar=ia-missao&aula=' + encodeURIComponent(proxima.id);
 ---
 <section class="feira-conclusao" id="feira-conclusao" hidden aria-label="Conclusão da aula">
-  <p data-feira-registro role="status"></p>
-  <a class="feira-acao" href={'/curso/aulas/' + proxima.id + '/'}>Próxima aula · {proxima.title}</a>
+  <p data-feira-registro role="status" aria-live="polite"></p>
+  <div class="feira-convite" data-feira-convite hidden>
+    <p>Crie uma conta grátis para acompanhar seu progresso e fazer a próxima aula. Basta escolher um nome de usuário e uma senha.</p>
+    <div class="feira-continuar">
+      <a class="feira-acao" href={convite + '&cadastro=1'}>Criar conta e continuar</a>
+      <a href={convite}>Já tenho conta</a>
+    </div>
+  </div>
+  <a class="feira-acao" data-feira-proxima href={'/curso/aulas/' + proxima.id + '/'} hidden>Próxima aula · {proxima.title}</a>
+  <button type="button" class="feira-acao" data-feira-repetir hidden>Tentar guardar novamente</button>
 </section>
+
 <script>
- import {guardarConclusaoLocal,lerProgressoLocal} from '../../scripts/curso-conta';
- const painel=document.getElementById('feira-conclusao')!;
- function mostrar(ok:boolean){
-   painel.hidden=false;
-   painel.querySelector('[data-feira-registro]')!.textContent=ok?'Aula concluída neste navegador.':'Aula concluída. Não foi possível salvar neste navegador.';
- }
- document.addEventListener('curso:ia-missao-concluida',()=>{
-   mostrar(guardarConclusaoLocal('ia-missao'));
-   document.dispatchEvent(new Event('curso:ia-progresso-atualizado'));
- });
- if(lerProgressoLocal().includes('ia-missao'))mostrar(true);
+  import { comContas, buscarProgresso, concluirNaConta, guardarConclusaoLocal, lerProgressoLocal, pedirCurso, type ContaCurso } from '../../scripts/curso-conta';
+
+  function montarResultado(painel: HTMLElement, feira: HTMLElement) {
+    const aula = 'ia-missao';
+    const status = painel.querySelector<HTMLElement>('[data-feira-registro]')!;
+    const convite = painel.querySelector<HTMLElement>('[data-feira-convite]')!;
+    const proxima = painel.querySelector<HTMLAnchorElement>('[data-feira-proxima]')!;
+    const repetir = painel.querySelector<HTMLButtonElement>('[data-feira-repetir]')!;
+    let leitura = 0;
+    let gravando = '';
+
+    function donoDoResultado() {
+      if (feira.dataset.passo !== 'fim' || feira.dataset.treino !== 'false') return '';
+      return feira.dataset.dono || '';
+    }
+
+    function exibir(dono: string, mensagem: string, acao: 'convite' | 'proxima' | 'tentar' | 'nenhuma') {
+      if (dono !== donoDoResultado()) return;
+      status.textContent = mensagem;
+      convite.hidden = acao !== 'convite';
+      proxima.hidden = acao !== 'proxima';
+      repetir.hidden = acao !== 'tentar';
+      painel.hidden = false;
+    }
+
+    function mostrarConvite(dono: string, guardado: boolean) {
+      exibir(dono, guardado ? 'Aula concluída neste navegador.' : 'Aula concluída. Este navegador não conseguiu guardar o resultado.', comContas ? 'convite' : 'proxima');
+    }
+
+    async function sessaoCorresponde(dono: string) {
+      const { account } = await pedirCurso<{account: ContaCurso | null}>('/session');
+      return dono === (account ? 'conta:' + account.username : 'visitante');
+    }
+
+    async function concluir(dono: string) {
+      if (!dono || dono !== donoDoResultado() || gravando === dono) return;
+      ++leitura;
+      if (dono === 'visitante') {
+        const guardado = guardarConclusaoLocal(aula);
+        mostrarConvite(dono, guardado);
+        document.dispatchEvent(new Event('curso:ia-progresso-atualizado'));
+        return;
+      }
+      gravando = dono;
+      exibir(dono, 'Guardando seu resultado…', 'nenhuma');
+      try {
+        if (!await sessaoCorresponde(dono)) {
+          exibir(dono, 'A conta mudou. Reabra a aula para ver o seu progresso.', 'nenhuma');
+          return;
+        }
+        await concluirNaConta(aula, dono.slice('conta:'.length));
+        exibir(dono, 'Aula concluída e salva na sua conta.', 'proxima');
+        document.dispatchEvent(new Event('curso:ia-progresso-atualizado'));
+      } catch {
+        exibir(dono, 'Seu resultado ainda não foi salvo na conta.', 'tentar');
+      } finally {
+        if (gravando === dono) gravando = '';
+      }
+    }
+
+    async function retomar() {
+      const versao = ++leitura;
+      const dono = donoDoResultado();
+      if (!dono) {
+        painel.hidden = true;
+        return;
+      }
+      if (gravando === dono) return;
+      if (dono === 'visitante') {
+        if (lerProgressoLocal().includes(aula)) mostrarConvite(dono, true);
+        else exibir(dono, 'Seu resultado ainda não foi guardado neste navegador.', 'tentar');
+        return;
+      }
+      painel.hidden = true;
+      try {
+        if (!await sessaoCorresponde(dono) || versao !== leitura) return;
+        const progresso = await buscarProgresso();
+        if (versao !== leitura) return;
+        if (progresso?.completed.includes(aula)) exibir(dono, 'Esta aula já está concluída na sua conta.', 'proxima');
+        else exibir(dono, 'Seu resultado ainda não foi salvo na conta.', 'tentar');
+      } catch {
+        if (versao === leitura) exibir(dono, 'Não foi possível consultar o progresso desta conta.', 'tentar');
+      }
+    }
+
+    repetir.addEventListener('click', () => void concluir(donoDoResultado()));
+    document.addEventListener('curso:ia-missao-concluida', evento => {
+      const dono = (evento as CustomEvent<{dono?: string}>).detail?.dono;
+      if (dono) void concluir(dono);
+    });
+    document.addEventListener('curso:ia-passo', () => void retomar(), true);
+    void retomar();
+  }
+  const painel = document.getElementById('feira-conclusao');
+  const feira = painel?.closest<HTMLElement>('[data-feira]');
+  if (painel && feira) montarResultado(painel, feira);
 </script>
+
 <style>
   :global([data-feira]:not([data-passo="fim"])) .feira-conclusao,
   :global([data-feira]:not([data-treino="false"])) .feira-conclusao,

@@ -1,8 +1,10 @@
 # Curso aberto do iandrade
 
-[Estudar sem cadastro](https://iandrade-curso-aberto.vercel.app/) · [Sugerir uma melhoria](https://github.com/iandrade-dev/curso-aberto/issues/new) · [Contribuir](#como-contribuir)
+[Experimentar sem cadastro](https://iandrade-curso-aberto.vercel.app/curso/aulas/ia-missao/) · [Sugerir uma melhoria](https://github.com/iandrade-dev/curso-aberto/issues/new) · [Contribuir](#como-contribuir)
 
-53 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. O site é estático. O navegador guarda seu progresso neste dispositivo. A edição aberta é independente da conta do portfólio.
+53 aulas em português brasileiro sobre Vídeo, Produção, Web e Código com IA. No site oficial, experimente a feira e os pilotos sem cadastro. Para continuar, [entre na conta gratuita](https://iandrade-curso-aberto.vercel.app/curso/conta/) com o mesmo usuário e senha do curso original. Você pode importar conclusões deste navegador e retomar em outro dispositivo.
+
+Ao clonar, todas as aulas funcionam com progresso local. Para hospedar sua própria plataforma com contas, siga o [guia de instalação da API e do banco](infra/curso/README.md).
 
 Experimente [investigar a taxa de cliques da Bia](https://iandrade-curso-aberto.vercel.app/curso/aulas/tube-analytics/), [corrigir uma legenda e baixar o SRT](https://iandrade-curso-aberto.vercel.app/curso/aulas/tube-escala/) ou [acompanhar uma requisição HTTP](https://iandrade-curso-aberto.vercel.app/curso/ponte/).
 

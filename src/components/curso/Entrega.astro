@@ -23,15 +23,6 @@ import bancada from '../../curso/cliques/bilhete.png?url';
   <nav><a href="?modo=texto">Caderno da aula</a><button data-reset>Recomeçar</button></nav>
  </div>
 </section>
-<script>
- import { concluirNaConta } from '../../scripts/curso-conta';
- import { montarEntrega } from '../../curso/entrega';
- const raiz=document.querySelector<HTMLElement>('[data-entrega]');
- if(raiz && new URLSearchParams(location.search).get('modo')!=='texto'){
-   raiz.hidden=false;
-   montarEntrega(raiz,()=>concluirNaConta('tube-escala'));
- }
-</script>
 <style>
  [data-entrega]{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(15px,3vw,38px);align-items:center;background:var(--bg-2);border:1px solid var(--linha);border-radius:18px;overflow:hidden}
  figure{margin:0;min-width:0;align-self:start}

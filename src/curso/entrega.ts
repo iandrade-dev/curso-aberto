@@ -122,7 +122,7 @@ export function montarEntrega(raiz: HTMLElement, salvar: () => Promise<unknown>)
         .join('');
     }
     if (etapa === 4)
-      aviso.textContent = 'Aula concluída neste navegador. A legenda pode ser aberta em um editor de texto.';
+      aviso.textContent = 'Aula concluída. A legenda pode ser aberta em um editor de texto.';
   }
   testar.onclick = async () => {
     parar();
@@ -158,7 +158,7 @@ export function montarEntrega(raiz: HTMLElement, salvar: () => Promise<unknown>)
         await salvar();
       } catch {
         aviso.textContent =
-          'Não foi possível salvar. Confira o armazenamento do navegador e tente outra vez.';
+          'Não foi possível salvar. Confira sua sessão e tente outra vez.';
         return;
       } finally {
         testar.disabled = false;

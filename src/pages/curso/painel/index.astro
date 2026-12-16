@@ -1,0 +1,71 @@
+---
+import Base from '../../../layouts/CursoEstudio.astro';
+import '../../../styles/global.css';
+import '../../../styles/biblioteca.css';
+if (import.meta.env.PUBLIC_CURSO_CONTAS !== '1') return Astro.redirect('/curso/');
+import '../../../styles/curso-conta.css';
+import { aulas } from '../../../data/curso';
+const titulos = Object.fromEntries(aulas.map(({ id, title }) => [id, title]));
+titulos['piloto-retencao'] = 'Qual abertura repetir?';
+---
+<Base biblioteca titulo="Painel do curso · iandrade" descricao="Acompanhe inscrições, conclusões e moedas do curso.">
+  <div class="wrap curso-conta" data-painel-titulos={JSON.stringify(titulos)}>
+    <a class="conta-voltar" href="/curso/conta/">← Meu progresso</a>
+    <header><h1>Painel do curso</h1></header>
+    <p data-painel-estado role="status">Carregando o painel…</p>
+    <div class="conta-card" data-painel hidden>
+      <dl class="conta-numeros">
+        <div><dt>Contas</dt><dd data-painel-contas></dd></div>
+        <div><dt>Conclusões</dt><dd data-painel-conclusoes></dd></div>
+        <div><dt>Moedas distribuídas</dt><dd data-painel-moedas></dd></div>
+      </dl>
+      <h2>Conclusões por aula</h2>
+      <p data-painel-vazio hidden>Ainda não há aulas concluídas.</p>
+      <table class="conta-tabela" data-painel-tabela hidden>
+        <thead><tr><th scope="col">Aula</th><th scope="col">Conclusões</th></tr></thead>
+        <tbody data-painel-linhas></tbody>
+      </table>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { ErroCurso, pedirCurso } from '../../../scripts/curso-conta';
+
+  type Resumo = { accounts: number; completions: number; coins: number; lessons: { id: string; completions: number }[] };
+  function montarPainel() {
+    const root = document.querySelector<HTMLElement>('[data-painel-titulos]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const status = root.querySelector<HTMLElement>('[data-painel-estado]')!;
+    const titles = JSON.parse(root.dataset.painelTitulos || '{}') as Record<string, string>;
+    const number = new Intl.NumberFormat('pt-BR');
+    pedirCurso<Resumo>('/admin/summary').then((summary) => {
+      root.querySelector('[data-painel-contas]')!.textContent = number.format(summary.accounts);
+      root.querySelector('[data-painel-conclusoes]')!.textContent = number.format(summary.completions);
+      root.querySelector('[data-painel-moedas]')!.textContent = number.format(summary.coins);
+      const rows = summary.lessons.filter((lesson) => lesson.completions > 0).map((lesson) => {
+        const row = document.createElement('tr');
+        const name = document.createElement('th');
+        name.scope = 'row';
+        name.textContent = Object.hasOwn(titles, lesson.id) ? titles[lesson.id] : lesson.id;
+        const count = document.createElement('td');
+        count.textContent = number.format(lesson.completions);
+        row.append(name, count);
+        return row;
+      });
+      root.querySelector('[data-painel-linhas]')!.replaceChildren(...rows);
+      root.querySelector<HTMLElement>('[data-painel-vazio]')!.hidden = rows.length > 0;
+      root.querySelector<HTMLElement>('[data-painel-tabela]')!.hidden = rows.length === 0;
+      root.querySelector<HTMLElement>('[data-painel]')!.hidden = false;
+      status.textContent = '';
+    }).catch((error: unknown) => {
+      status.textContent = error instanceof ErroCurso && [401, 403].includes(error.status)
+        ? 'Entre com uma conta de administrador para ver o painel.'
+        : 'O painel está temporariamente indisponível.';
+    });
+  }
+
+  document.addEventListener('astro:page-load', montarPainel);
+  montarPainel();
+</script>

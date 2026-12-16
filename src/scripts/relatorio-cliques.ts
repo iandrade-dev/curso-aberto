@@ -238,7 +238,7 @@ export function montarRelatorio(raiz: HTMLElement, salvar: () => Promise<string>
     if (!encerrar(p) || p.etapa !== 7 || enviando || salvo) return;
     enviando = true;
     el<HTMLButtonElement>('[data-acao="salvar"]').disabled = true;
-    mensagem('Salvando neste navegador…');
+    mensagem('Salvando progresso…');
     try {
       salvo = await salvar();
       if (aberto && p.etapa === 7) {
@@ -254,7 +254,7 @@ export function montarRelatorio(raiz: HTMLElement, salvar: () => Promise<string>
           : 'Não deu para salvar. O bilhete continua aqui.',
       );
       if (login) {
-        retorno.innerHTML = '<a href="/curso/#aulas">Voltar à minha conta</a>';
+        retorno.innerHTML = '<a href="/curso/conta/">Voltar à minha conta</a>';
         retorno.hidden = false;
       }
       const btn = el<HTMLButtonElement>('[data-acao="salvar"]');
@@ -410,7 +410,7 @@ export function montarRelatorio(raiz: HTMLElement, salvar: () => Promise<string>
   void buscarProgresso()
     .then((resultado) => {
       if (!aberto || salvo || !resultado?.completed.includes('tube-analytics')) return;
-      salvo = 'Esta aula já está concluída neste navegador.';
+      salvo = 'Esta aula já está concluída.';
       if (p.etapa === 7) exibir();
     })
     .catch(() => {});

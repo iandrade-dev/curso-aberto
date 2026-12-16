@@ -31,7 +31,7 @@ const temRelatorio = aula.id === 'tube-analytics';
 const trilha = trilhas.find(item => item.id === aula.trackId)!;
 const grupo = aulas.filter(item => item.trackId === aula.trackId);
 const indice = grupo.findIndex(item => item.id === aula.id);
-const linkConta='/curso/#aulas';
+const linkConta='/curso/conta/?aula=' + encodeURIComponent(aula.id);
 const anterior = grupo[indice - 1];
 const proxima = grupo[indice + 1];
 const linkTrilha = '/curso/#trilha-' + aula.trackId;
@@ -47,7 +47,7 @@ const linkTrilha = '/curso/#trilha-' + aula.trackId;
       <div class="leitura-topo">
         <a href={linkTrilha}>{trilha.title}</a>
         <a href="?modo=jogo" data-leitura-jogar hidden>Voltar à prática</a>
-        <a href="/curso/#aulas" data-leitura-conta hidden>Meu progresso</a>
+        <a href={import.meta.env.PUBLIC_CURSO_CONTAS === "1" ? "/curso/conta/" : "/curso/#aulas"} data-leitura-conta hidden>Meu progresso</a>
       </div>
       <p class="leitura-ordem">
         {aula.phase && <span>{aula.phase}</span>}
@@ -61,7 +61,7 @@ const linkTrilha = '/curso/#trilha-' + aula.trackId;
     <div data-lab hidden></div>
     <section class="leitura-acesso" data-leitura-entrada aria-label="Acesso à aula">
       <p role="status" data-leitura-status>Carregando a aula…</p>
-      <a class="leitura-botao" href={linkConta} data-leitura-entrar hidden>Todas as aulas</a>
+      <a class="leitura-botao" href={linkConta} data-leitura-entrar hidden>Entrar ou criar conta grátis</a>
       <button class="leitura-botao" type="button" data-leitura-tentar hidden>Tentar novamente</button>
       <noscript><p>Ative o JavaScript para ler a aula.</p></noscript>
     </section>

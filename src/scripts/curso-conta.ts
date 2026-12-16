@@ -1,3 +1,6 @@
+export const comContas = import.meta.env.PUBLIC_CURSO_CONTAS === '1';
+
+export type ContaCurso = { username: string; role: 'student' | 'admin' };
 export type ProgressoCurso = { completed: string[]; coins: number };
 export const chaveProgressoLocal = 'chaminha-v3-done';
 
@@ -13,29 +16,62 @@ export function lerProgressoLocal(): string[] {
 export function guardarConclusaoLocal(id: string): boolean {
   try {
     const progresso = lerProgressoLocal();
-    if (!progresso.includes(id))
-      localStorage.setItem(chaveProgressoLocal, JSON.stringify([...progresso, id]));
+    if (!progresso.includes(id)) localStorage.setItem(chaveProgressoLocal, JSON.stringify([...progresso, id]));
     return true;
   } catch {
     return false;
   }
 }
 
-export class ErroCurso extends Error {
-  constructor(readonly status: number) {
-    super('Não foi possível gravar o progresso local.');
+export function retirarConclusaoLocal(id: string) {
+  try {
+    const progresso = lerProgressoLocal();
+    if (progresso.includes(id)) localStorage.setItem(chaveProgressoLocal, JSON.stringify(progresso.filter(aula => aula !== id)));
+  } catch {
+    // O servidor mantém a conclusão mesmo que o armazenamento não permita remover a cópia.
   }
 }
+
+export class ErroCurso extends Error {
+  constructor(readonly status: number) {
+    super(`A API do curso respondeu com código ${status}.`);
+  }
+}
+
+export async function pedirCurso<T>(path: string, method = 'GET', body?: object): Promise<T> {
+  const response = await fetch(`/api/curso/v1${path}`, {
+    method,
+    credentials: 'same-origin',
+    cache: 'no-store',
+    signal: AbortSignal.timeout(5000),
+    ...(body && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+  });
+  if (!response.ok) throw new ErroCurso(response.status);
+  if (response.status === 204) return undefined as T;
+  return response.json() as Promise<T>;
+}
+
 export function saldoLocal() {
-  return Math.max(
-    0,
-    lerProgressoLocal().length * 10 - (localStorage.getItem('curso-bonus') === 'sim' ? 10 : 0),
-  );
+  let bonus = false;
+  try { bonus = localStorage.getItem('curso-bonus') === 'sim'; } catch {}
+  return Math.max(0, lerProgressoLocal().length * 10 - (bonus ? 10 : 0));
 }
-export async function buscarProgresso(): Promise<ProgressoCurso> {
-  return { completed: lerProgressoLocal(), coins: saldoLocal() };
+
+export async function buscarProgresso(): Promise<ProgressoCurso | null> {
+  if (!comContas) return { completed: lerProgressoLocal(), coins: saldoLocal() };
+  try {
+    return await pedirCurso<ProgressoCurso>('/progress');
+  } catch (error) {
+    if (error instanceof ErroCurso && error.status === 401) return null;
+    throw error;
+  }
 }
-export async function concluirNaConta(id: string, _usuario?: string) {
-  if (!guardarConclusaoLocal(id)) throw new ErroCurso(507);
-  return buscarProgresso();
+
+export async function concluirNaConta(id: string, username: string): Promise<ProgressoCurso> {
+  if (!comContas) {
+    if (!guardarConclusaoLocal(id)) throw new ErroCurso(507);
+    return { completed: lerProgressoLocal(), coins: saldoLocal() };
+  }
+  if (!username) throw new ErroCurso(401);
+  return pedirCurso<ProgressoCurso>(`/progress/${encodeURIComponent(id)}`, 'PUT', { username });
 }

@@ -67,7 +67,7 @@ function capa(lista: HTMLElement) {
   };
 }
 document.addEventListener('astro:before-swap', () => encerrarCapa?.());
-import { buscarProgresso, lerProgressoLocal } from './curso-conta';
+import { comContas, buscarProgresso, lerProgressoLocal } from './curso-conta';
 
 function load<T>(k: string, f: T): T {
   try {
@@ -174,7 +174,7 @@ function montar() {
       escolha.value = falta?.closest<HTMLElement>('[data-modulo-aulas]')?.dataset.moduloAulas || 'todos';
       selecionar();
       contagem.hidden = false;
-      contagem.textContent = `${total} de ${links.length} concluídas neste navegador`;
+      contagem.textContent = `${total} de ${links.length} concluídas ${account ? 'na conta' : 'neste navegador'}`;
       links.forEach((link) => {
         const minutes = link.querySelector<HTMLElement>('[data-aula-minutos]')!;
         const duration = minutes.textContent?.replace(/^✓ /, '') || '';
@@ -185,7 +185,7 @@ function montar() {
       paint(done(), false);
       void buscarProgresso()
         .then((account) => {
-          if (account) paint(account.completed, false);
+          if (account) paint(account.completed, comContas);
         })
         .catch(() => {});
     }

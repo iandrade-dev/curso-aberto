@@ -4,7 +4,7 @@ import { retrato } from '../../scripts/nina';
 import { escuta } from './som';
 import { bia } from '../cliques/bia';
 
-import { concluirNaConta, lerProgressoLocal } from '../../scripts/curso-conta';
+import { concluirNaConta, buscarProgresso } from '../../scripts/curso-conta';
 import bancada from '../cliques/bancada.png';
 import horta from '../cliques/horta.png';
 import cinema from '../cliques/cinema.png';
@@ -12,8 +12,8 @@ import radio from '../cliques/radio.png';
 import type { Cena, Roteiros } from './cena';
 import './lab.css';
 
-export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], pratica: string) {
-  const chave = 'curso.cena.1:' + id;
+export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], pratica: string, usuario: string) {
+  const chave = 'curso.cena.1:' + id + (usuario === 'local' ? '' : ':' + usuario);
   let solo = false,
     feito = false;
   try {
@@ -212,14 +212,14 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
       try {
         cancelarCorte();
         atualizar();
-        const antes = lerProgressoLocal().includes(id);
-        const saldo = await concluirNaConta(id);
+        const antes = (await buscarProgresso())?.completed.includes(id);
+        const saldo = await concluirNaConta(id, usuario);
         feito = true;
         som?.fechar();
         som = undefined;
         const prox = root.closest('article')?.querySelector<HTMLAnchorElement>('[data-proxima-aula]');
         const final = get('section');
-        final.innerHTML = `<small>Aula concluída · ${antes ? 'Revisão' : '+10 moedas'}</small><h2 tabindex="-1">${status.textContent}</h2><p>Progresso salvo neste navegador. Saldo de ${saldo.coins} moedas.</p><a class="proxima" href="${prox?.href || '/curso/'}">${prox?.textContent || 'Voltar ao curso'}</a>${botao('data-repetir', 'Praticar outra vez')}`;
+        final.innerHTML = `<small>Aula concluída · ${antes ? 'Revisão' : '+10 moedas'}</small><h2 tabindex="-1">${status.textContent}</h2><p>Progresso salvo. Saldo de ${saldo.coins} moedas.</p><a class="proxima" href="${prox?.href || '/curso/'}">${prox?.textContent || 'Voltar ao curso'}</a>${botao('data-repetir', 'Praticar outra vez')}`;
         const fora = document.createElement('details');
         const resumo = document.createElement('summary');
         resumo.textContent = 'Experimente fora da aula';
@@ -233,7 +233,7 @@ export function abrir(root: HTMLElement, id: string, roteiro: Roteiros[string], 
         get('[data-repetir]').onclick = () => mudar(false);
         get('h2').focus();
       } catch {
-        status.textContent = 'Seu navegador bloqueou o salvamento. Libere o armazenamento e tente de novo.';
+        status.textContent = 'Não foi possível salvar. Confira sua sessão e tente de novo.';
       }
     };
     feito = false;

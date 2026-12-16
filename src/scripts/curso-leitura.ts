@@ -1,6 +1,6 @@
 import type { Oficina } from '../curso/oficina-tipos';
-import { aulas, type Aula } from '../data/curso';
-import { buscarProgresso, concluirNaConta } from './curso-conta';
+import type { Aula } from '../data/curso';
+import { comContas, pedirCurso, ErroCurso, type ContaCurso, buscarProgresso, concluirNaConta } from './curso-conta';
 
 type Leitura = Pick<
   Aula,
@@ -21,10 +21,7 @@ function adicionarParagrafos(pai: HTMLElement, texto: string, classe?: string) {
 }
 
 function montarLeitura(raiz: HTMLElement, id: string) {
-  if (id === 'tube-escala' && new URLSearchParams(location.search).get('modo') !== 'texto') {
-    raiz.querySelector<HTMLElement>('[data-leitura-entrada]')!.hidden = true;
-    return;
-  }
+  const entrega = raiz.querySelector<HTMLElement>('[data-entrega]');
   const lab = raiz.querySelector<HTMLElement>('[data-lab]')!;
   const entrada = raiz.querySelector<HTMLElement>('[data-leitura-entrada]')!;
   const status = raiz.querySelector<HTMLElement>('[data-leitura-status]')!;
@@ -47,6 +44,8 @@ function montarLeitura(raiz: HTMLElement, id: string) {
   let carregando = false;
 
   function ocultarJogo() {
+    lab.hidden = true;
+    if (entrega) entrega.hidden = true;
     if (jogo) jogo.hidden = true;
     if (biblioteca) biblioteca.hidden = true;
 
@@ -57,7 +56,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
     raiz.classList.remove('curso-em-jogo');
   }
 
-  function exibir(aula: Leitura) {
+  function exibir(aula: Leitura, usuario: string) {
     corpo.replaceChildren(elemento('p', aula.objective, 'leitura-objetivo'));
     for (const [indice, { title, text, example, exampleFormat, url, acao }] of aula.sections.entries()) {
       const secao = elemento('section');
@@ -135,9 +134,9 @@ function montarLeitura(raiz: HTMLElement, id: string) {
 
       completar.addEventListener('click', async () => {
         completar.disabled = true;
-        registro.textContent = 'Salvando neste navegador…';
+        registro.textContent = 'Salvando progresso…';
         try {
-          const progresso = await concluirNaConta(id);
+          const progresso = await concluirNaConta(id, usuario);
           concluida = progresso.completed.includes(id);
           completar.hidden = concluida;
           registro.textContent = concluida
@@ -145,7 +144,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
             : 'Tente salvar novamente.';
           if (concluida) registro.focus({ preventScroll: true });
         } catch {
-          registro.textContent = 'O progresso não pôde ser salvo. Confira o armazenamento do navegador.';
+          registro.textContent = 'O progresso não pôde ser salvo. Confira sua sessão e tente novamente.';
         } finally {
           completar.disabled = false;
         }
@@ -159,7 +158,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
           concluida = true;
           completar.hidden = true;
           if (!registro.textContent)
-            registro.textContent = 'Esta aula já consta como concluída neste navegador.';
+            registro.textContent = 'Esta aula já consta como concluída.';
         })
         .catch(() => {});
     }
@@ -200,11 +199,32 @@ function montarLeitura(raiz: HTMLElement, id: string) {
     status.textContent = 'Carregando a aula…';
     entrar.hidden = tentar.hidden = true;
     try {
-      const usuario = 'local';
-      const lesson = aulas.find((item) => item.id === id) as Leitura | undefined;
-      if (!lesson) throw new Error('Aula ausente');
-      sessao.hidden = true;
+      const { account } = comContas
+        ? await pedirCurso<{ account: ContaCurso | null }>('/session')
+        : { account: null };
+      if (comContas && !account) throw new ErroCurso(401);
+      const usuario = account?.username ?? 'local';
+      if (jogador && jogador !== usuario) {
+        location.reload();
+        return;
+      }
+      const lesson = comContas
+        ? (await pedirCurso<{ lesson: Leitura }>('/lessons/' + encodeURIComponent(id) + '?catalog=aberto')).lesson
+        : (await import('../data/curso')).aulas.find(item => item.id === id) as Leitura | undefined;
+      if (lesson?.id !== id) throw new Error('Aula ausente');
+      sessao.hidden = !account;
+      sessao.textContent = account ? 'Conectado como ' + usuario + '.' : '';
       conta.hidden = false;
+      if (entrega && !modoTexto) {
+        if (!jogador) {
+          const { montarEntrega } = await import('../curso/entrega');
+          montarEntrega(entrega, () => concluirNaConta(id, usuario));
+          jogador = usuario;
+        }
+        entrada.hidden = true;
+        entrega.hidden = false;
+        return;
+      }
       if (relatorio && !modoTexto) {
         if (jogador !== usuario) {
           fecharJogo?.();
@@ -255,9 +275,10 @@ function montarLeitura(raiz: HTMLElement, id: string) {
             : id.startsWith('tube-')
               ? (await import('../curso/labs/video')).video
               : (await import('../curso/labs/producao')).producao;
-          fecharJogo = abrir(lab, id, roteiros[id], lesson.practice.prompt);
+          fecharJogo = abrir(lab, id, roteiros[id], lesson.practice.prompt, usuario);
           jogador = usuario;
         }
+        lab.hidden = false;
         entrada.hidden = true;
         return;
       }
@@ -266,7 +287,7 @@ function montarLeitura(raiz: HTMLElement, id: string) {
           if (jogador !== usuario) {
             fecharJogo?.();
             const { montarProva } = await import('./curso-prova.mjs');
-            fecharJogo = montarProva(jogo, lesson);
+            fecharJogo = montarProva(jogo, lesson, usuario);
             jogador = usuario;
           }
           corpo.hidden = true;
@@ -280,8 +301,8 @@ function montarLeitura(raiz: HTMLElement, id: string) {
       }
       if (relatorio && modoTexto) {
         const { caderno } = await import('../curso/cliques/caderno');
-        exibir({ ...lesson, ...caderno, challenge: undefined });
-      } else exibir(lesson);
+        exibir({ ...lesson, ...caderno, challenge: undefined }, usuario);
+      } else exibir(lesson, usuario);
       entrada.hidden = true;
       corpo.hidden = false;
       if (jogoLink)
@@ -296,6 +317,12 @@ function montarLeitura(raiz: HTMLElement, id: string) {
       ocultarJogo();
       corpo.hidden = true;
       entrada.hidden = false;
+      if (erro instanceof ErroCurso && erro.status === 401) {
+        sessao.hidden = conta.hidden = true;
+        status.textContent = 'Entre com uma conta gratuita para abrir esta aula e guardar seu progresso.';
+        entrar.hidden = false;
+        return;
+      }
       status.textContent = 'A aula não carregou. Tente novamente.';
       tentar.hidden = false;
     } finally {
@@ -313,8 +340,8 @@ function montarLeitura(raiz: HTMLElement, id: string) {
     }
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden || !(biblioteca || relatorio) || (modoTexto && !relatorio)) return;
-    if (relatorio) corpo.hidden = true;
+    if (document.hidden || (!comContas && !(biblioteca || relatorio))) return;
+    corpo.hidden = true;
     ocultarJogo();
     entrada.hidden = false;
     void carregar();

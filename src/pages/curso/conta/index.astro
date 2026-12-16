@@ -1,0 +1,370 @@
+---
+import Base from '../../../layouts/CursoEstudio.astro';
+import '../../../styles/global.css';
+import '../../../styles/biblioteca.css';
+if (import.meta.env.PUBLIC_CURSO_CONTAS !== '1') return Astro.redirect('/curso/');
+import '../../../styles/curso-conta.css';
+import { aulas } from '../../../data/curso';
+
+const catalogo = [...aulas.map(({ id }) => id), 'piloto-retencao'];
+const aulasIniciais = aulas.map(({ id, title, trackId }) => ({ id, title, trackId }));
+---
+<Base biblioteca titulo="Meu progresso · Curso do iandrade" descricao="Acompanhe sua trilha, progresso e moedas do curso.">
+  <div class="wrap curso-conta" data-conta-catalogo={JSON.stringify(catalogo)} data-conta-aulas-iniciais={JSON.stringify(aulasIniciais)}>
+    <a class="conta-voltar" href="/curso/">← Voltar ao curso</a>
+    <header>
+      <h1>Meu progresso</h1>
+      <p data-conta-intro>Acompanhe sua trilha e guarde suas conclusões.</p>
+    </header>
+
+    <p data-conta-estado data-state="loading" tabindex="-1" role="status" aria-atomic="true">Verificando sua sessão…</p>
+    <button class="conta-secundario conta-tentar" data-conta-tentar type="button" hidden>Tentar novamente</button>
+
+    <form class="conta-card conta-form" data-conta-form method="post" hidden>
+      <h2 data-form-titulo>Entrar</h2>
+      <label>Nome de usuário
+        <input name="username" autocomplete="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_\-]{3,30}" spellcheck="false" autocapitalize="none" />
+      </label>
+      <label>Senha
+        <input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" />
+      </label>
+      <p class="conta-ajuda" data-cadastro-ajuda hidden>Use de 3 a 30 caracteres no usuário, com letras, números, hífen ou sublinhado. Escolha uma senha com pelo menos 12 caracteres.</p>
+      <div class="conta-acoes">
+        <button class="conta-primario" type="submit" data-conta-enviar>Entrar</button>
+        <button class="conta-secundario" type="button" data-trocar-form>Criar uma conta</button>
+      </div>
+    </form>
+
+    <div class="conta-card" data-conta-sessao hidden>
+      <h2 data-conta-usuario tabindex="-1"></h2>
+      <section class="conta-trilha" data-conta-trilha hidden aria-labelledby="conta-trilha-titulo">
+        <div class="conta-trilha-cabecalho">
+          <div><h3 id="conta-trilha-titulo">Progresso no curso</h3><p data-conta-trilha-texto>–</p></div>
+          <span class="conta-trilha-percentual" data-conta-trilha-percentual>0%</span>
+        </div>
+        <progress data-conta-trilha-barra max={aulasIniciais.length} value="0" aria-label="Progresso do curso"></progress>
+        <a class="conta-primario conta-continuar" data-conta-continuar href="/curso/" hidden>Continuar</a>
+        <a class="conta-secundario conta-trilha-concluida" data-conta-trilha-concluida href="/curso/#aulas" hidden>Rever as aulas</a>
+      </section>
+      <dl class="conta-numeros">
+        <div><dt><span class="conta-moeda" aria-hidden="true"></span> Moedas</dt><dd data-conta-moedas>–</dd></div>
+        <div><dt>Aulas concluídas</dt><dd data-conta-aulas>–</dd></div>
+      </dl>
+      <p class="conta-legado">O saldo soma as moedas das aulas concluídas e desconta as usadas em desafios extras.</p>
+      <div class="conta-acoes">
+        <button class="conta-secundario" data-conta-importar type="button" hidden>Guardar conclusões deste navegador</button>
+        <a class="conta-secundario" data-conta-admin href="/curso/painel/" hidden>Painel de controle</a>
+        <button class="conta-secundario" data-conta-sair type="button">Sair</button>
+      </div>
+    </div>
+    <noscript><p>Ative o JavaScript para entrar na sua conta.</p></noscript>
+  </div>
+</Base>
+
+<script>
+  import { buscarProgresso, concluirNaConta, ErroCurso, lerProgressoLocal, retirarConclusaoLocal, pedirCurso, type ContaCurso, type ProgressoCurso } from '../../../scripts/curso-conta';
+
+  import { importarEconomiaFeira } from '../../../scripts/feira-economia';
+
+  const sessoes = new WeakMap<HTMLElement, () => Promise<void>>();
+
+  function montarConta() {
+    const root = document.querySelector<HTMLElement>('[data-conta-catalogo]');
+    if (!root) return;
+    const atualizar = sessoes.get(root);
+    if (atualizar) {
+      void atualizar();
+      return;
+    }
+
+    const catalog = new Set(JSON.parse(root.dataset.contaCatalogo || '[]') as string[]);
+    const catalogLessons = JSON.parse(root.dataset.contaAulasIniciais || '[]') as { id: string; title: string; trackId: string }[];
+    const catalogIds = catalogLessons.map(({ id }) => id);
+    const coins = root.querySelector<HTMLElement>('[data-conta-moedas]')!;
+    const lessons = root.querySelector<HTMLElement>('[data-conta-aulas]')!;
+    const track = root.querySelector<HTMLElement>('[data-conta-trilha]')!;
+    const trackText = root.querySelector<HTMLElement>('[data-conta-trilha-texto]')!;
+    const trackPercent = root.querySelector<HTMLElement>('[data-conta-trilha-percentual]')!;
+    const trackBar = root.querySelector<HTMLProgressElement>('[data-conta-trilha-barra]')!;
+    const continueLink = root.querySelector<HTMLAnchorElement>('[data-conta-continuar]')!;
+    const completedMessage = root.querySelector<HTMLElement>('[data-conta-trilha-concluida]')!;
+    const importButton = root.querySelector<HTMLButtonElement>('[data-conta-importar]')!;
+    const form = root.querySelector<HTMLFormElement>('[data-conta-form]')!;
+    const accountPanel = root.querySelector<HTMLElement>('[data-conta-sessao]')!;
+    const intro = root.querySelector<HTMLElement>('[data-conta-intro]')!;
+    const username = root.querySelector<HTMLElement>('[data-conta-usuario]')!;
+    const admin = root.querySelector<HTMLElement>('[data-conta-admin]')!;
+    const status = root.querySelector<HTMLElement>('[data-conta-estado]')!;
+    const retryButton = root.querySelector<HTMLButtonElement>('[data-conta-tentar]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-trocar-form]')!;
+    const submit = root.querySelector<HTMLButtonElement>('[data-conta-enviar]')!;
+    const password = form.elements.namedItem('password') as HTMLInputElement;
+    const logout = root.querySelector<HTMLButtonElement>('[data-conta-sair]')!;
+    const accountUrl = new URL(window.location.href);
+    const signupRequested = accountUrl.searchParams.get('cadastro') === '1';
+    const requestedLessonId = accountUrl.searchParams.get('aula');
+    const returnLesson = catalogLessons.find(({ id }) => id === requestedLessonId);
+    const guardarFeira = accountUrl.searchParams.get('guardar') === 'ia-missao' && !!returnLesson;
+    const anonymousIntro = guardarFeira
+      ? 'Guarde sua primeira aula e siga para a próxima. A conta é grátis e usa apenas nome de usuário e senha.'
+      : returnLesson
+      ? 'Entre ou crie uma conta gratuita para continuar a aula: ' + returnLesson.title + '.'
+      : 'Entre ou crie uma conta gratuita para acompanhar sua trilha e guardar suas conclusões.';
+    let signup = false;
+    let currentAccount: ContaCurso | null = null;
+    let pending: string[] = [];
+    let checking = false;
+    let authAction: 'register' | 'login' | null = null;
+
+    function message(text: string, state = 'ready', retry = false) {
+      status.textContent = text;
+      status.dataset.state = state;
+      retryButton.hidden = !retry;
+    }
+
+    function failure(error: unknown, context: string) {
+      if (error instanceof ErroCurso) return { state: 'error', text: context + ' O serviço respondeu com erro. Tente novamente.' };
+      return { state: 'offline', text: context + ' Verifique sua conexão e tente novamente.' };
+    }
+
+    function paintProgress(progress: ProgressoCurso) {
+      coins.textContent = String(progress.coins);
+      lessons.textContent = String(progress.completed.length);
+      const completed = new Set(progress.completed);
+      const catalogCompleted = catalogIds.filter((id) => completed.has(id)).length;
+      const catalogTotal = catalogIds.length;
+      const percentage = catalogTotal ? Math.round(catalogCompleted * 100 / catalogTotal) : 0;
+
+      track.hidden = false;
+      trackText.textContent = catalogCompleted + ' de ' + catalogTotal + ' aulas concluídas';
+      trackPercent.textContent = percentage + '%';
+      trackBar.max = catalogTotal;
+      trackBar.value = catalogCompleted;
+      trackBar.setAttribute('aria-label', 'Progresso do curso: ' + catalogCompleted + ' de ' + catalogTotal + ' aulas');
+
+      const latestCompletedId = [...progress.completed].reverse().find((id) => catalogIds.includes(id));
+      const latestIndex = catalogLessons.findIndex(({ id }) => id === latestCompletedId);
+      const latestTrack = latestIndex >= 0 ? catalogLessons[latestIndex].trackId : null;
+      const nextInTrack = latestIndex >= 0
+        ? catalogLessons.find(({ id, trackId }, index) => index > latestIndex && trackId === latestTrack && !completed.has(id))
+          || catalogLessons.find(({ id, trackId }) => trackId === latestTrack && !completed.has(id))
+        : undefined;
+      const next = (guardarFeira && returnLesson && !completed.has(returnLesson.id) ? returnLesson : undefined)
+        || nextInTrack || catalogLessons.find(({ id }) => !completed.has(id));
+      continueLink.hidden = !next;
+      completedMessage.hidden = !!next;
+      if (next) {
+        continueLink.href = '/curso/aulas/' + encodeURIComponent(next.id) + '/';
+        continueLink.textContent = 'Continuar: ' + next.title;
+      }
+
+      pending = [...new Set(lerProgressoLocal())].filter((id) => catalog.has(id) && (id === 'ia-missao' || !completed.has(id)));
+      importButton.hidden = pending.length === 0;
+    }
+
+    function setMode(register: boolean) {
+      signup = register;
+      const caption = signup ? 'Criar conta' : 'Entrar';
+      form.querySelector('[data-form-titulo]')!.textContent = caption;
+      submit.textContent = caption;
+      toggle.textContent = signup ? 'Já tenho conta' : 'Criar uma conta';
+      root.querySelector<HTMLElement>('[data-cadastro-ajuda]')!.hidden = !signup;
+      password.autocomplete = signup ? 'new-password' : 'current-password';
+      password.value = '';
+    }
+
+    function showSignedOut(text: string, state = 'ready') {
+      currentAccount = null;
+      intro.textContent = anonymousIntro;
+      username.textContent = '';
+      admin.hidden = true;
+      accountPanel.hidden = true;
+      form.hidden = false;
+      message(text, state);
+    }
+
+    async function showAccount(account: ContaCurso, confirmation = '') {
+      currentAccount = account;
+      intro.textContent = 'Acompanhe seu saldo e continue de onde parou.';
+      form.hidden = true;
+      accountPanel.hidden = false;
+      track.hidden = true;
+      importButton.hidden = true;
+      username.textContent = 'Você está conectado como ' + account.username + '.';
+      admin.hidden = account.role !== 'admin';
+      coins.textContent = lessons.textContent = '–';
+      message(confirmation ? confirmation + ' Carregando seu progresso…' : 'Carregando seu progresso…', 'loading');
+      if (confirmation) username.focus();
+
+      try {
+        const progress = await buscarProgresso();
+        if (!progress) {
+          setMode(false);
+          showSignedOut('Sua sessão terminou. Entre novamente para ver seu progresso.', 'error');
+          return;
+        }
+        paintProgress(progress);
+        message(confirmation, confirmation ? 'success' : 'ready');
+      } catch (error) {
+        const context = confirmation
+          ? confirmation + ' Sua sessão está ativa, mas o progresso não carregou.'
+          : 'Sua sessão está ativa, mas o progresso não carregou.';
+        const result = failure(error, context);
+        message(result.text, result.state, true);
+      }
+    }
+
+    function formError(error: unknown) {
+      if (error instanceof ErroCurso) {
+        if (error.status === 400) return 'Confira o nome de usuário e a senha.';
+        if (error.status === 401) return 'Nome de usuário ou senha incorretos.';
+        if (error.status === 409) return 'Esse nome de usuário já está em uso.';
+        if (error.status === 429) return 'Muitas tentativas. Aguarde um pouco e tente de novo.';
+        return 'O serviço da conta está temporariamente indisponível. Tente novamente.';
+      }
+      return 'Não foi possível conectar à conta. Verifique sua conexão e tente novamente.';
+    }
+
+    toggle.addEventListener('click', () => {
+      setMode(!signup);
+      message('Você está fora da sua conta.');
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      submit.disabled = toggle.disabled = true;
+      message('Enviando…', 'loading');
+      const data = new FormData(form);
+      try {
+        const action = signup ? 'register' : 'login';
+        await pedirCurso('/' + action, 'POST', {
+          username: String(data.get('username') || ''),
+          password: String(data.get('password') || ''),
+        });
+        form.reset();
+        authAction = action;
+        await loadSession(true);
+      } catch (error) {
+        message(formError(error), error instanceof ErroCurso ? 'error' : 'offline');
+      } finally {
+        submit.disabled = toggle.disabled = false;
+      }
+    });
+
+    async function importarConclusao(id: string) {
+      if (!currentAccount) throw new ErroCurso(401);
+      const titular = currentAccount.username;
+      const progresso = await concluirNaConta(id, titular);
+      if (id !== 'ia-missao') {
+        retirarConclusaoLocal(id);
+        return progresso;
+      }
+      await importarEconomiaFeira(titular);
+      const saldoAtual = await buscarProgresso();
+      if (!saldoAtual) throw new ErroCurso(401);
+      retirarConclusaoLocal(id);
+      return saldoAtual;
+    }
+
+    importButton.addEventListener('click', async () => {
+      importButton.disabled = logout.disabled = true;
+      message('Guardando as conclusões deste navegador…', 'loading');
+      try {
+        for (const id of pending) paintProgress(await importarConclusao(id));
+        message('Conclusões guardadas na sua conta.', 'success');
+      } catch (error) {
+        const result = failure(error, 'Não foi possível guardar todas as conclusões.');
+        const detalhe = error instanceof Error && !(error instanceof ErroCurso) && !(error instanceof TypeError);
+        message(detalhe ? error.message : result.text, result.state);
+      } finally {
+        importButton.disabled = logout.disabled = false;
+        if (importButton.hidden) root.querySelector<HTMLElement>('[data-conta-usuario]')?.focus();
+      }
+    });
+
+    logout.addEventListener('click', async () => {
+      logout.disabled = true;
+      message('Saindo da conta…', 'loading');
+      try {
+        await pedirCurso('/logout', 'POST', {});
+        setMode(false);
+        showSignedOut('Você saiu da conta.', 'success');
+        form.querySelector('input')?.focus();
+      } catch (error) {
+        const result = failure(error, 'Não foi possível sair agora.');
+        message(result.text, result.state);
+      } finally {
+        logout.disabled = false;
+      }
+    });
+
+    async function loadSession(afterAuth = false) {
+      if (!root.isConnected || checking || (!afterAuth && submit.disabled) || logout.disabled) return;
+      checking = true;
+      if (document.activeElement === retryButton) status.focus();
+      form.hidden = accountPanel.hidden = true;
+      intro.textContent = 'Acompanhe sua trilha e guarde suas conclusões.';
+      username.textContent = '';
+      coins.textContent = lessons.textContent = '–';
+      message('Verificando sua sessão…', 'loading');
+
+      try {
+        const { account } = await pedirCurso<{ account: ContaCurso | null }>('/session');
+        if (!root.isConnected) return;
+        const action = authAction;
+        authAction = null;
+        if (account === null) {
+          const hadAccount = !!currentAccount;
+          if (action || hadAccount) setMode(false);
+          let text = 'Você está fora da sua conta.';
+          if (action === 'register') text = 'Conta criada. Entre com sua nova conta para iniciar a sessão.';
+          if (action === 'login') text = 'Sua sessão não foi iniciada. Entre novamente.';
+          if (!action && hadAccount) text = 'Sua sessão terminou. Entre novamente para ver seu progresso.';
+          showSignedOut(text, action || hadAccount ? 'error' : 'ready');
+          if (action) form.querySelector('input')?.focus();
+          return;
+        }
+
+        const confirmation = action === 'register' ? 'Conta criada com sucesso.' : action === 'login' ? 'Login concluído com sucesso.' : '';
+        if (returnLesson && (action || guardarFeira)) {
+          if (guardarFeira && lerProgressoLocal().includes('ia-missao')) {
+            await showAccount(account, confirmation);
+            return;
+          }
+          message(confirmation + ' Abrindo a aula…', 'success');
+          try {
+            sessionStorage.setItem('curso:auth-return', JSON.stringify({ lessonId: returnLesson.id, action }));
+          } catch {
+            // A sessão confirmada também será exibida pela aula sem sessionStorage.
+          }
+          window.location.assign('/curso/aulas/' + encodeURIComponent(returnLesson.id) + '/');
+          return;
+        }
+
+        await showAccount(account, confirmation);
+      } catch (error) {
+        const context = authAction === 'register'
+          ? 'Conta criada. Não foi possível confirmar sua sessão.'
+          : 'Não foi possível verificar sua sessão.';
+        const result = failure(error, context);
+        message(result.text, result.state, true);
+      } finally {
+        checking = false;
+      }
+    }
+
+    retryButton.addEventListener('click', () => void loadSession());
+    sessoes.set(root, loadSession);
+    setMode(signupRequested);
+    void loadSession();
+  }
+
+  document.addEventListener('astro:page-load', montarConta);
+  window.addEventListener('pageshow', ({ persisted }) => {
+    if (persisted) montarConta();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') montarConta();
+  });
+  montarConta();
+</script>

@@ -1,0 +1,41 @@
+name: iandrade-curso
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: curso
+      POSTGRES_DB: curso
+      POSTGRES_PASSWORD: ${COURSE_DB_PASSWORD:?Configure a senha própria do banco do curso}
+    volumes:
+      - curso_pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U curso -d curso"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/curso/Dockerfile
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "4311"
+      COURSE_ORIGIN: ${COURSE_ORIGIN:?Configure a origem HTTPS do curso}
+      COURSE_EXTRA_ORIGINS: ${COURSE_EXTRA_ORIGINS:-}
+      COURSE_TRUST_PROXY: ${COURSE_TRUST_PROXY:-}
+      DATABASE_URL: postgres://curso:${COURSE_DB_PASSWORD}@postgres:5432/curso
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4311:4311"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4311/api/curso/v1/health').then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>{process.exitCode=1})"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+volumes:
+  curso_pg:
